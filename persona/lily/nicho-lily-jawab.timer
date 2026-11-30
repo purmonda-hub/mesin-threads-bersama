@@ -1,0 +1,10 @@
+[Unit]
+Description=Jadwal Lily jawab (cek balasan post sendiri)
+
+[Timer]
+OnCalendar=*-*-* 06..22:05/15:00
+Unit=nicho-lily@jawab.service
+Persistent=false
+
+[Install]
+WantedBy=timers.target

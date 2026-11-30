@@ -1,0 +1,14 @@
+{
+  "_keterangan": "Kode kategori pendek untuk Sub ID lab affiliate (alat/lab/link.py sub_id_untuk). Kode = [a-z0-9], maks 30 karakter, tanpa '-'. Kategori uji dari riset-03 (docs/lab/riset-03-kategori-klik.md). Kode lama jangan diganti artinya: laporan klik per Sub ID memakai kode ini.",
+  "kategori": {
+    "sepwan": "Sepatu Wanita",
+    "pakwan": "Pakaian Wanita",
+    "fasmus": "Fashion Muslim",
+    "rawcan": "Perawatan & Kecantikan",
+    "rumah": "Perlengkapan Rumah",
+    "ibubayi": "Ibu & Bayi",
+    "taswan": "Tas Wanita",
+    "elek": "Elektronik & Aksesoris",
+    "lain": "lainnya"
+  }
+}

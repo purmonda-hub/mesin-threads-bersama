@@ -1,0 +1,140 @@
+{
+ "uji": "penulis",
+ "diuji": "2026-11-11T11:03+07:00",
+ "draf": 24,
+ "galat": [],
+ "model": {
+  "claude2": {
+   "model": "claude-fable-5-2",
+   "panggilan": 4,
+   "gagal": 0,
+   "detik_per_panggilan": 48.7,
+   "token_masuk": 42871,
+   "token_keluar": 18601,
+   "draf": 8,
+   "lolos": 5,
+   "peluang": 6.9,
+   "arousal": 6.9,
+   "tebak_ai": 4.6,
+   "cringe": 1.4,
+   "lingkup_sempit": 1,
+   "karakter": 329,
+   "dinilai_oleh": [
+    "vertex/gemini-4-argon",
+    "vertex/gemini-4-carbon"
+   ],
+   "contoh": [
+    {
+     "teks": "wapres bisa ngajuin mundur tanpa mikir bulan depan makan apa\nkita mau resign aja ngitung dulu: cicilan, tagihan, tabungan cukup berapa bulan, lowongan ada apa engga\nkalau besok kalian resign, kuat berapa bulan tanpa gaji? aku: jujur ga nyampe dua",
+     "peluang": 8.0,
+     "lolos": true,
+     "gagal": []
+    },
+    {
+     "teks": "14 miliar apbn buat influencer promosi wisata\ndi waktu yang sama ada yang cerita guru honorer di kampungnya digaji 12 ribu sehari. aku hitung, dengan gaji segitu butuh 3 ribu tahun lebih buat ngumpulin 14 miliar\nslip gaji kita dipotong pajak tiap bulan buat ini? kalau kalian yang megang 14 m itu, dipake buat apa",
+     "peluang": 8.0,
+     "lolos": true,
+     "gagal": []
+    },
+    {
+     "teks": "ada nakes cerita, semalam waktu ngerujuk pasien lewat ugm, mahasiswa dan pendemo yang bukain jalan dan ngasih arahan\nterus ada mahasiswa datang ke rs, kepalanya sobek kena tabung gas air mata\nyang bukain jalan buat pasien malah jadi pasien\nkalian hari ini masih bisa fokus ngapa-ngapain? aku ga",
+     "peluang": 8.0,
+     "lolos": true,
+     "gagal": []
+    }
+   ]
+  },
+  "gemini-4-argon": {
+   "model": "gemini-4-argon",
+   "panggilan": 4,
+   "gagal": 0,
+   "detik_per_panggilan": 47.9,
+   "token_masuk": 36383,
+   "token_keluar": 9695,
+   "draf": 8,
+   "lolos": 2,
+   "peluang": 4.9,
+   "arousal": 5.5,
+   "tebak_ai": 5.0,
+   "cringe": 2.2,
+   "lingkup_sempit": 1,
+   "karakter": 322,
+   "dinilai_oleh": [
+    "claude2/claude-fable-5-2"
+   ],
+   "contoh": [
+    {
+     "teks": "kemarin ada nakes cerita mobil ambulans rujuk pasien malem-malem lewat ugm sampe rs panti rapih malah dibukain jalan dan dikasih arahan sama mahasiswa yang lagi aksi\ntapi dini harinya lebih dari 100 anak di dalem kampus itu juga yang dikepung dan ditangkepin\nkalau yang di lapangan saling jaga sesama warga, yang sebenernya bikin rusuh itu siapa\ntemen atau keluarga kalian yang semalem di sekitar kampus udah ada kabar aman",
+     "peluang": 6.0,
+     "lolos": true,
+     "gagal": []
+    },
+    {
+     "teks": "wapres yang janjiin 19 juta lapangan kerja aja bisa ngajuin mundur duluan\nlah kita yang dijanjiin malah gak berani resign gara-gara cicilan masih panjang dan nyari penggantinya setengah mati\nyang nahan kalian belum bisa keluar sampai hari ini apa",
+     "peluang": 6.0,
+     "lolos": true,
+     "gagal": []
+    },
+    {
+     "teks": "orang tua sering bilang anak sekarang mentalnya lemah dikit-dikit minta resign\nlah itu yang kemarin janjiin 19 juta lapangan kerja aja ngajuin mundur duluan, sementara kita yang punya cicilan sama tanggungan mau gak mau tetep duduk depan layar\nyang bikin kalian masih nahan diri gak resign sampe hari ini apa",
+     "peluang": 5.0,
+     "lolos": false,
+     "gagal": [
+      "peluang 5.0<6",
+      "arousal 5.0<6: terlalu datar; naikkan lewat kaget/gemas/kesal/penasaran yang konkret"
+     ]
+    }
+   ]
+  },
+  "gemini-4-carbon": {
+   "model": "gemini-4-carbon",
+   "panggilan": 4,
+   "gagal": 0,
+   "detik_per_panggilan": 128.7,
+   "token_masuk": 36716,
+   "token_keluar": 21844,
+   "draf": 8,
+   "lolos": 0,
+   "peluang": 3.6,
+   "arousal": 3.9,
+   "tebak_ai": 6.6,
+   "cringe": 3.1,
+   "lingkup_sempit": 0,
+   "karakter": 360,
+   "dinilai_oleh": [
+    "claude2/claude-fable-5-2"
+   ],
+   "contoh": [
+    {
+     "teks": "ramai kabar wapres ngajuin mundur, warga di kolom balasan malah sibuk nyindir soal janji 19 juta lapangan kerja\n\nmau ikut ngetawain tapi keinget cicilan sendiri, kita mah boro-boro berani resign kalau belum ada tanda tangan kontrak baru\n\nkalian tim bertahan demi tagihan bulanan atau udah nyicil sebar cv",
+     "peluang": 5.0,
+     "lolos": false,
+     "gagal": [
+      "peluang 5.0<6",
+      "tebak_ai 6.0>5",
+      "arousal 5.0<6: terlalu datar; naikkan lewat kaget/gemas/kesal/penasaran yang konkret"
+     ]
+    },
+    {
+     "teks": "anak muda sering diceramahin kurang tahan banting, baru ditekan dikit di kantor udah minta resign\nlah ini yang dulu janjiin 19 juta lapangan kerja malah ngajuin mundur duluan sebelum janjinya kelihatan\npekerja biasa mah boro-boro bisa langsung mundur kalau tagihan bulanan masih jalan terus, kalian tim tahan dulu demi cicilan atau berani langsung cabut",
+     "peluang": 5.0,
+     "lolos": false,
+     "gagal": [
+      "peluang 5.0<6",
+      "tebak_ai 6.0>5",
+      "arousal 5.0<6: terlalu datar; naikkan lewat kaget/gemas/kesal/penasaran yang konkret"
+     ]
+    },
+    {
+     "teks": "warga biasa mau checkout kebutuhan rumah aja harus diinapkan dua minggu di keranjang, tiap belanja tetap kena pajak\nterus baca kabar anggaran apbn 14 miliar dipakai kementerian buat influencer pariwisata, padahal guru honorer di daerah masih ada yang dibayar 12 ribu sehari\nuang 14 miliar itu kalau beneran dipakai buat kepentingan warga, di daerah kalian paling mendesak buat apa",
+     "peluang": 4.0,
+     "lolos": false,
+     "gagal": [
+      "peluang 4.0<6",
+      "tebak_ai 6.0>5"
+     ]
+    }
+   ]
+  }
+ }
+}

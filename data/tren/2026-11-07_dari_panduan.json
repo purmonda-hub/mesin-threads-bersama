@@ -1,0 +1,13 @@
+[
+  {"frasa": "rekomendasi kado cowok/suami 'budget 12.500'", "suka_per_akun": 21526, "n_akun": 4, "umur_hari": 2.2,
+   "sumber": "PANDUAN_GEMINI_KREANA REVISI 6 Nov 23.54 (tren umum Threads ID, bukan niche pekerja)"},
+  {"frasa": "'seporsi kemenangan / kebahagiaan' (+ 'kasih aku selamat warga')", "suka_per_akun": 4371, "n_akun": 3, "umur_hari": 2.2,
+   "contoh": "sudah dipakai P5 akun ini (93 views, 4 suka, 1 balasan)",
+   "sumber": "PANDUAN_GEMINI_KREANA REVISI 6 Nov 23.54"},
+  {"frasa": "'warga, tolong selamati / semangati ...' (sapaan warga minta diselamati/disemangati)", "suka_per_akun": 2664, "n_akun": 6, "umur_hari": 2.2,
+   "sumber": "PANDUAN_GEMINI_KREANA REVISI 6 Nov 23.54"},
+  {"frasa": "'mungil' (gaji mungil / duit mungil)", "suka_per_akun": 41, "n_akun": 5, "umur_hari": 0.5,
+   "sumber": "PANDUAN_GEMINI_KREANA REVISI 6 Nov 23.54"},
+  {"frasa": "kabar istri dr. gia hamil ('hadiah dari hujatan')", "suka_per_akun": 8, "n_akun": 5, "umur_hari": 1.2,
+   "sumber": "PANDUAN_GEMINI_KREANA REVISI 6 Nov 23.54"}
+]

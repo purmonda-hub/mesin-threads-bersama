@@ -1,0 +1,12 @@
+[Unit]
+Description=Jadwal Lily nimbrung (cari utas potensial; hanya kartu WA, pemilik yang mengirim)
+
+[Timer]
+OnCalendar=*-*-* 07..21:15,45:00
+RandomizedDelaySec=8min
+AccuracySec=1min
+Unit=nicho-lily@nimbrung.service
+Persistent=false
+
+[Install]
+WantedBy=timers.target

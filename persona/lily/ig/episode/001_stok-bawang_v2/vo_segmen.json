@@ -1,0 +1,123 @@
+[
+ {
+  "id": "S01",
+  "suara": "lily",
+  "tempo": 1.22,
+  "jeda_sebelum": 0.15,
+  "teks": "Suamiku cuma nanya, \"besok mau masak apa?\""
+ },
+ {
+  "id": "S02",
+  "suara": "lily",
+  "tempo": 1.22,
+  "jeda_sebelum": 0.2,
+  "teks": "Dan otakku langsung mati."
+ },
+ {
+  "id": "S03",
+  "suara": "lily",
+  "tempo": 1.25,
+  "jeda_sebelum": 0.3,
+  "teks": "Padahal dia nanya baik-baik. Mau sekalian beliin."
+ },
+ {
+  "id": "S04",
+  "suara": "lily",
+  "tempo": 1.22,
+  "jeda_sebelum": 0.25,
+  "teks": "Aku jawab, \"terserah.\""
+ },
+ {
+  "id": "S05",
+  "suara": "lily",
+  "tempo": 1.25,
+  "jeda_sebelum": 0.2,
+  "teks": "Padahal aku sendiri paling sebel sama jawaban terserah."
+ },
+ {
+  "id": "S06",
+  "suara": "lily",
+  "tempo": 1.22,
+  "jeda_sebelum": 0.35,
+  "teks": "Ternyata capek kayak gini ada namanya. Mental load.",
+  "ucap": "Ternyata capek kayak gini ada namanya. Mental lod."
+ },
+ {
+  "id": "S07",
+  "suara": "lily",
+  "tempo": 1.25,
+  "jeda_sebelum": 0.3,
+  "teks": "Kerjaan rumah itu ada yang nggak keliatan."
+ },
+ {
+  "id": "S08",
+  "suara": "lily",
+  "tempo": 1.25,
+  "jeda_sebelum": 0.2,
+  "teks": "Inget apa yang mau habis. Nyari pilihan. Mutusin. Ngecek."
+ },
+ {
+  "id": "S09",
+  "suara": "lily",
+  "tempo": 1.25,
+  "jeda_sebelum": 0.3,
+  "teks": "Badan udah duduk, kepala masih jalan."
+ },
+ {
+  "id": "S10",
+  "suara": "lily",
+  "tempo": 1.3,
+  "jeda_sebelum": 0.2,
+  "teks": "Sabun tinggal dikit. Gas mau abis. Kulkas bau, itu dari apa."
+ },
+ {
+  "id": "S11",
+  "suara": "lily",
+  "tempo": 1.25,
+  "jeda_sebelum": 0.3,
+  "teks": "Jadi \"mau masak apa\", walaupun niatnya bantu, mikirnya balik lagi ke aku."
+ },
+ {
+  "id": "S12",
+  "suara": "lily",
+  "tempo": 1.25,
+  "jeda_sebelum": 0.3,
+  "teks": "Yang beneran ngebantu itu ngambil satu urusan, dari awal sampai akhir."
+ },
+ {
+  "id": "S13",
+  "suara": "lily",
+  "tempo": 1.25,
+  "jeda_sebelum": 0.35,
+  "teks": "Jadi aku bilang, \"mulai besok, menu urusan kamu ya.\""
+ },
+ {
+  "id": "S14",
+  "suara": "lily",
+  "tempo": 1.22,
+  "jeda_sebelum": 0.2,
+  "teks": "Dia bilang, \"gampang.\""
+ },
+ {
+  "id": "S15",
+  "suara": "lily",
+  "tempo": 1.25,
+  "jeda_sebelum": 0.35,
+  "teks": "Jam sepuluh malem dia chat. \"Kita punya bawang merah nggak sih?\""
+ },
+ {
+  "id": "S16",
+  "suara": "lily",
+  "tempo": 1.18,
+  "jeda_sebelum": 0.45,
+  "teks": "Selamat datang di mental load, Mas.",
+  "ucap": "Selamat datang di mental lod, Mas."
+ },
+ {
+  "id": "S17",
+  "suara": "lily",
+  "tempo": 1.25,
+  "jeda_sebelum": 0.4,
+  "teks": "Kirim ke orang rumah yang suka nanya \"mau masak apa\"."
+ }
+]

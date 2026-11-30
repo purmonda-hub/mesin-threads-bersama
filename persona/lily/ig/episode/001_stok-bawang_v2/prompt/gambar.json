@@ -1,0 +1,272 @@
+{
+ "versi": "2",
+ "catatan": "Reels Lily 001 v2 (naskah v4). Gaya chibi/anime pemilik (acuan GAYA01 mata, GAYA06 pewarnaan, GAYA07 garis; persona/lily/ig/gaya.md). Tokoh di latar magenta untuk dipotong & digerakkan. Tanpa anak. 26 Nov 2026.",
+ "gaya": "Anime chibi illustration in the artist's own style shown in the style reference images: clean black line art with tapered strokes and a few loose hatching strokes in the hair, soft cel shading, glossy layered hair highlights, big expressive eyes with gradient irises and white sparkles, pink blush on the cheeks, chibi proportions with the head about one third of the body height, warm soft palette. Use the style reference images ONLY for the drawing style; never copy their characters, outfits, hair colors or poses. No text, no letters, no numbers, no watermark, no logo, no border, no children.",
+ "rumah": "a small modest Indonesian house with cream painted walls, light terracotta tile floor and simple wooden furniture",
+ "tokoh": {
+  "LILY": "an Indonesian woman in her early 30s drawn as a chibi, round full face with full cheeks, big wide-set dark brown eyes, short rounded nose, full lips, light tan skin, shoulder-length straight black hair with wispy bangs, wearing a cream knit cardigan over a dusty pink t-shirt and loose sage green long pants, barefoot",
+  "SUAMI": "an Indonesian man in his early 30s drawn as a chibi, short neat black hair, friendly round face with light stubble, medium brown skin, slightly chubby, wearing a light blue office shirt with rolled-up sleeves and dark grey trousers, black socks"
+ },
+ "gambar": [
+  {
+   "id": "R01",
+   "tahap": 1,
+   "rasio": "16:9",
+   "acuan": [
+    "GAYA07",
+    "GAYA06",
+    "GAYA01"
+   ],
+   "lapisan": false,
+   "prompt": "Character reference sheet of LILY on a plain cream background: full body front view, three-quarter view, side view, and a close-up head with a small tired smile. Identical design in all views. LILY: {LILY}."
+  },
+  {
+   "id": "R02",
+   "tahap": 1,
+   "rasio": "16:9",
+   "acuan": [
+    "GAYA07",
+    "GAYA06",
+    "GAYA01"
+   ],
+   "lapisan": false,
+   "prompt": "Character reference sheet of SUAMI on a plain cream background: full body front view, three-quarter view, side view, and a close-up head with a warm innocent grin. Identical design in all views. SUAMI: {SUAMI}."
+  },
+  {
+   "id": "B1",
+   "tahap": 2,
+   "rasio": "9:16",
+   "acuan": [
+    "GAYA06",
+    "GAYA07"
+   ],
+   "lapisan": false,
+   "prompt": "Background illustration only, no people, no characters: the entrance area of {RUMAH} in the evening: an open wooden front door on the right showing a dusky sky, a small shoe rack, a framed picture on the wall. Keep the bottom 45 percent of the frame as open empty floor where characters will stand, eye-level camera."
+  },
+  {
+   "id": "B2",
+   "tahap": 2,
+   "rasio": "9:16",
+   "acuan": [
+    "GAYA06",
+    "GAYA07"
+   ],
+   "lapisan": false,
+   "prompt": "Background illustration only, no people, no characters: the kitchen of {RUMAH}: a two-burner gas stove on a wooden counter, a small green LPG tank, a small fridge, a sink with a few plates, a window with daylight. Keep the bottom 45 percent of the frame as open empty floor where characters will stand, eye-level camera."
+  },
+  {
+   "id": "B3",
+   "tahap": 2,
+   "rasio": "9:16",
+   "acuan": [
+    "GAYA06",
+    "GAYA07"
+   ],
+   "lapisan": false,
+   "prompt": "Background illustration only, no people, no characters: the living room of {RUMAH} at night: a simple sofa against the wall, a warm table lamp, a window showing a crescent moon. Keep the bottom 45 percent of the frame as open empty floor where characters will stand, eye-level camera."
+  },
+  {
+   "id": "B4",
+   "tahap": 2,
+   "rasio": "9:16",
+   "acuan": [
+    "GAYA06",
+    "GAYA07"
+   ],
+   "lapisan": false,
+   "prompt": "Background illustration only, no people, no characters: a simple Indonesian roadside coffee stall (warung kopi) at night: a wooden counter with jars of snacks, hanging coffee sachets, one warm bulb, a dark street behind. Keep the bottom 45 percent of the frame as open empty floor where characters will stand, eye-level camera."
+  },
+  {
+   "id": "LA1",
+   "tahap": 2,
+   "rasio": "9:16",
+   "acuan": [
+    "R01",
+    "GAYA07",
+    "GAYA01"
+   ],
+   "lapisan": true,
+   "prompt": "LILY standing in three-quarter view facing right, holding a dish towel with both hands at her waist, neutral small smile. Full body, centered, the character fills about 80 percent of the image height with feet visible. The background is a flat solid pure chroma magenta (#FF00FF) with no floor, no shadow, no gradient and no light cone, so the character can be cut out. LILY: {LILY}."
+  },
+  {
+   "id": "LA2",
+   "tahap": 3,
+   "rasio": "9:16",
+   "acuan": [
+    "R01",
+    "GAYA07",
+    "GAYA01"
+   ],
+   "lapisan": true,
+   "prompt": "LILY standing frozen in three-quarter view facing right, blank empty stare with tiny dot pupils and mouth slightly open, like her brain just crashed, a funny comedic expression. Full body, centered, the character fills about 80 percent of the image height with feet visible. The background is a flat solid pure chroma magenta (#FF00FF) with no floor, no shadow, no gradient and no light cone, so the character can be cut out. LILY: {LILY}."
+  },
+  {
+   "id": "LA3",
+   "tahap": 3,
+   "rasio": "9:16",
+   "acuan": [
+    "R01",
+    "GAYA07",
+    "GAYA01"
+   ],
+   "lapisan": true,
+   "prompt": "LILY standing in three-quarter view facing right, one hand pressed to her forehead, tired sigh with half-closed eyes, the dish towel dropping from her other hand. Full body, centered, the character fills about 80 percent of the image height with feet visible. The background is a flat solid pure chroma magenta (#FF00FF) with no floor, no shadow, no gradient and no light cone, so the character can be cut out. LILY: {LILY}."
+  },
+  {
+   "id": "LA4",
+   "tahap": 3,
+   "rasio": "9:16",
+   "acuan": [
+    "R01",
+    "GAYA07",
+    "GAYA01"
+   ],
+   "lapisan": true,
+   "prompt": "LILY standing facing front, one finger on her chin, looking up thoughtfully, small realization smile. Full body, centered, the character fills about 80 percent of the image height with feet visible. The background is a flat solid pure chroma magenta (#FF00FF) with no floor, no shadow, no gradient and no light cone, so the character can be cut out. LILY: {LILY}."
+  },
+  {
+   "id": "LA5",
+   "tahap": 3,
+   "rasio": "9:16",
+   "acuan": [
+    "R01",
+    "GAYA07",
+    "GAYA01"
+   ],
+   "lapisan": true,
+   "prompt": "LILY standing facing front, cheerfully counting on her fingers with one hand raised, explaining. Full body, centered, the character fills about 80 percent of the image height with feet visible. The background is a flat solid pure chroma magenta (#FF00FF) with no floor, no shadow, no gradient and no light cone, so the character can be cut out. LILY: {LILY}."
+  },
+  {
+   "id": "LA6",
+   "tahap": 4,
+   "rasio": "9:16",
+   "acuan": [
+    "R01",
+    "GAYA07",
+    "GAYA01"
+   ],
+   "lapisan": true,
+   "prompt": "LILY sitting on a small blue plastic stool facing front, chin resting on her hand, elbow on her knee, staring into space, tired. The stool is part of the drawing. Full body, centered, the character fills about 80 percent of the image height with feet visible. The background is a flat solid pure chroma magenta (#FF00FF) with no floor, no shadow, no gradient and no light cone, so the character can be cut out. LILY: {LILY}."
+  },
+  {
+   "id": "LA7",
+   "tahap": 4,
+   "rasio": "9:16",
+   "acuan": [
+    "R01",
+    "GAYA07",
+    "GAYA01"
+   ],
+   "lapisan": true,
+   "prompt": "LILY walking toward the right, bent forward, carrying a huge tangled ball of pastel yarn on her back, funny exaggerated effort, not sad. Full body, centered, the character fills about 80 percent of the image height with feet visible. The background is a flat solid pure chroma magenta (#FF00FF) with no floor, no shadow, no gradient and no light cone, so the character can be cut out. LILY: {LILY}."
+  },
+  {
+   "id": "LA8",
+   "tahap": 4,
+   "rasio": "9:16",
+   "acuan": [
+    "R01",
+    "GAYA07",
+    "GAYA01"
+   ],
+   "lapisan": true,
+   "prompt": "LILY standing in three-quarter view facing right, holding out a small closed notebook with both hands, cheeky confident smile. Full body, centered, the character fills about 80 percent of the image height with feet visible. The background is a flat solid pure chroma magenta (#FF00FF) with no floor, no shadow, no gradient and no light cone, so the character can be cut out. LILY: {LILY}."
+  },
+  {
+   "id": "LA9",
+   "tahap": 4,
+   "rasio": "9:16",
+   "acuan": [
+    "R01",
+    "GAYA07",
+    "GAYA01"
+   ],
+   "lapisan": true,
+   "prompt": "LILY standing facing front, holding a smartphone and typing with both thumbs, mischievous grin. Full body, centered, the character fills about 80 percent of the image height with feet visible. The background is a flat solid pure chroma magenta (#FF00FF) with no floor, no shadow, no gradient and no light cone, so the character can be cut out. LILY: {LILY}."
+  },
+  {
+   "id": "LA10",
+   "tahap": 4,
+   "rasio": "9:16",
+   "acuan": [
+    "R01",
+    "GAYA07",
+    "GAYA01"
+   ],
+   "lapisan": true,
+   "prompt": "LILY standing facing the viewer, pointing at the viewer with one hand and the other hand on her hip, playful wink and big smile. Full body, centered, the character fills about 80 percent of the image height with feet visible. The background is a flat solid pure chroma magenta (#FF00FF) with no floor, no shadow, no gradient and no light cone, so the character can be cut out. LILY: {LILY}."
+  },
+  {
+   "id": "SA1",
+   "tahap": 2,
+   "rasio": "9:16",
+   "acuan": [
+    "R02",
+    "GAYA07",
+    "GAYA01"
+   ],
+   "lapisan": true,
+   "prompt": "SUAMI standing in three-quarter view facing left, one finger raised, asking an innocent question with raised eyebrows and a friendly smile. Full body, centered, the character fills about 80 percent of the image height with feet visible. The background is a flat solid pure chroma magenta (#FF00FF) with no floor, no shadow, no gradient and no light cone, so the character can be cut out. SUAMI: {SUAMI}."
+  },
+  {
+   "id": "SA2",
+   "tahap": 3,
+   "rasio": "9:16",
+   "acuan": [
+    "R02",
+    "GAYA07",
+    "GAYA01"
+   ],
+   "lapisan": true,
+   "prompt": "SUAMI standing in three-quarter view facing left, holding up an empty folded shopping bag, eager helpful grin. Full body, centered, the character fills about 80 percent of the image height with feet visible. The background is a flat solid pure chroma magenta (#FF00FF) with no floor, no shadow, no gradient and no light cone, so the character can be cut out. SUAMI: {SUAMI}."
+  },
+  {
+   "id": "SA3",
+   "tahap": 3,
+   "rasio": "9:16",
+   "acuan": [
+    "R02",
+    "GAYA07",
+    "GAYA01"
+   ],
+   "lapisan": true,
+   "prompt": "SUAMI walking toward the right empty-handed, happily whistling with eyes closed, carefree. Full body, centered, the character fills about 80 percent of the image height with feet visible. The background is a flat solid pure chroma magenta (#FF00FF) with no floor, no shadow, no gradient and no light cone, so the character can be cut out. SUAMI: {SUAMI}."
+  },
+  {
+   "id": "SA4",
+   "tahap": 3,
+   "rasio": "9:16",
+   "acuan": [
+    "R02",
+    "GAYA07",
+    "GAYA01"
+   ],
+   "lapisan": true,
+   "prompt": "SUAMI standing in three-quarter view facing left, receiving with both hands as if accepting an important mission, serious determined face. Full body, centered, the character fills about 80 percent of the image height with feet visible. The background is a flat solid pure chroma magenta (#FF00FF) with no floor, no shadow, no gradient and no light cone, so the character can be cut out. SUAMI: {SUAMI}."
+  },
+  {
+   "id": "SA5",
+   "tahap": 3,
+   "rasio": "9:16",
+   "acuan": [
+    "R02",
+    "GAYA07",
+    "GAYA01"
+   ],
+   "lapisan": true,
+   "prompt": "SUAMI sitting on a small wooden stool facing front, holding a glass of coffee in one hand and staring very seriously at a phone in the other hand. The stool is part of the drawing. Full body, centered, the character fills about 80 percent of the image height with feet visible. The background is a flat solid pure chroma magenta (#FF00FF) with no floor, no shadow, no gradient and no light cone, so the character can be cut out. SUAMI: {SUAMI}."
+  },
+  {
+   "id": "SA6",
+   "tahap": 4,
+   "rasio": "9:16",
+   "acuan": [
+    "R02",
+    "GAYA07",
+    "GAYA01"
+   ],
+   "lapisan": true,
+   "prompt": "SUAMI standing facing front, holding a phone in one hand and scratching his head with the other, very puzzled face with a sweat drop, comedic. Full body, centered, the character fills about 80 percent of the image height with feet visible. The background is a flat solid pure chroma magenta (#FF00FF) with no floor, no shadow, no gradient and no light cone, so the character can be cut out. SUAMI: {SUAMI}."
+  }
+ ]
+}

@@ -1,0 +1,35 @@
+{
+  "_keterangan": "Kata kunci radar (pencarian Chrome berlogin, tab Terbaru, bergilir). Urutan giliran: kata kunci dari TREN HARI INI (tabel tren, otomatis) -> 'tren' (format/momen terverifikasi Panduan 8 Nov) -> 'inti' (niche). 8 Nov: Apify tidak dipakai untuk tren (pencarian tanpa login tidak segar).",
+  "inti": [
+    "resign",
+    "gaji",
+    "gajian",
+    "hrd",
+    "interview kerja",
+    "lembur",
+    "atasan",
+    "rekan kerja",
+    "remote work",
+    "wfh",
+    "freelance",
+    "lowongan kerja",
+    "phk",
+    "cv",
+    "cicilan",
+    "paylater",
+    "tanggal tua",
+    "umr",
+    "kerja kantoran",
+    "burnout",
+    "nganggur",
+    "dapet kerja"
+  ],
+  "tren": [
+    "in this economy",
+    "warga tolong",
+    "aku duluan",
+    "seporsi kemenangan",
+    "men to men",
+    "spill"
+  ]
+}

@@ -1,0 +1,66 @@
+{
+  "dihitung": "2026-11-08T18:25+07:00",
+  "n": 68,
+  "auc_min": 0.65,
+  "juri": {
+    "claude2": {
+      "auc": 0.692,
+      "n": 68
+    },
+    "codex": {
+      "auc": 0.649,
+      "n": 68
+    },
+    "vertex": {
+      "auc": 0.683,
+      "n": 68
+    }
+  },
+  "janji": {
+    "info": {
+      "auc": 0.683,
+      "menang": 6,
+      "kalah": 21
+    },
+    "validasi": {
+      "auc": 0.659,
+      "menang": 11,
+      "kalah": 6
+    },
+    "marah_bareng": {
+      "auc": null,
+      "menang": 4,
+      "kalah": 1
+    },
+    "tawa": {
+      "auc": null,
+      "menang": 2,
+      "kalah": 3
+    },
+    "kepo": {
+      "auc": null,
+      "menang": 9,
+      "kalah": 1
+    },
+    "menang": {
+      "auc": null,
+      "menang": 1,
+      "kalah": 2
+    },
+    "haru": {
+      "auc": null,
+      "menang": 1,
+      "kalah": 0
+    }
+  },
+  "ambang_janji": {
+    "info": 2.5,
+    "validasi": 6.5
+  },
+  "janji_tak_terukur": [],
+  "juri_sah": [
+    "claude2",
+    "vertex"
+  ],
+  "auc_panel": 0.691
+}

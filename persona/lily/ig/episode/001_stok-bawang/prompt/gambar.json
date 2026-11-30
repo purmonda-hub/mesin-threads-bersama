@@ -1,0 +1,40 @@
+{
+ "versi": "1",
+ "catatan": "Reels Lily 001 stok bawang (naskah persona/lily/ig/naskah/001_stok-bawang.md v3). Gaya vektor datar sementara, sebelum gaya pemilik. Tanpa anak. Dibuat Claude 26 Nov 2026.",
+ "gaya": "Flat vector illustration in a warm, cozy Indonesian slice-of-life style for a vertical social video: simple rounded character shapes with small dot eyes, rosy cheeks and minimal facial features, clean flat shapes without black outlines, soft pastel palette of peach, sage green, butter yellow, dusty pink and cream, gentle soft shadows, subtle paper grain texture, uncluttered background with few props. Keep the lower third of the frame visually simple (plain floor or wall) because captions will be placed there. No text, no letters, no numbers, no watermark, no logo, no border, no children.",
+ "rumah": "a small modest Indonesian house with cream painted walls, light terracotta tile floor, simple wooden furniture, a two-burner gas stove with a small green LPG tank, and a small fridge",
+ "tokoh": {
+  "LILY": "an Indonesian woman in her early 30s with a round full face, full cheeks, big wide-set dark eyes, short rounded nose and full lips, light tan skin, shoulder-length straight black hair with wispy bangs, wearing a cream knit cardigan over a dusty pink t-shirt and loose sage green long pants",
+  "SUAMI": "an Indonesian man in his early 30s with short neat black hair, a friendly round face with light stubble, medium brown skin, slightly chubby build, wearing a light blue office shirt with rolled-up sleeves and dark grey trousers"
+ },
+ "gambar": [
+  {"id": "R01", "tahap": 1, "rasio": "16:9", "acuan": [], "lapisan": false,
+   "prompt": "Character reference sheet of LILY on a plain cream background with even soft lighting: full body front view, three-quarter view, side view, and a close-up head portrait with a small tired smile. Identical design in all views. LILY: {LILY}."},
+  {"id": "R02", "tahap": 1, "rasio": "16:9", "acuan": [], "lapisan": false,
+   "prompt": "Character reference sheet of SUAMI on a plain cream background with even soft lighting: full body front view, three-quarter view, side view, and a close-up head portrait with a warm friendly grin. Identical design in all views. SUAMI: {SUAMI}."},
+  {"id": "G01", "tahap": 2, "rasio": "9:16", "acuan": ["R02", "R01"], "lapisan": false,
+   "prompt": "Inside {RUMAH}, at the front door: SUAMI has just come home, balancing on one foot while pulling off one shoe, a black work backpack on his shoulder, smiling apologetically and raising one hand. Further back, LILY stands in the kitchen doorway holding a dish towel. SUAMI: {SUAMI}. LILY: {LILY}."},
+  {"id": "G02", "tahap": 2, "rasio": "9:16", "acuan": ["R01"], "lapisan": false,
+   "prompt": "Medium shot in the kitchen of {RUMAH}: LILY stands beside the gas stove holding a dish towel, giving a small polite smile and a slight nod. LILY: {LILY}."},
+  {"id": "G03", "tahap": 2, "rasio": "9:16", "acuan": ["R02"], "lapisan": false,
+   "prompt": "SUAMI stands at the open front door of {RUMAH}, ready to leave, turning his head back over his shoulder with a curious friendly expression, one hand on the door handle, soft evening light outside. SUAMI: {SUAMI}."},
+  {"id": "G04", "tahap": 2, "rasio": "9:16", "acuan": ["R01"], "lapisan": false,
+   "prompt": "Close medium shot of LILY standing frozen in front of the gas stove in {RUMAH}, blank tired stare into space, steam rising softly from a pot. LILY: {LILY}."},
+  {"id": "G05", "tahap": 3, "rasio": "9:16", "acuan": ["R01"], "lapisan": false,
+   "prompt": "LILY sweeping the floor with a broom in the living room of {RUMAH}, a laundry basket and a cooking pot nearby, a large calm empty pastel space above her head. LILY: {LILY}."},
+  {"id": "G06", "tahap": 3, "rasio": "9:16", "acuan": ["R01"], "lapisan": false,
+   "prompt": "In the kitchen of {RUMAH}, LILY sits on a small plastic stool in front of a sink full of unwashed plates, chin resting on her hand, staring into space, with a large empty pastel space above her head. LILY: {LILY}."},
+  {"id": "G07", "tahap": 3, "rasio": "9:16", "acuan": ["R01", "R02"], "lapisan": false,
+   "prompt": "On a plain soft peach background, LILY walks slightly bent forward carrying a huge tangled ball of pastel yarn on her back, while SUAMI walks beside her empty-handed, smiling and unaware. Gentle and slightly funny, not sad. LILY: {LILY}. SUAMI: {SUAMI}."},
+  {"id": "G08", "tahap": 3, "rasio": "9:16", "acuan": ["R01", "R02"], "lapisan": false,
+   "prompt": "In the living room of {RUMAH}, LILY hands a small closed notebook to SUAMI; SUAMI receives it with both hands and nods seriously like accepting an important mission. LILY: {LILY}. SUAMI: {SUAMI}."},
+  {"id": "G09", "tahap": 3, "rasio": "9:16", "acuan": ["R01"], "lapisan": false,
+   "prompt": "At night, LILY sits cross-legged on a simple sofa in {RUMAH}, typing on her phone with a slight mischievous smile, lit by a warm table lamp. LILY: {LILY}."},
+  {"id": "G10", "tahap": 4, "rasio": "9:16", "acuan": ["R02"], "lapisan": false,
+   "prompt": "Night at a simple Indonesian roadside coffee stall (warung kopi) with a wooden bench, hanging snack sachets and one warm bulb: SUAMI sits on the bench holding a glass of coffee in one hand and staring very seriously at his phone in the other hand. SUAMI: {SUAMI}."},
+  {"id": "G11", "tahap": 4, "rasio": "9:16", "acuan": ["R02", "G10"], "lapisan": false,
+   "prompt": "Close medium shot of SUAMI at the same night coffee stall, puzzled face, scratching his head, with a round thought bubble above him containing one red shallot. SUAMI: {SUAMI}."},
+  {"id": "G12", "tahap": 4, "rasio": "9:16", "acuan": [], "lapisan": false,
+   "prompt": "A single small red shallot sitting alone on an empty wooden kitchen shelf under a soft spotlight, cozy and slightly funny mood, the kitchen of {RUMAH} softly blurred behind."}
+ ]
+}

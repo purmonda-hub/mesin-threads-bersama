@@ -1,0 +1,11 @@
+{
+  "_keterangan": "FORMAT tulis (teknik pemicu) yang hidup di Threads Indonesia, TERVERIFIKASI mesin akun percontohan (post dibaca satu per satu). Sumber: Panduan Gemini KREANA 8 Nov pagi §4. FORMAT = alat pemicu yang bisa diisi topik niche apa saja; BUKAN tren. Format lama yang naik ulang boleh dipakai asal tidak diklaim 'lagi rame'. Diperbarui saat panduan/riset tren baru masuk.",
+  "diperbarui": "2026-11-08",
+  "format": [
+    {"nama": "'warga, tolong selamati/semangati ...'", "akun": 3, "like_per_akun": 16700, "status": "baru (pertama 2026-10-31)", "mekanisme": "perjuangan kecil-konkret yang jarang dirayakan + stakes nyata + gong SATU gambar -> pembaca menyetor orang rumahnya sendiri dan kirim doa (akun percontohan 7 Nov: +2 jam 1.065 views/70 suka/9 balasan asli)"},
+    {"nama": "'seporsi kemenangan/kebahagiaan' / 'kasih aku selamat warga'", "akun": 3, "like_per_akun": 4371, "status": "template berulang (pertama 2026-04-10)", "mekanisme": "menang kecil yang konkret; tanpa stakes jadi sekadar lucu"},
+    {"nama": "'in this economy ...'", "akun": 13, "like_per_akun": 2855, "status": "template berulang (pertama 2025-09-12)", "mekanisme": "keresahan harga/gaji dibungkus satu adegan konkret"},
+    {"nama": "'istri to istri' / 'men to men' / 'suami ke suami'", "akun": 11, "like_per_akun": null, "status": "template berulang (pertama 2026-05-27)", "mekanisme": "bisikan ke kelompok A supaya kelompok B membagikan/men-tag; ditutup 'kenapa?'"},
+    {"nama": "'spill ... aku duluan' / 'kasih tau 1 realita'", "akun": 4, "like_per_akun": null, "status": "template berulang (pertama 2026-09-26)", "mekanisme": "tanya umpan + cerita sendiri yang menggantung -> setoran cerita"}
+  ]
+}

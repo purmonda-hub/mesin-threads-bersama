@@ -1,0 +1,63 @@
+{
+ "label_ai": "ilustrasi & suara dibantu AI",
+ "musik": {"src": "~/lily-reels/musik/bgm_ceria_0.wav", "volume": 0.13},
+ "sorot": ["masak", "mati.", "terserah", "terserah.\"", "Mental", "load.", "keliatan.", "jalan.", "aku.", "satu", "urusan,", "gampang.\"", "bawang", "Mas.", "Kirim"],
+ "adegan": [
+  {"id": "A01", "seg": ["S01", "S02", "S03", "S04", "S05"], "gambar": "B1", "kamera": "masuk",
+   "tokoh": [
+    {"pose": [{"id": "SA1"}, {"id": "SA2", "pada": ["S03", "Padahal"]}], "x": 770, "y": 1420, "skala": 0.86, "napas": 0.01, "goyang": 8, "masuk": 0.05},
+    {"pose": [{"id": "LA1"}, {"id": "LA2", "pada": ["S02", "otakku"]}, {"id": "LA1", "pada": ["S03", "Padahal"]}, {"id": "LA3", "pada": ["S04", "terserah"]}],
+     "x": 300, "y": 1420, "skala": 0.86, "napas": 0.012, "goyang": 9, "masuk": 0.35}],
+   "tempel": [
+    {"jenis": "chip", "teks": "besok mau masak apa?", "pada": ["S01", "besok"], "sampai": ["S02"], "x": 720, "y": 330, "putar": -3},
+    {"jenis": "chip", "teks": "loading...", "pada": ["S02", "mati."], "sampai": ["S03"], "x": 300, "y": 360, "putar": 4, "warna": "#FFE7A3"},
+    {"jenis": "chip", "teks": "aku beliin sekalian!", "pada": ["S03", "Mau"], "sampai": ["S04"], "x": 740, "y": 330, "putar": -2},
+    {"jenis": "chip", "teks": "...terserah.", "pada": ["S04", "terserah"], "x": 320, "y": 360, "putar": 4}]},
+  {"id": "A02", "seg": ["S06"], "gambar": null, "warna": "#F6D2C2",
+   "tokoh": [{"pose": [{"id": "LA4"}], "x": 540, "y": 1420, "skala": 0.72, "napas": 0.012, "goyang": 8}],
+   "tempel": [{"jenis": "judul", "teks": "MENTAL LOAD", "sub": "beban mikir", "pada": ["S06", "Mental"], "y": 200}]},
+  {"id": "A03", "seg": ["S07", "S08"], "gambar": "B2", "kamera": "kanan",
+   "tokoh": [{"pose": [{"id": "LA5"}], "x": 540, "y": 1430, "skala": 0.74, "napas": 0.012, "goyang": 9}],
+   "tempel": [
+    {"jenis": "chip", "teks": "kerjaan yang nggak keliatan", "pada": ["S07", "nggak"], "sampai": ["S08"], "x": 540, "y": 300, "warna": "#FFE7A3"},
+    {"jenis": "chip", "teks": "1. inget yang mau habis", "pada": ["S08", "Inget"], "x": 540, "y": 190, "warna": "#FFE7A3"},
+    {"jenis": "chip", "teks": "2. nyari pilihan", "pada": ["S08", "Nyari"], "x": 540, "y": 290, "warna": "#FFE7A3"},
+    {"jenis": "chip", "teks": "3. mutusin", "pada": ["S08", "Mutusin."], "x": 540, "y": 390, "warna": "#FFE7A3"},
+    {"jenis": "chip", "teks": "4. ngecek", "pada": ["S08", "Ngecek."], "x": 540, "y": 490, "warna": "#FFE7A3"}]},
+  {"id": "A04", "seg": ["S09", "S10"], "gambar": "B3", "kamera": "masuk",
+   "tokoh": [{"pose": [{"id": "LA6"}], "x": 540, "y": 1440, "skala": 0.78, "napas": 0.012, "goyang": 5}],
+   "tempel": [
+    {"jenis": "chip", "teks": "badan duduk, kepala jalan", "pada": ["S09", "kepala"], "sampai": ["S10"], "x": 540, "y": 300},
+    {"jenis": "chip", "teks": "sabun tinggal dikit", "pada": ["S10", "Sabun"], "x": 420, "y": 230, "putar": -3},
+    {"jenis": "chip", "teks": "gas mau abis?", "pada": ["S10", "Gas"], "x": 690, "y": 350, "putar": 3},
+    {"jenis": "chip", "teks": "kulkas bau, itu apa?", "pada": ["S10", "Kulkas"], "x": 450, "y": 470, "putar": -2}]},
+  {"id": "A05", "seg": ["S11"], "gambar": null, "warna": "#F9DCC4",
+   "tokoh": [
+    {"pose": [{"id": "LA7"}], "x": 330, "y": 1420, "skala": 0.8, "napas": 0.012, "goyang": 7},
+    {"pose": [{"id": "SA3"}], "x": 820, "y": 1420, "skala": 0.8, "napas": 0.01, "goyang": 12, "masuk": 0.6}],
+   "tempel": [{"jenis": "chip", "teks": "\"mau masak apa?\"", "pada": ["S11", "mau"], "x": 760, "y": 360, "putar": 3},
+              {"jenis": "chip", "teks": "balik ke aku lagi", "pada": ["S11", "balik"], "x": 330, "y": 300, "putar": -3, "warna": "#FFE7A3"}]},
+  {"id": "A06", "seg": ["S12"], "gambar": "B1", "kamera": "kiri",
+   "tokoh": [
+    {"pose": [{"id": "LA8"}], "x": 330, "y": 1420, "skala": 0.86, "napas": 0.012, "goyang": 8},
+    {"pose": [{"id": "SA4"}], "x": 770, "y": 1420, "skala": 0.86, "napas": 0.01, "goyang": 8, "masuk": 0.3}],
+   "tempel": [{"jenis": "chip", "teks": "satu urusan, dari awal sampai akhir", "pada": ["S12", "satu"], "x": 540, "y": 300, "warna": "#FFE7A3"}]},
+  {"id": "A07", "seg": ["S13", "S14"], "gambar": "B3", "kamera": "diam",
+   "tokoh": [{"pose": [{"id": "LA9"}], "x": 540, "y": 1440, "skala": 0.78, "napas": 0.012, "goyang": 8}],
+   "tempel": [
+    {"jenis": "chat", "dari": "aku", "teks": "mulai besok, menu urusan kamu ya", "pada": ["S13", "mulai"], "y": 170},
+    {"jenis": "chat", "dari": "dia", "teks": "gampang", "pada": ["S14", "gampang.\""], "y": 400}]},
+  {"id": "A08", "seg": ["S15"], "gambar": "B4", "kamera": "masuk",
+   "tokoh": [{"pose": [{"id": "SA5"}], "x": 540, "y": 1450, "skala": 0.82, "napas": 0.01, "goyang": 5}],
+   "tempel": [
+    {"jenis": "lencana", "teks": "22.00", "pada": ["S15"], "x": 190, "y": 200},
+    {"jenis": "chat", "dari": "dia", "teks": "kita punya bawang merah nggak sih?", "pada": ["S15", "Kita"], "y": 290}]},
+  {"id": "A09", "seg": ["S16"], "gambar": "B4", "kamera": "mundur",
+   "tokoh": [{"pose": [{"id": "SA6"}], "x": 540, "y": 1450, "skala": 0.86, "napas": 0.012, "goyang": 10}],
+   "tempel": [{"jenis": "judul", "teks": "SELAMAT DATANG", "sub": "di mental load, Mas", "pada": ["S16", "Selamat"], "y": 180}]},
+  {"id": "A10", "seg": ["S17"], "gambar": null, "warna": "#F6D2C2",
+   "tokoh": [{"pose": [{"id": "LA10"}], "x": 540, "y": 1420, "skala": 0.8, "napas": 0.012, "goyang": 10}],
+   "tempel": [{"jenis": "chip", "teks": "kirim ke orang rumah", "pada": ["S17", "Kirim"], "x": 540, "y": 260, "warna": "#FFE7A3"},
+              {"jenis": "chip", "teks": "yang suka nanya \"mau masak apa\"", "pada": ["S17", "suka"], "x": 540, "y": 370}]}
+ ]
+}

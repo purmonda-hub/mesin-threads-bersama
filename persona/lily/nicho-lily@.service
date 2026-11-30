@@ -1,0 +1,15 @@
+[Unit]
+Description=Lily: %i (pemilik 24 Nov "otomatis post lily")
+After=network-online.target
+
+[Service]
+Type=oneshot
+User=kerja
+Group=kerja
+WorkingDirectory=/home/kerja/mesin-lily
+EnvironmentFile=/etc/nicho/otak.env
+Environment=NICHO_DB=/home/kerja/.config/threads-goresanlily/lily.db PYTHONPATH=/home/kerja/mesin-lily HOME=/home/kerja
+Environment=PATH=/home/kerja/.local/bin:/usr/local/bin:/usr/bin:/bin
+ExecStart=/usr/bin/python3 /home/kerja/mesin-lily/persona/lily/harian.py %i
+TimeoutStartSec=3600
+Nice=8

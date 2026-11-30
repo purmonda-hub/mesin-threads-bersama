@@ -1,0 +1,123 @@
+[
+ {
+  "id": "S01",
+  "suara": "lily",
+  "tempo": 1.18,
+  "jeda_sebelum": 0.3,
+  "teks": "Tadi suamiku pulang, sepatu belum dilepas udah izin, \"aku keluar bentar ya, ngopi sama temen kantor.\""
+ },
+ {
+  "id": "S02",
+  "suara": "lily",
+  "tempo": 1.18,
+  "jeda_sebelum": 0.35,
+  "teks": "Aku bilang iya. Beneran iya, dia jarang keluar."
+ },
+ {
+  "id": "S03",
+  "suara": "lily",
+  "tempo": 1.18,
+  "jeda_sebelum": 0.45,
+  "teks": "Udah di pintu, dia nengok lagi. \"Eh, besok mau masak apa? Biar sekalian aku beliin.\""
+ },
+ {
+  "id": "S04",
+  "suara": "lily",
+  "tempo": 1.18,
+  "jeda_sebelum": 0.4,
+  "teks": "Aku diem lama. Terus jawab, \"terserah.\""
+ },
+ {
+  "id": "S05",
+  "suara": "lily",
+  "tempo": 1.18,
+  "jeda_sebelum": 0.3,
+  "teks": "Padahal aku paling sebel kalau nanya terus dijawab terserah."
+ },
+ {
+  "id": "S06",
+  "suara": "lily",
+  "tempo": 1.18,
+  "jeda_sebelum": 0.5,
+  "teks": "Ternyata capek kayak gini ada namanya. Mental load. Beban mikir.",
+  "ucap": "Ternyata capek kayak gini ada namanya. Mental lod. Beban mikir."
+ },
+ {
+  "id": "S07",
+  "suara": "lily",
+  "tempo": 1.18,
+  "jeda_sebelum": 0.35,
+  "teks": "Kerjaan rumah kan keliatannya nyuci, masak, nyapu."
+ },
+ {
+  "id": "S08",
+  "suara": "lily",
+  "tempo": 1.18,
+  "jeda_sebelum": 0.25,
+  "teks": "Padahal sebelum itu ada kerjaan yang nggak keliatan. Inget apa yang mau habis, nyari pilihannya, mutusin, terus ngecek udah beres belum."
+ },
+ {
+  "id": "S09",
+  "suara": "lily",
+  "tempo": 1.18,
+  "jeda_sebelum": 0.35,
+  "teks": "Yang bikin capek, kerjaan ini nggak ada yang liat. Badan udah duduk, kepala masih jalan."
+ },
+ {
+  "id": "S10",
+  "suara": "lily",
+  "tempo": 1.22,
+  "jeda_sebelum": 0.25,
+  "teks": "Sabun cuci tinggal dikit. Gas kayaknya mau abis. Kulkas bau, itu dari apa."
+ },
+ {
+  "id": "S11",
+  "suara": "lily",
+  "tempo": 1.18,
+  "jeda_sebelum": 0.45,
+  "teks": "Makanya \"mau masak apa\" itu, walaupun niatnya bantu, mikirnya tetep balik ke aku."
+ },
+ {
+  "id": "S12",
+  "suara": "lily",
+  "tempo": 1.18,
+  "jeda_sebelum": 0.35,
+  "teks": "Bantuan yang beneran kerasa itu ngambil satu urusan dari awal sampai akhir. Kalau cuma nanya \"mau dibantuin apa\", aku masih harus mikir."
+ },
+ {
+  "id": "S13",
+  "suara": "lily",
+  "tempo": 1.18,
+  "jeda_sebelum": 0.45,
+  "teks": "Jadi aku chat dia, \"mulai besok, menu urusan kamu ya. Aku yang masak.\""
+ },
+ {
+  "id": "S14",
+  "suara": "lily",
+  "tempo": 1.18,
+  "jeda_sebelum": 0.3,
+  "teks": "Dia bales, \"oke, gampang.\""
+ },
+ {
+  "id": "S15",
+  "suara": "lily",
+  "tempo": 1.18,
+  "jeda_sebelum": 0.5,
+  "teks": "Jam sepuluh malem, masih di warung kopi, dia chat lagi. \"Kita punya bawang merah nggak sih?\""
+ },
+ {
+  "id": "S16",
+  "suara": "lily",
+  "tempo": 1.1,
+  "jeda_sebelum": 0.6,
+  "teks": "Selamat datang di mental load.",
+  "ucap": "Selamat datang di mental lod."
+ },
+ {
+  "id": "S17",
+  "suara": "lily",
+  "tempo": 1.18,
+  "jeda_sebelum": 0.5,
+  "teks": "Di rumah kalian, urusan apa yang cuma kamu yang inget?"
+ }
+]

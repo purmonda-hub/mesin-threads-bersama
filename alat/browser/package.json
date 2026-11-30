@@ -1,0 +1,8 @@
+{
+  "name": "nicho-browser",
+  "private": true,
+  "description": "Pembaca Chrome berlogin mesin nicho lewat CDP 127.0.0.1 (playwright-core, tanpa unduh browser).",
+  "dependencies": {
+    "playwright-core": "^1.50.0"
+  }
+}

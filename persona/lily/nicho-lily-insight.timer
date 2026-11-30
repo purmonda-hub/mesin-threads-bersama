@@ -1,0 +1,10 @@
+[Unit]
+Description=Jadwal Lily insight
+
+[Timer]
+OnCalendar=*-*-* 08:30:00
+Unit=nicho-lily@insight.service
+Persistent=false
+
+[Install]
+WantedBy=timers.target

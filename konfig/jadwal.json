@@ -1,0 +1,79 @@
+{
+  "_keterangan": "Jadwal fase UJI ALAT (arahan pemilik 7 Nov: posting tiap 3-4 jam). Disesuaikan dengan data setelah +-1 minggu. Lihat docs/rancangan/mesin-nicho-v0.md §7. 8 Nov: OTOMASI PENUH dinyalakan atas perintah pemilik (timer systemd nicho-otomat-*). 8 Nov: nimbrung 8/hari (hanya kiriman mesin dihitung, TS berbeda), atas perintah pemilik. 11 Nov: jam slot digeser ke sore-malam & jatah nimbrung pagi dibatasi (docs/kalibrasi/konten-ramai-jam-2026-11-11.md).",
+  "zona": "WIB",
+  "jam_aktif": ["05:00", "23:00"],
+  "slot": ["13:00", "20:30"],
+  "geser_acak_menit": 10,
+  "radar_sebelum_slot_menit": 45,
+  "slot_berikut": {
+    "_catatan": "Pemilik 20 Nov 13.1x (post 09.58 cuma 48 views): \"postingnya pake jam peak aja dan sehari 1-2 aja\". Rencana 5 slot (18 Nov) dibatalkan. Jam peak dari data akun ini 13-19 Nov: malam 20.5x-21.0x (104/126/188/4.200 views) dan siang 13.2x (97/157/160; +3 jam 73-150); pagi 09.58 = 48 @+3 jam. Jadi kembali ke 13:00 & 20:30 (post terbit ±20 menit sesudah slot). Rem volume -> hanya 20:30.",
+    "mulai": "2026-11-20",
+    "slot": ["13:00", "20:30"],
+    "post_per_hari": 2,
+    "jeda_min_post_menit": 300
+  },
+  "rem_volume": {
+    "_catatan": "Bila 3 post utama terakhir semuanya sepi di jam pertama (< max(10, 1/3 median +1 jam 14 hari)), 24 jam hanya slot_rem + evaluasi langsung + kabar WA (otomat.rem_volume).",
+    "post_berturut": 3,
+    "views_1j_min": 10,
+    "jam": 24,
+    "slot_rem": ["20:30"]
+  },
+  "kaizen": {
+    "_catatan": "Pemilik 18 Nov: \"perbaikan terus menerus (kaizen), jangan reset, simpan apa yang salah jangan diulangi, wajib breakout 3x seminggu\" + \"lihat cara kerja mesin Sekar\". alat/evaluasi.py: buku kaizen (tabel kaizen) diperbarui dengan bukti post; bedah tiap post di +2 dan +24 jam + tinjau malam. Breakout = views post utama >= max(10x median 14 hari, 300) atau >= 500 suka & 50 balasan (definisi Sekar). Ambang 300/10x = pilihan Claude, belum dari pemilik. Balasan (nimbrung) tidak dihitung ke target.",
+    "target_breakout_per_minggu": 3,
+    "breakout_kali_median": 10,
+    "breakout_views_min": 300,
+    "syarat_min_bukti": 4,
+    "gugur_min_lawan": 3,
+    "titik_bedah_jam": [2, 24]
+  },
+  "jawab": {
+    "_catatan": "Pemilik 18 Nov: \"ya buat balas otomatis\" + \"jangan semua komen dibalas, nalar dulu urgensi balasannya\". alat/jawab.py (dipanggil pantau, paling cepat tiap 30 menit): balasan orang di kiriman kita <= 24 jam dinilai urgensinya 0-3; hanya 2-3 yang dijawab, maks 2 per putaran & balasan_per_hari di batas, jeda 20 menit. Tanya AI/bot tidak dijawab (dikabarkan). Politik/aksi & topik terlarang tidak dijawab. Sebelumnya: 33 dari 92 kiriman dibalas orang, 0 dijawab.",
+    "aktif": true,
+    "tiap_menit": 30,
+    "kiriman_jam": 72,
+    "balasan_umur_jam": 24,
+    "halaman_per_jalan": 3,
+    "urgensi_min": 2,
+    "kirim_per_jalan": 2
+  },
+  "batas": {
+    "balasan_per_hari": 5,
+    "jeda_min_balasan_menit": 20,
+    "post_per_hari": 2,
+    "jeda_min_post_menit": 180,
+    "nimbrung_per_hari": 8,
+    "nimbrung_umur_target_maks_menit": 60,
+    "nimbrung_balasan_target_maks": 100,
+    "balasan_per_post": 30,
+    "jeda_min_nimbrung_menit": 60,
+    "nimbrung_pagi": {
+      "sampai": "14:00",
+      "maks": 3
+    }
+  },
+  "evaluasi_menit": {
+    "plus_2jam": 120,
+    "plus_24jam": 1440
+  },
+  "draf_per_slot": 8,
+  "arsip_otomatis": true,
+  "_catatan_arsip": "19 Nov siang, pemilik: \"kalau konten jelek mending diarsip, tapi yang bagus2 kayak yang baru2 ga perlu arsip\" -> arsip DINYALAKAN lagi dengan arsip_syarat sempit (>= 72 jam, <= 19 views, 0 suka; 3/hari). Aturan +24j GAGAL saja tidak dipakai lagi karena menandai post terbaik minggu itu (104-188 views) sebagai gagal. 19 Nov (handover Sekar 19 Nov, pemilik: \"pelajari dan terapkan\"): Wane 17 Nov 20.4x menghentikan arsip karena angka untuk Sekar & Tiwi; yang diarsip HANYA post yang dibatasi Threads; arsip lama dibiarkan (\"biarin aja\"). Nicho mengikuti: arsip_otomatis false; 3 post yang terlanjur diarsip 19 Nov 10.42-10.44 (8, 9, 11 Nov; 0-2 views) dibiarkan. Pemilik 18 Nov malam (\"postingan gagal kita mending di arsip\" -> \"1 ya\"): arsip DIMULAI 18 Nov, 3 per hari, terburuk dulu (Sekar juga mengarsipkan post gagal). Pemilik 13 Nov (\"1 ya ikut Sekar\"): ARSIP v3 seperti handover 12 Nov: +2 jam hanya dicatat, post yang pada +24 jam dinilai GAGAL diarsip (angka dicatat dulu, tidak pernah dihapus). Mulai 20 Nov, SESUDAH uji sebaran 12-19 Nov (selama uji tidak ada arsip). Paling banyak 2 arsip per hari (8 Nov pagi 6 arsip sekaligus dicurigai ikut memperburuk sebaran), yang terburuk dulu, profil selalu menyisakan minimal 3 post. Riwayat: 8 Nov malam pemilik mematikan arsip otomatis.",
+  "slot_kutip": [],
+  "_catatan_kutip": "Pemilik 10 Nov malam: \"jalankan juga quote\". Slot di daftar ini dicoba sebagai KUTIPAN (quote post bermedia yang sedang ramai) lebih dulu; bila tidak ada yang layak, slot itu menjadi post biasa. Kosongkan untuk mematikan.",
+  "_catatan_slot": "12 Nov ±14.5x (pemilik: \"jam postingnya sudah dianalisa? kenapa ga cari jam yang hasilnya bagus\"): dua slot uji dipilih dari tiga sumber. (1) Insights akun nicho, jam penonton paling aktif: Selasa 19-22 (19,2 rb penonton), Senin 13-16 (12 rb), Minggu 13-16 (11,7 rb). (2) Radar 730 post 7-12 Nov per jam terbit: 21-22 median 424 suka & 41% tembus 1.000; 20-21 392 & 34%; 12-14 202 & 25%; terburuk 00-06 dan 22-24. (3) Catatan Sekar: post Minggu 19.50 = 2.265 views, 07.28 = 65 views (\"jam terburuk\"), 15.11 = 168. Pilihan pertama 06:00 dan 18:30 hanya diambil dari slot lama, bukan dari data ini. Samakan pasang/vps/systemd/nicho-otomat-{slot,radar}.timer bila daftar ini diubah.",
+  "_catatan_nimbrung_pagi": "11 Nov: balasan mesin yang terkirim sebelum 14.00 median 37-71 views (0 dari 12 tembus 200), 14.00-24.00 median 214-1.351 (8 dari 13). Sebelum 14.00 paling banyak 3 balasan; 5 sisanya untuk sore-malam. Hapus kunci batas.nimbrung_pagi untuk mematikan.",
+  "nimbrung_otomatis": true,
+  "_catatan_nimbrung_otomatis": "Pemilik 12 Nov ±14.0x: \"kalau jawab auto aja, ga perlu nunggu aku\". Balasan (nimbrung) dikirim langsung tanpa kartu WA dan tanpa menunggu: pilihan skor data tertinggi yang BUKAN politik/aksi. Utas politik/aksi tidak dipilih untuk balasan otomatis. Gerbang fakta + juri tetap berlaku. Post dan kutipan tetap lewat kartu WA. false = kembali menunggu 10 menit.",
+  "_uji_sebaran": "UJI B (riset-0-views.md), disetujui pemilik 12 Nov ±14.3x: post utama diturunkan dari 5 menjadi 2 per hari (13:00 dan 20:30, lihat _catatan_slot) selama 7 hari, 12-19 Nov, tanpa kutipan dan tanpa arsip, untuk melihat apakah views post utama kembali (8-12 Nov: 0-7 views per post, dari mesin maupun HP). Slot sebelumnya: 06:00, 09:30, 15:00, 18:30, 21:45; slot_kutip 06:00 dan 15:00; post_per_hari 5. Evaluasi 19 Nov: bandingkan views post 13-19 Nov dengan 8-12 Nov, lalu putuskan.",
+  "arsip_mulai": "2026-11-18",
+  "arsip_aturan": ["+24j GAGAL"],
+  "arsip_per_hari": 3,
+  "arsip_syarat": {
+    "_catatan": "Pemilik 19 Nov (konten jelek diarsip, yang bagus tidak): hanya post utama umur >= 72 jam, views <= 19, 0 suka. Data 19 Nov: 9 post memenuhi (hampir semua periode mati 8-12 Nov); post 104-188 views TIDAK tersentuh. Berlaku hanya bila arsip_otomatis true.",
+    "umur_jam_min": 72,
+    "views_maks": 19,
+    "suka_maks": 0
+  }
+}

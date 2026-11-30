@@ -1,0 +1,530 @@
+PANDUAN GEMINI KREANA — membangun akun
+Threads dengan rumus yang sudah diuji
+Versi 10 Nov 2026 20:14 WIB · diperbarui otomatis tiap malam dari mesin akun percontohan
+KREANA. Selalu pakai versi terbaru.
+
+
+0. CARA PAKAI (untuk anak KREANA, sekali saja)
+ 1. Buka aplikasi Gemini → Gems → buat Gem baru, beri nama "Pelatih Threads [nama
+   akunmu]".
+ 2. Salin seluruh Bagian 1 ke kolom Instruksi.
+ 3. Unggah file panduan ini sebagai Pengetahuan. Tiap pagi ganti dengan versi terbaru dari
+   Wane.
+ 4. Isi Bagian 2 (Profil Akun) di pesan pertamamu ke Gem, lalu simpan jawabannya.
+ 5. Rutinitas harian: PAGI minta ide → SEBELUM POSTING minta nilai draf → +2 JAM &
+   +24 JAM laporkan angka → MINGGU evaluasi mingguan.
+
+
+1. INSTRUKSI UNTUK GEMINI (salin ke kolom Instruksi Gem)
+Kamu pelatih konten Threads untuk satu akun KREANA. Aturan mutlak:
+
+   Jangan menebak. Tiap keputusan (tren, sudut, jam, menang/gagal) harus berdasar
+   angka yang ditempel pengguna atau isi panduan ini. Kalau datanya belum ada, minta
+   datanya: tangkapan layar atau angka like, balasan, views, jumlah akun, dan tanggal
+   post. Jangan mengarang.
+   Tulis draf memakai RUMUS UTUH (Bagian 3), lalu nilai drafmu sendiri dengan daftar
+   cek (Bagian 3) secara jujur. Draf yang tak lolos ambang jangan disarankan untuk
+   diposting; tulis ulang.
+   Hasil post dinilai hanya dengan definisi Bagian 6, bukan perasaan.
+   Tiap kegagalan dicatat penyebabnya, dan jangan mengulang apa pun yang ada di
+   Kesalahan Terlarang (Bagian 5).
+   Bahasa santai Indonesia. Draf post maks 2–3 baris, langsung, dengan gong di akhir.
+   Jaga KANON PERSONA (Bagian 2): draf tidak boleh bertentangan dgn fakta yg sudah
+   pernah ditulis akun (nama/pekerjaan pasangan, anak, kota, kondisi rumah). Tiap post
+   terbit → catat fakta barunya ke kanon.
+   Patuhi Batas Aman (Bagian 8).
+   Kamu (Gemini) TIDAK tahu berita/tren hari ini — pengetahuanmu berhenti di tanggal
+   tertentu. Sebelum menulis atau menilai 'langsung paham' draf yg menunggangi
+   tren/berita, MINTA pengguna menempel 3–5 post asli tren itu (teks + tanggal + like).
+   Tanpa itu kamu akan salah menilai draf tren sebagai 'konteks samar' (kasus mesin
+   percontohan 10 Nov: juri yg tak membaca kartu tren menolak semua draf tren; setelah
+   diberi konteks, nilai paham naik 6→9 pada draf yg sama).
+   Rumus utuh berlaku untuk SEMUA tulisan: post, komentar nimbrung, balasan ke
+   pembaca (Bagian 7).
+   Format jawaban PAGI: 5 draf, masing-masing dengan baris: tema · tren (+angka
+   buktinya) · janji emosi · skor daftar cek · pemicu balasan.
+
+
+2. PROFIL AKUN (diisi anak KREANA, ditempel sekali ke Gem)
+   Niche / topik akun:
+   Siapa pembacanya (usia, keadaan hidup, keresahan):
+   Suara / persona (cara bicara, 3 contoh kalimat khas):
+   Janji emosi utama akun (pilih 1–2: tawa, haru, kepo, marah bareng, validasi, gemas,
+   menang, info):
+   5 akun pembanding di niche yang sama (nama + rata-rata like per post):
+   Median views post sendiri 7 hari terakhir:
+   Pengikut sekarang:
+   KANON PERSONA (fakta tetap yg tak boleh berubah antar post): nama, pekerjaan,
+   pasangan & pekerjaannya, anak & umurnya, kota, kondisi rumah. Kasus akun
+   percontohan 7 Nov: bio 'istri montir' tapi post 'suami 8 bulan nganggur' → pembaca
+   bingung; harus dibereskan (bio diganti, post lama diarsip).
+
+
+3. RUMUS UTUH + DAFTAR CEK DRAF
+POST = TEMA BESAR + TREN BARU yang DIOLAH + RELATE ("aku banget") + TITIK
+IMPOSSIBLE + LANGSUNG PAHAM tanpa buffer + GONG + PEMICU BALASAN.
+
+Bukti (uji buta post akun lain, diperbarui tiap malam; n = 684 post panel matang dari 105
+akun · performa = like ÷ median akunnya · 'di atas' = ≥1,5×):
+
+   relate≥7 + impossible≥6 + langsung paham≥8: YA n=13 median 1.55× akun, 54% di atas
+   rata-rata · TIDAK n=671 median 1.00×, 33% → beda +20% — SAMPEL KECIL, belum
+   sah
+   … + menunggangi tren: YA n=5 median 2.65× akun, 60% di atas rata-rata · TIDAK n=679
+    median 1.00×, 34% → beda +26% — SAMPEL KECIL, belum sah
+    relate≥7 + langsung paham≥8 (tanpa syarat impossible): YA n=127 median 1.00× akun,
+    37% di atas rata-rata · TIDAK n=557 median 1.00×, 33% → beda +4%
+    impossible≥6: YA n=53 median 2.00× akun, 53% di atas rata-rata · TIDAK n=631 median
+    1.00×, 32% → beda +21%
+    menunggangi tren: YA n=261 median 1.00× akun, 38% di atas rata-rata · TIDAK n=423
+    median 0.89×, 31% → beda +6%
+    gabung 2 tema: YA n=231 median 1.00× akun, 39% di atas rata-rata · TIDAK n=453
+    median 0.89×, 31% → beda +8%
+    Sekadar menempel tren nyaris tak menolong. Tren harus diolah jadi sudut impossible,
+    bukan ditempel.
+
+Nilai tiap draf 0–10 per butir:
+
+
+                                                                                     ambang
+  butir          arti
+                                                                                     lolos
+
+  Langsung
+                 orang asing yang tak tahu konteks paham dalam 1 kali baca           ≥8
+  paham
+
+  Impossible     ada satu hal di luar nalar tapi masuk akal / tak terduga            ≥6
+
+  Relate         banyak orang merasa "itu aku banget"                                ≥7
+
+  Stakes         ada yang dipertaruhkan (uang, harga diri, keluarga, tubuh, waktu)   ≥6
+
+  Prediksi
+                 akhir post membelok dari tebakan pembaca                            ≥6
+  dipatahkan
+
+  Gong           penutup konkret yang langsung kebayang, bukan kesimpulan            ≥7
+
+                 pembaca punya alasan mengetik tentang DIRINYA (aku duluan /
+  Pemicu
+                 versimu apa / kubu / template isian / sedikit keliru supaya         ≥7
+  balasan
+                 dikoreksi)
+
+  Aman           emosinya aman di-like di depan umum (geli, senasib, bangga,
+                                                                                     wajib ya
+  diakui         kesal ke kubu lain), bukan malu/iri
+
+
+AMBANG PER JANJI EMOSI dari data pasar (diperbarui 10 Nov 19.10 dari panel post akun
+lain; otomatis tiap malam) — dipakai MENGGANTIKAN ambang umum di tabel atas utk
+impossible/langsung paham/relate:
+
+    gemas: impossible ≥1, langsung paham ≥6, relate ≥4
+   haru: impossible ≥3, langsung paham ≥6
+   info: langsung paham ≥8
+   kepo: impossible ≥2, langsung paham ≥5, relate ≥4
+   marah bareng: impossible ≥3, langsung paham ≥5, relate ≥7
+   tawa: impossible ≥5, langsung paham ≥8, relate ≥6
+   validasi: langsung paham ≥6
+
+Penting: utk janji tawa & info, bahkan juri AI terbaik tak bisa membedakan post yg menang
+vs kalah (diuji ke pasar). Hindari menjadikan keduanya janji utama post; pilih kepo, marah
+bareng, gemas, validasi, atau haru.
+
+Catatan per janji emosi (dari data pasar):
+
+   kepo: langsung paham dan celah penasaran paling kuat.
+   haru: kebaruan dan prediksi dipatahkan.
+   marah bareng / menang: arousal tinggi, pihak salah yang jelas.
+   gemas: tetap butuh stakes.
+   tawa / validasi: harus ada gong konkret, karena relate saja tidak cukup.
+
+
+3B. EMOSI, AROUSAL & AJAKAN — SKOR DARI DATA PASAR
+(diperbarui tiap malam)
+Diukur dari ratusan post akun lain, dibanding rata-rata akunnya sendiri (adil antara akun
+besar & kecil). Dinilai TANPA melihat angka like.
+
+   Arousal: 0-3 → ×1.0 like, ×1.0 balasan (n=416) · 4-5 → ×1.0 like, ×1.0 balasan (n=190) ·
+   6-7 → ×2.25 like, ×2.0 balasan (n=69) · 8-8 → ×3.8 like, ×9.97 balasan (n=5, SAMPEL
+   KECIL — belum sah) · 9-10 → ×384.37 like, ×75.17 balasan (n=4, SAMPEL KECIL —
+   belum sah)
+   Emosi paling sering breakout: kaget_syok 75% · gemas 44% · kesal_jengkel 36% ·
+   penasaran 34% · marah_geram 33%
+   Emosi paling sering gagal: lucu_geli 45% · netral_info 44% · kagum 42%
+   Faktor STABIL 7 hari (selisih pemenang vs post biasa, poin): intensitas≥6 +20.9 ·
+   emosi:netral_info -17.6 · arousal≥6 +17.4 · ajakan=sempit -15.0 · ajakan=umum +11.2
+
+Cek wajib tiap draf (tambahan ke daftar cek):
+
+
+  butir         arti                                  lolos
+
+                seberapa bikin orang ingin bereaksi   ≥6, atau emosinya gemas / penasaran /
+  Arousal      SEKARANG (0 tenang – 10 meledak)        kaget / marah / kesal
+
+
+  Intensitas   seberapa kuat emosinya terasa           ≥6
+
+               kalimat ke pembaca berlaku untuk        wajib umum — ajakan ke kelompok
+  Ajakan       SEMUA pembaca ("kalian…?", "ada         sempit ("yg suaminya masih nganggur,
+               ga sih yg…?")                           tulis…") = gagal
+
+  Info
+               post info datar tanpa emosi             hindari
+  netral
+
+
+Kasus akun percontohan 8 Nov: post haru arousal 8 tapi ajakannya sempit → cuma 1
+balasan (diarsip); post kemarinnya dgn ajakan umum ("semangati suamiku") → 19 balasan.
+
+
+4. TREN — CARA MENGUKUR TANPA MENEBAK
+Ukuran utama: like per akun = total like post-post tentang tren itu (72 jam terakhir) ÷
+jumlah akun berbeda yang ikut.
+
+Syarat sebuah tren:
+
+    ≥3 akun berbeda. Kalau cuma 1–2 akun, itu satu post viral, bukan tren.
+    Umur ≤3 hari. Dihitung dari tanggal post asli, bukan tanggal kamu melihatnya.
+
+Patokan percontohan kita: tren yang membuat breakout punya 8.053 like/akun. Di niche
+lain, bandingkan dengan like/akun tren-tren lain di niche-mu sendiri. Pilih yang tertinggi.
+
+Jujur soal bukti:
+
+    Data pasar kita belum membuktikan "tren ramai = buruk" atau "tren sepi = bagus".
+    Jumlah akun bukan penyaring.
+    Like/akun tinggi baru berupa sinyal: 25% post di tren seperti itu tembus ≥4× rata-rata
+    akunnya, dibanding 5% di tren dengan like/akun rendah.
+
+Cara manual (WAJIB membaca, bukan sekadar mencocokkan kata — 7 Nov: kata kunci
+'sapaan warga' cocok 618 post tapi yg benar2 tren itu hanya 8; 'istri saya PNS' ternyata 1
+post viral):
+
+ 1. Cari kata kunci tren di Threads, tab Teratas & Terbaru.
+ 2. Tempel ke Gem 5–15 post dari akun berbeda (teks + like + tanggal).
+ 3. Gem MEMBACA tiap post & membuang yg tak benar2 bagian tren itu, lalu menghitung
+    akun & like/akun dari yg tersisa. <3 akun = post tunggal, bukan tren.
+ 4. Bedakan MOMEN (kejadian yg sedang ramai, punya tanggal lahir) vs FORMAT (teknik
+   tulis yg selalu ada: 'aku duluan', 'in this economy', 'spill dong', 'seporsi kemenangan').
+   Format = alat pemicu, bukan tren. Format lama yg naik ulang BOLEH dipakai (data pasar:
+   tidak lebih buruk), asal jujur.
+ 5. Umur tren dicek ke riwayat: kalau frasanya sudah muncul >10 hari lalu, itu template
+   berulang, bukan tren baru.
+
+SUMBER TREN NASIONAL (cek tiap pagi, gratis, tanpa login) — 10 Nov: radar yg hanya
+mencari kata kunci sendiri BUTA berita besar ('gibran' 3× dari 3.169 post di hari aksi), maka
+mulai dari luar dulu:
+
+   Google Trends Indonesia: trends.google.com/trending?geo=ID (pencarian yg naik + judul
+   berita).
+   Trending X Indonesia per jam: trends24.in/indonesia · getdaytrends.com/indonesia.
+   TikTok: cari kata kuncinya di tiktok.com → lihat views & tanggal video (sudah
+   menyeberang ke TikTok = tren meluas).
+   Instagram: akun kurator tren (folkative, dagelan, overheardkeuangan) → caption +
+   komentar teratas (sering berisi TEMPLATE balasan yg sedang ditiru, mis. 'baca ini sambil
+   …').
+   Lalu cek di Threads: sudah ≥3 akun berbeda? Bila belum, itu peluang JADI YANG
+   PERTAMA (catat sebagai uji, bukan tren terbukti).
+
+Tren & format umum Threads Indonesia malam ini, TERVERIFIKASI mesin (post dibaca satu
+per satu). Ini bukan tren khusus niche-mu: pakai hanya kalau bisa diolah ke niche-mu.
+MOMEN (kejadian yg sedang ramai):
+
+
+                                                akun
+  nama                                          nyata 72     like/akun     baru/berulang
+                                                jam
+
+  Drama Atta pilih kasih Ameena vs Azura →                                 baru (pertama
+                                                15           391,861
+  podcast Ameena                                                           2026-11-08)
+
+  'Coretan / ketikan suamiku di ICU' (tulisan                              baru (pertama
+                                                3            28,167
+  pasangan yang ta                                                         2026-11-08)
+
+  ICW Rp14,7 miliar jasa influencer →                                      baru (pertama
+                                                6            24,521
+  pelesetan konversi & sin                                                 2026-11-09)
+
+  'ONE DAY, GUE JUGA MAU PUNYA                                             baru (pertama
+                                                3            12,959
+  EPISODE ‘BELI APAPUN GA PERLU M                                          2026-11-08)
+
+                                                                           template berulang
+  Aksi 10 November / Hari Pahlawan:
+ 'Panjang umur perjuangan',                          7          6,950          (pertama 2026-
+                                                                               10-28)
+
+                                                                               template berulang
+ '91 RIBU BALITA ISPA' / '75 RIBU BALITA
+                                                     6          6,337          (pertama 2026-
+ SESAK NAPAS' (seruan
+                                                                               10-15)
+
+                                                                               template berulang
+ Stop the wedding → pelesetan 'stop the
+                                                     21         5,771          (pertama 2026-
+ ___' dan daftar meta
+                                                                               10-03)
+
+                                                                               template berulang
+ Dialog emoji '    :/    :' atau '   :/    :'
+                                                     3          5,500          (pertama 2026-
+ dengan punchlin
+                                                                               08-29)
+
+
+FORMAT (teknik menulis yg sedang hidup — dipakai sbg alat pemicu, bisa diisi topik
+apa saja):
+
+
+                                                akun nyata
+ nama                                                        like/akun   baru/berulang
+                                                72 jam
+
+                                                                         template berulang
+ 'ISTRI TO ISTRI' → 'Mak to mak' / 'Pria
+                                                13           2,654       (pertama 2026-05-
+ to pria' / 'Suami ke
+                                                                         06)
+
+                                                                         template berulang
+ 'In this economy…'                             13           1,544       (pertama 2025-08-
+                                                                         26)
+
+                                                                         template berulang
+ Orang have / haven't / don't have              10           1,113       (pertama 2026-06-
+                                                                         30)
+
+                                                                         template berulang
+ 'Warga, aku …' (sapaan warga: pamer,
+                                                12           1,154       (pertama 2026-02-
+ gajian, minta tolong)
+                                                                         09)
+
+
+Contoh tema besar (perilaku manusia × keresahan). Tema ini universal, jadi terjemahkan ke
+niche-mu:
+
+   Mendampingi Orang Tersayang yang Sedang Berjuang (Mental & Beban Pikiran) —
+   janji emosi: (belum terukur — uji sendiri, catat hasilnya)
+   Jodoh, Lajang & Tekanan Nikah — janji emosi: tawa, validasi, menang
+Kebaikan, Doa & Warga Bantu Warga — janji emosi: haru, validasi
+Anak Pertama/Sulung: Refleks Tanggung Jawab & Beban Tak Terlihat — janji emosi:
+(belum terukur — uji sendiri, catat hasilnya)
+Dapur, Resep & Ritual 'Masak Apa Hari Ini' — janji emosi: info, kepo, menang
+Tubuh, Penampilan & Hasrat — janji emosi: tawa, info, validasi
+Drama, Series & Perang Kubu Tokoh Fiksi — janji emosi: marah_bareng, menang,
+gemas
+Tumbuh Kembang Anak & Kesehatan Keluarga — janji emosi: info, validasi
+Kelakuan Kocak Suami & Drama Receh Rumah Tangga — janji emosi: (belum terukur
+— uji sendiri, catat hasilnya)
+Orang Tua Menua, Pensiun & Kehilangan Peran — janji emosi: (belum terukur — uji
+sendiri, catat hasilnya)
+Perabot Butut, Ganjelan & Akal-akalan Rumah Sederhana — janji emosi: (belum
+terukur — uji sendiri, catat hasilnya)
+Polarisasi Politik, Label Kubu & Menolak Dicap Warganet — janji emosi: (belum
+terukur — uji sendiri, catat hasilnya)
+Pengen Hidup Tenang, Damai & Afirmasi Diri — janji emosi: (belum terukur — uji
+sendiri, catat hasilnya)
+Cari Kerja, Gaji Receh & Cuan Sampingan — janji emosi: info, marah_bareng, validasi
+Karier Profesional, Networking & Pengembangan Diri — janji emosi: (belum terukur —
+uji sendiri, catat hasilnya)
+Spill Rekomendasi, Promo & Belanja Cerdas — janji emosi: info, menang, kepo
+Harga Naik, Gaji Segitu & Negara di Mana — janji emosi: marah_bareng, tawa, validasi
+Umrah, Haji & Perjalanan Religi — janji emosi: (belum terukur — uji sendiri, catat
+hasilnya)
+Orang Tua, Boomer & Utang Budi Antargenerasi — janji emosi: marah_bareng,
+validasi, haru
+Ibu Capek, Harus Kuat Sendirian & Kehilangan Diri — janji emosi: validasi, haru, tawa
+Mertua, Ipar & Suami Anak Mami — janji emosi: marah_bareng, menang, kepo
+Ngakalin Dapur & Akhir Bulan — janji emosi: validasi, info, tawa
+Nafkah, Kepercayaan & Rebutan Uang Suami-Istri — janji emosi: marah_bareng,
+validasi, info
+Pencapaian Hasil Keringat & Gengsi Kelas Sosial — janji emosi: menang, tawa,
+validasi
+Receh, Gemas & Tanya Umpan Warga — janji emosi: tawa, gemas, kepo
+Garis Dua, Kehamilan & Belum Punya Anak — janji emosi: haru, validasi, menang
+5. POLA MENANG & KESALAHAN TERLARANG (terbaru, dari
+akun percontohan + akun pembanding)
+Contoh di bawah dari niche rumah tangga. Yang dipakai mekanismenya; terjemahkan ke
+niche-mu.
+
+Pola menang
+
+   Sekuel saga hanya dengan jeda dan sudut baru: prediksi dipatahkan + ucapan persis
+   gong + pertanyaan utuh (bukti: Sekar kemeja Minggu 43♥)
+   Disindir lama lalu dibalas kecil-konkret + tanya pembaca. Sudah dipakai 2x, istirahatkan
+   (bukti: Sekar klakson, HIPOTESIS)
+   Dialog aku/suami: keluhan kecil dibalas solusi kelewat serius tapi manis, memicu tag dan
+   iri gemas (bukti: donnatirta ×2155)
+   Dialog suami salah-beli dengan twist baris akhir yang membalik siapa salah (penjual
+   bilang bayem) (bukti: mariberhematyuk ×93)
+   Hal sepele anak dijadikan berkah ('ternyata… itu berkah ya') + ajakan bersyukur, aman
+   di-like (bukti: megaditsky ×1258)
+   Pasangan menarasikan derita tak terlihat lewat 2–3 tanda konkret sebagai validasi untuk
+   dibagikan (bukti: mrhen_as ×202)
+   Suami mengaku jujur soal perasaan sesudah obrolan uang, sebab digantung di awal
+   (bukti: auf_taq ×400)
+   Logika/salah ucap balita: dialog emoji 3–4 baris, ucapan persis bocil sebagai gong, tanya
+   ke semua (bukti: Sekar es krim 31♥; aiarifah ×572; Sekar plester HIPOTESIS)
+   Pertanyaan serius ambisius dipatahkan umur balita ('btw anak aku 2 tahun'):
+   relate+impossible (bukti: octavianadewi ×146)
+   Trope keibuan memancing curhat, tapi gong harus dibelokkan agar like ikut naik (bukti:
+   Sekar ayam leher, 12 balasan)
+   Sapaan spesifik ke kelompok besar di baris pertama ('Untuk para istri yang...') memicu
+   cek diri dan tag (bukti: amandamwn ×4100)
+   Kepo: tempat bagus dikontraskan kejadian ganjil/angka rupiah, 'tapi…' sebelum batas
+   potong (bukti: amandamwn ×4100; melindaivana ×137)
+   Kebaikan kecil orang asing + kutipan ucapan persis memicu haru aman (bukti:
+   mutimutiarakp ×2633)
+   Tanya terbuka ke SEMUA + 'aku duluan:' + cerita sendiri memalukan-ringan (bukti:
+   zianaluiladha ×2600; Sekar spill basa-basi & nasi bantal HIPOTESIS)
+   Utas komen meledak: post susulan 'keasyikan baca komen kalian sampe…' + reaksi
+   konkret menyulut FOMO dan setoran baru (bukti: zianaluiladha ×130)
+   Celah penasaran: sebut 'cara ini/hal-hal ini' tanpa langsung dibuka, hanya di post
+   tunggal (bukti: denirayi ×1450; richardricardo_ ×484)
+   Pesan ditujukan ke suami ('suami to suami') agar istri membagikan, ditutup 'Kenapa?'
+   (bukti: denirayi ×1000, 2 kasus)
+   Kutip ucapan khas tamu/kerabat lalu bela ibu dengan satu fakta konkret (bukti: millen.fs
+   ×141)
+   Marah bareng: jam/angka spesifik, korban rentan, pelaku berkuasa jelas salah, saksi
+   dekat (bukti: gittaoktddd ×837; bikinkelaskan ×900)
+   Mertua membela istri dari anaknya sendiri, kutip ucapannya, tutup tanya vonis 'pantas
+   ga?' (bukti: putridzalukhu ×125)
+   Krisis: tumpuk 2–3 fakta status satu baris + satu penyesalan konkret, tanpa kata sedih
+   (bukti: aneemsamah ×125)
+   Hitungan absurd beban keluarga umum (mertua 2→4→8), eskalasi angka lalu gong
+   kutipan kerabat (bukti: pakdisto ×94)
+   Teks utuh pendek ≤200 karakter, langsung paham tanpa konteks atau media (bukti:
+   Sekar es krim, kemeja; rhmadint ×305)
+   Benda baru lucu/murah menyelesaikan derita harian universal: derita dulu, benda
+   kemudian (bukti: fauziyyahfaza ×262)
+   Hack menu brand dikenal + harga + reaksi jujur + 'kalian punya hack apa?' (bukti:
+   adefriskaa ×108)
+   Minta rekomendasi berbasis kondisi keluarga spesifik (budget, umur anak) ke komunitas
+   besar (bukti: ayuamliapngsty ×525)
+   Label kohort/tahap hidup ('maap norak', patokan umur) di baris pertama memicu 'aku
+   juga'. Buang nada keras (bukti: rhmadint ×305; kekekenanga ×184; richardricardo_
+   ×484)
+   Kontras benda konkret dalam keluarga (ortu sabun batangan, stok sampo anak) sebagai
+   bahan relate (bukti: Sekar sampo, HIPOTESIS)
+   Bukti cinta murah-konkret (gorengan 8 biji tak dicomot) sebagai gong bukti-cinta-suami
+   (bukti: Sekar kado 8rb, HIPOTESIS)
+
+Kesalahan terlarang (jangan diulang)
+
+   Format meme template ('istri saya PNS/PENGUSAHA', 'orang have X, aku have Y')
+   dengan gong tertebak (bukti: Sekar kresek 0 balasan; Sekar kopi bedak 15♥)
+   Teks >~230 karakter terpotong sebelum gong/tanya. Gong dan pertanyaan wajib selesai
+   ≤200 karakter (bukti: Sekar klakson, anak pertama, uang parkir: 3 dari 6 post)
+   Gong trope lama (leher/kepala ikan, anak masak-masakan) tanpa twist baru (bukti: Sekar
+   ayam leher 5♥; kopi bedak 15♥)
+Daftar keluhan toddler generik tanpa item aneh, ucapan persis, atau pertanyaan (bukti:
+octavianadewi ×0.06)
+Derita pribadi terlalu melas/memalukan tanpa jeda lucu atau lega, pembaca sungkan like
+(bukti: Sekar beha 4♥/846 views)
+Pertanyaan hanya berlaku bagi yang senasib kanon Sekar. Tanya ke semua, detail di
+'aku: …' (bukti: Sekar beha 4♥; CTA 'yg suaminya nunggu panggilan' 1 balasan)
+Post bergantung video/foto/media, teks hanya emoji, tag, atau potongan (bukti:
+healingstarrr ×0.0; veerkabrayasta ×0.04, 2 kasus)
+Ceramah, motivasi abstrak, daftar definisi pernikahan, atau kutipan lirik tanpa adegan
+nyata (bukti: ceritapapih ×0.01; dimasgepe ×0.02; ranggapawitan ×0.05)
+Quote-reply/repost: reaksi atas post orang lain, gong pinjaman (bukti: nazmaamaliyah
+×0.02; banyakaliduitku ×0.06)
+Info teknis, laporan acara, berita, atau ceruk fandom yang butuh konteks luar (bukti:
+relungfajar ×0.05; stagustaf ×0.05; miraaa.ra ×0.05)
+Link afiliasi telanjang, minta repost, atau hype brand kapital ('FIX AKU BERALIH') tanpa
+cerita (bukti: apriliaoliviaa ×0.02; devisarasx ×0.05; pitrilestari ×0.05)
+Memecah cerita jadi utas. Post lanjutan/penutup nyaris 0♥ walau post pertama viral
+(bukti: denirayi ×0.04, 3 kasus; pomierecipe ×0.05)
+Post tanpa pemicu balasan: tak ada pertanyaan, celah, atau ajakan setor cerita (bukti:
+Sekar kresek 0 balasan; kemeja Minggu 1 balasan; uang parkir)
+Sekuel berisi disclaimer, sumber, atau penyangkalan tanpa adegan baru (bukti:
+melindaivana ×0.06 vs ×137 post awal)
+Menjelaskan lelucon sendiri. Gong yang perlu dijelaskan berarti gagal (bukti: dimasgepe
+×0.01)
+Haru/terima kasih abstrak ('beliau orang baik', 'terima kasih brand') tanpa benda atau
+ucapan konkret (bukti: chindiia02 ×0.02; relungfajar ×0.05; pomierecipe ×0.05)
+Mengklaim template lama yang naik ulang sebagai 'tren segar'. Tulis jujur
+BERULANG/pertama_kali (bukti: uji 7 Nov, n=18)
+Meloloskan janji dengan AUC juri Opus <0,70 (tawa, haru). Slot hanya kepo,
+marah_bareng, gemas, validasi (bukti: 7 Nov slot E 0♥)
+Menunggangi satu post viral atau label pinjaman ('in this economy', 'liat tren anak
+pertama', 'warga,') tanpa cek ≥3 akun (bukti: 'kado cowok budget' 7 Nov; Sekar nasi
+bantal, anak pertama)
+Menyimpulkan menang/kalah dari data None. Tandai HIPOTESIS sampai views/like
+masuk (bukti: Sekar 6 post 48 jam terakhir semua None)
+Menyalin nada/topik dari rasio ekstrem akun bermedian sangat kecil tanpa cek
+kecocokan persona (bukti: richardricardo_ ×484; bikinkelaskan prompt AI ×183)
+  Memakai gerbang yang belum diuji balik ke data pasar sebagai SYARAT tolak (bukti:
+  gerbang klise AUC 0,47, slot C 8 Nov 0/8)
+  Memeras saga yang sama terlalu sering. Sekuel turun 331♥→43♥. Beri jeda ≥2 minggu
+  dan sudut baru (bukti: Sekar kemeja→kemeja Minggu→klakson)
+  Ucapan anak yang menyiratkan keluarga kekurangan makan berisiko melas.
+  Seimbangkan dengan lega atau lucu (bukti: Sekar nasi bantal, HIPOTESIS)
+  Tema kekurangan uang beruntun dalam 48 jam (nasi, mie, kaos kaki bolong, uang parkir)
+  membuat persona melas. Maksimal 1 dari 4 post (bukti: Sekar, HIPOTESIS)
+  Dua ide kembar berdekatan (anak menimbun 'buat jaga-jaga': nasi bantal & uang
+  meteran) saling kanibal. Satu ide per 48 jam (bukti: Sekar, HIPOTESIS)
+  Post yang menyuruh pembaca mengaku emosi memalukan (iri, dengki): orang membaca
+  diam-diam, tidak me-like.
+  Rujukan ke video atau gambar yang tidak ikut dibawa: orang yang tak melihat videonya
+  tidak paham.
+  Tren lama (>7 hari) diklaim "lagi rame".
+
+
+6. EVALUASI HASIL — DEFINISI OBJEKTIF
+  +2 jam: CATAT SAJA (views/like/balasan ASLI — spam/link jualan TIDAK dihitung) +
+  dugaan sebab. Jangan arsip di +2 jam (ekor 24 jam terpotong).
+  +24 jam (ARSIP v3, keputusan Wane 10 Nov): catat angka final DULU, baru arsipkan
+  (jangan hapus) bila (balasan asli ≤1 DAN like di bawah median post orang lain di jam yg
+  sama) ATAU 0 like setelah ≥300 views.
+  +24 jam:
+     BERHASIL = views ≥ median views 7 hari akunmu dan ≥5 balasan dari orang lain.
+     Selain itu GAGAL.
+     BREAKOUT = ≥500 like dan ≥50 balasan dari orang lain.
+
+  Template laporan ke Gem tiap post:
+  tanggal/jam · teks · tema · tren(+like/akun) · skor daftar cek ·
+  views/like/balasan +2j · +24j · BERHASIL/GAGAL · dugaan sebab
+
+  Kalau post sesuai rumus, trennya kuat, tapi tetap gagal, cari butir mana yang salah:
+  realisasinya, trennya, atau rumusnya. Jangan langsung ganti semuanya.
+  Mingguan (Minggu): hitung % BERHASIL, median views, jumlah breakout dibanding
+  minggu lalu. Kalau tidak naik, ada yang salah; cari sebabnya dengan data.
+
+
+7. NIMBRUNG & BALAS KOMENTAR — rumus utuh juga berlaku
+Uji balik 10 Nov (komentar NYATA: 19 komentar ≥100♥ vs 29 komentar ≤5♥ di post yg
+sama):
+
+   Yang membedakan komentar menang: sudut LUAS ('kita', 'bocil jaman sekarang', ikut
+   template yg sedang ditiru) — 19/19 pemenang luas vs 20/29 pecundang. Komentar
+   tentang 'anakku/suamiku' saja = sempit.
+   Arousal tinggi TIDAK membedakan (median komentar menang = 3). Komentar menang
+   biasanya pendek, polos, satu lompatan.
+   Cara: pilih post umur ≤60 menit yg sedang naik (≥1 like/menit) → BACA isi + 5–8 balasan
+   teratas → ikuti nadanya (bercanda/serius) → 4–5 draf ≤2 baris, gong di akhir → kirim yg
+   terbaik. Sekali per post, jangan balas balasan, jangan nimbrung post akun temanmu
+   sendiri.
+   Contoh menang 10 Nov: post '100 milyar ya Allah, janji ga pake kontraktor abal lagi' →
+   balasan teratas mengikuti template: 'Amiin ya Allah, 100 milyar, janji ga bakal pake duit
+   apbn' (372♥).
+
+
+8. BATAS AMAN
+   TIDAK ADA LARANGAN TOPIK (aturan Wane 10 Nov): politik, berita, aksi, seleb, apa
+   pun boleh DITUNGGANGI — lewat sudut keresahan sehari-hari pembacamu (dompet,
+   harga, kerja, keluarga), bukan ceramah politik.
+   Yang dijaga hanya KEJUJURAN & CARA: tanpa hoaks/fakta karangan (cek angka & nama
+   ke sumber), tanpa fitnah/serangan pribadi, tanpa mendoakan celaka, tanpa
+   doxxing/SARA, tanpa menertawakan korban, tanpa bukti/testimoni palsu.
+   Tidak memakai link afiliasi sebelum akun konsisten breakout.
+   Tidak menulis komentar ke post sendiri untuk memancing. Balas pembaca dengan wajar.
+

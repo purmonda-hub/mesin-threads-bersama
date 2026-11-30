@@ -1,0 +1,346 @@
+{
+ "_catatan": "Proyek lab affiliate (docs/lab/rancangan-lab-affiliate.md). Bukan rahasia: nama akun & port lokal saja.",
+ "akun_threads": "sintenasmanee_",
+ "akun_shopee_affiliate": "arbaniannas",
+ "affiliate_id": "11315762041",
+ "cdp": "http://127.0.0.1:9224",
+ "keluaran": "/srv/nicho-lab/keluaran",
+ "db": "data/lab.db",
+ "shopee_data_diperbarui": "tiap hari 15.30 WIB (dashboard affiliate, dilihat 8 Nov)",
+ "batas": {
+  "_catatan": "Pengaman alat/lab/kirim.py (perintah pemilik 8 Nov: link di balasan sendiri & nimbrung, maks 10 balasan ber-link hari ini; menimpa usul 6/hari di rancangan §4). Hanya kiriman uji=0 status='terkirim' yang dihitung. Jam = WIB.",
+  "jam_aktif": [
+   "06:00",
+   "23:00"
+  ],
+  "per_hari": {
+   "post": 3,
+   "nimbrung": 12,
+   "link_balasan": 10,
+   "balas_komentar": 15
+  },
+  "jeda_min_menit": {
+   "post": 120,
+   "nimbrung": 20
+  },
+  "maks_karakter": 500,
+  "mirip_maks": 0.8,
+  "mirip_hari": 7,
+  "kata_pembuka": 5
+ },
+ "otomat": {
+  "_catatan": "alat/lab/otomat.py (perintah pemilik 8 Nov). Angka awal = usul Claude, belum diukur; revisi setelah evaluasi. Batas & pengaman kirim tetap di bagian 'batas' (alat/lab/kirim.py).",
+  "jam_post": [
+   "11:30",
+   "19:30"
+  ],
+  "post_per_hari": 2,
+  "kategori_uji": [
+   "pakwan",
+   "rumah",
+   "rawcan",
+   "ibubayi",
+   "sepwan",
+   "fasmus",
+   "taswan",
+   "elek"
+  ],
+  "topik_aman": [
+   "Rekomendasi Shopee",
+   "Fashion Threads"
+  ],
+  "topik_cadangan": null,
+  "topik_warga": [
+   "Anak Kos",
+   "Rumah Tangga",
+   "Curhat"
+  ],
+  "foto_post": false,
+  "_catatan_tampilan_post": "Pemilik 13 Nov, melihat post sprei 12 Nov (4 views): \"ini mah jualan banget\". Topik berkosakata lapak (Racun Shopee, Spill Racun Shopee, Shopee Haul) dibuang; post tanya_warga memakai topik_warga (usulan, belum dicek tersedia di Threads) dan bila topik tidak tersedia post dikirim tanpa topik (topik_cadangan null). foto_post false = post utama tanpa foto katalog penjual; gambar produk tetap ada di kartu link balasan sendiri.",
+  "gerbang_produk": {
+   "rating_min": 4.8,
+   "terjual_min": 1000,
+   "bpom_wajib": [
+    "rawcan"
+   ]
+  },
+  "panen": {
+   "kata_terbaru": [
+    "spill link",
+    "rekomendasi dong",
+    "ada yang tau",
+    "bingung pilih"
+   ],
+   "per_jalan": 1,
+   "kebutuhan_per_jalan": 2,
+   "gulir": 3,
+   "detail": 6,
+   "beranda_gulir": 4,
+   "_catatan_kata": "12 Nov (pemilik: \"home-nya isinya orang jualan ... fokus post yang relate, banyak orang kesel atau punya problem sama, kasih link produk yang sesuai problem dia\"). Kata lama racun/barang/checkout/link/worth it/rekomendasi shopee dibuang: hasil carinya 57-80% penjual dan hanya 3-22% orang yang mencari. Yang dipertahankan \"spill link\" (54% orang mencari). Pencarian sekarang bertumpu pada `masalah` dan `kebutuhan` per kategori rak.",
+   "masalah_per_jalan": 3
+  },
+  "rak_kata": {
+   "_catatan": "Kata kunci kotak cari Penawaran Produk (affiliate.shopee.co.id) per kategori, bergilir 1 per jalan (alat/lab/rak.py isi; perintah pemilik 8 Nov). ibubayi belum diisi = tidak dicari otomatis. 10 Nov: urutan & kata disusun ulang dari bedah mirror (permintaan terbanyak di post orang: baju tidur/piyama 1.200 balasan, sprei adem 394, parfum 233, tumbler 151, baju bayi 128, selimut dingin 122; docs/lab/riset-03-produk-ramai.md).",
+   "pakwan": [
+    "piyama wanita katun",
+    "baju tidur wanita rayon"
+   ],
+   "rumah": [
+    "sprei adem",
+    "selimut dingin",
+    "tumbler stainless tahan dingin",
+    "sisir keramas silikon",
+    "rak dapur",
+    "organizer"
+   ],
+   "rawcan": [
+    "parfum wanita tahan lama",
+    "lip tint",
+    "sunscreen"
+   ],
+   "ibubayi": [
+    "setelan baju bayi laki laki"
+   ],
+   "sepwan": [
+    "flatshoes wanita"
+   ],
+   "fasmus": [
+    "hijab instan"
+   ]
+  },
+  "rak": {
+   "_catatan": "Saringan kartu Penawaran Produk & batas per jalan. 8 Nov 18.4x pemilik memilih \"CAPTCHA + otomatis pelan\" setelah CAPTCHA crawler_item: 1x/hari, 1 kategori, maks 4 halaman detail per jalan.",
+   "harga_maks": 150000,
+   "terjual_min": 1000,
+   "komisi_min": 5,
+   "maks_kategori": 1,
+   "maks_detail": 4,
+   "kartu_dibaca": 30,
+   "per_kategori": 4
+  },
+  "kebutuhan": {
+   "sepwan": [
+    "rekomendasi flatshoes",
+    "rekomendasi sepatu wanita",
+    "sepatu kerja wanita",
+    "rekomendasi sandal",
+    "rekomendasi sneakers"
+   ],
+   "pakwan": [
+    "rekomendasi baju tidur",
+    "rekomendasi piyama",
+    "baju rumahan",
+    "rekomendasi kemeja wanita",
+    "baju kantor wanita",
+    "rekomendasi blouse"
+   ],
+   "fasmus": [
+    "rekomendasi hijab",
+    "rekomendasi gamis",
+    "hijab paris"
+   ],
+   "rawcan": [
+    "rekomendasi parfum",
+    "parfum tahan lama",
+    "rekomendasi sunscreen",
+    "rekomendasi lip tint"
+   ],
+   "rumah": [
+    "sprei adem",
+    "selimut dingin",
+    "rekomendasi tumbler",
+    "barang kost",
+    "rekomendasi rak"
+   ],
+   "ibubayi": [
+    "rekomendasi baju bayi",
+    "perlengkapan bayi",
+    "rekomendasi popok"
+   ],
+   "taswan": [
+    "rekomendasi tas kerja",
+    "rekomendasi tote bag",
+    "rekomendasi ransel"
+   ],
+   "elek": [
+    "rekomendasi power bank",
+    "rekomendasi hairdryer"
+   ]
+  },
+  "nimbrung": {
+   "jendela_mirror_jam": 2,
+   "umur_min_menit": 8,
+   "umur_maks_menit": 75,
+   "laju_min": 0.3,
+   "kandidat_per_jalan": 4,
+   "cek_pengikut": 10,
+   "baca_profil": 6,
+   "link_susulan": true,
+   "label_affiliate": false,
+   "_catatan_label": "16 Nov: pemilik minta balasan tidak terbaca bot. Label affiliate per balasan boleh dilepas (false) HANYA setelah bio akun lab memuat label affiliate (CLAUDE.md: label affiliate jujur di bio). Dicek 16 Nov 12.3x: bio @sintenasmanee_ KOSONG. 16 Nov ±18.4x pemilik: \"isi bio\" -> bio terpasang lewat alat/browser/lab_bio.js: \"nemu barang yg masuk akal buat sehari-hari · link affiliate\" (terbukti tampil di profil), jadi label per balasan dilepas (false). Bila bio diubah dan label hilang, kembalikan ke true.",
+   "_catatan_susulan": "Pemilik 16 Nov: \"untuk link bisa juga bikin susulan kan, jadi di bawah komentar bukan berdiri sendiri\". Balasan ber-link = komentar tanpa link (kirim_lab lengan S) + balasan ke komentar sendiri berisi kalimat pengantar berlabel affiliate + link (balas_sendiri, Sub ID tetap berakhiran A/B). Data sebelum ini: balasan ber-link median 5,5 views pada +3 jam (n=15), tanpa link 14,5 (n=30). false = cara lama (link di komentar).",
+   "balasan_dibaca": 6,
+   "balasan_maks": 100,
+   "segarkan": true,
+   "_catatan_waktu": "12 Nov sore (koreksi pemilik: \"jangan telat nimbrung, itu pasti sudah dilakukan akun Sekar\"). Benar: handover mencatat nimbrung telat 2-18 jam di post raksasa = 0 suka, komentar di post yang sudah ramai > 2 jam tenggelam (29-40 views), aturan Sekar = post <= 60 menit yang sedang naik dan balasan < 100; laju suka awal >= 2/menit -> 49% jadi >= 1.000 suka (n=458). Data lab sendiri: views balasan kita ~2% dari views utas yang datang SESUDAH kita masuk; utas besar baru punya 9-21% suka akhirnya di 4 jam pertama dan ~100% sesudah 8 jam. Lab dulu sengaja masuk di umur 60-360 menit (median 112) = selalu telat. Sekarang: umur 8-75 menit, laju (suka+balasan)/menit >= 0,3, balasan < 100, dan nimbrung membaca beranda + 2 pencarian keluhan DULU supaya kandidatnya segar. Jalur \"utas besar sampai 72 jam\" yang sempat ditulis pagi itu DIBATALKAN."
+  },
+  "balas": {
+   "jam": 48,
+   "umur_komentar_min_menit": 10,
+   "maks_per_jalan": 3
+  },
+  "pantau": {
+   "jam": 48,
+   "maks_detail": 8
+  },
+  "jenjang": {
+   "_catatan": "Pemilik 14 Nov: evaluasi diperketat (\"tiap 1 jam setelah posting, 3 jam dst, dan keputusan langsung diterapkan\", \"keputusan dan perbaikan otomatis\"). alat/lab/jenjang.py mencatat views tiap kiriman pada +1/+3/+6/+24 jam (dibaca pantau tiap 30 menit) dan menghitung ulang papan skor per ember pengikut penulis utas. Ember dengan >= min_n balasan dan median views +3 jam < views_sepi: balasan TANPA LINK ke ember itu dijatah jatah_sepi_per_hari per hari; balasan ber-link tidak dibatasi. views_sepi 20 = angka pilihan Claude (bukan dari pemilik): di bawah itu balasan praktis tidak dilihat. cek_pengikut 10 & baca_profil 6 (dulu 6 & 4) supaya lebih banyak kandidat diketahui pengikutnya.",
+   "hari": 14,
+   "titik_keputusan": 3,
+   "min_n": 6,
+   "views_sepi": 20,
+   "jatah_sepi_per_hari": 2
+  },
+  "topik_ab": {
+   "_catatan": "Perintah pemilik 8 Nov 13.2x: topik post = variabel eksperimen (T bertopik / N tanpa topik). Bergantian sampai tiap lengan punya min_per_lengan post berumur >=24 jam; lalu median klik Sub ID (bila ada) / views +24 jam; lengan >= rasio_menang x lawan dipakai dengan peluang eksploitasi, sisanya lengan lain.",
+   "min_per_lengan": 4,
+   "rasio_menang": 1.3,
+   "eksploitasi": 0.8
+  },
+  "kata_hindari": [
+   "khilafah",
+   "pemerintah",
+   "presiden",
+   "wapres",
+   "menteri",
+   "dpr",
+   "partai",
+   "pemilu",
+   "pilkada",
+   "capres",
+   "demo ",
+   "demonstrasi",
+   "undang-undang",
+   "ruu",
+   "kebijakan",
+   "pejabat",
+   "polisi",
+   "polri",
+   " tni",
+   "korupsi",
+   "koruptor",
+   "kpk",
+   "prabowo",
+   "jokowi",
+   "gibran",
+   "israel",
+   "palestina",
+   "gaza",
+   "zionis",
+   "kafir",
+   "murtad",
+   "syariat",
+   "agama",
+   "suku",
+   "ras ",
+   "rasis",
+   "cina ",
+   "pribumi",
+   "meninggal",
+   "wafat",
+   "innalillahi",
+   "inalillahi",
+   "berduka",
+   "almarhum",
+   "almarhumah",
+   "rip ",
+   "bencana",
+   "banjir",
+   "gempa",
+   "longsor",
+   "kebakaran",
+   "pembunuhan",
+   "dibunuh",
+   "pemerkosaan",
+   "pelecehan",
+   "ditangkap",
+   "tersangka",
+   "penjara",
+   "bunuh diri",
+   "karhutla",
+   "kecelakaan",
+   "kdrt",
+   "begal"
+  ],
+  "kategori_post": [
+   "pakwan",
+   "rumah",
+   "rawcan",
+   "ibubayi",
+   "fasmus"
+  ],
+  "_catatan_kategori_post": "10 Nov (pemilik: flatshoes paling jenuh): post sendiri tidak lagi memakai sepwan. Flatshoes tetap di rak hanya untuk menjawab orang yang memintanya (nimbrung lengan A).",
+  "masalah": {
+   "_catatan": "Keluhan/masalah sehari-hari yang bisa dijawab produk rak (dicari di tab Terbaru, bergilir). Tambah baris bila rak bertambah.",
+   "rumah": [
+    "sprei gerah",
+    "tidur gerah",
+    "kasur panas",
+    "sprei lepas terus",
+    "kamar kos panas",
+    "tumbler bau",
+    "air minum cepet anget",
+    "rambut rontok bantal"
+   ],
+   "pakwan": [
+    "baju tidur gerah",
+    "piyama jumbo",
+    "baju rumah adem",
+    "susah cari ukuran besar"
+   ],
+   "sepwan": [
+    "sepatu lecet",
+    "kaki pegel sepatu",
+    "sepatu kerja nyaman",
+    "flatshoes lecet"
+   ],
+   "rawcan": [
+    "parfum cepet ilang",
+    "parfum ga tahan lama",
+    "wangi tahan lama"
+   ],
+   "ibubayi": [
+    "baju bayi cepet kekecilan",
+    "baju anak gerah",
+    "bayi keringetan"
+   ],
+   "taswan": [
+    "tas kerja muat laptop",
+    "tali tas putus",
+    "tas kuliah berat"
+   ],
+   "elek": [
+    "hp cepet lowbat",
+    "rambut lama kering"
+   ]
+  },
+  "rubrik_post": [
+   "tanya_pendek",
+   "cek_dulu",
+   "tanya_warga",
+   "tanya_pendek",
+   "per_satuan",
+   "tanya_warga",
+   "tanya_pendek",
+   "jangan_dulu",
+   "tanya_warga",
+   "tanya_pendek"
+  ],
+  "_catatan_rubrik_pendek": "Pemilik 16 Nov: \"hasil nicho.thori terlihat ada peningkatan, sebaiknya terapkan di labs\". 4 dari 7 post non-jual jadi tanya_pendek (maks 190 karakter, klaim datar + benda konkret + pertanyaan pendek). Sisanya tanya_warga lama supaya bisa dibandingkan per rubrik (ciri_lab.rubrik). Catatan jujur: post lab juga naik pada waktu yang sama dengan nicho (14 Nov: 80 dan 163 views), jadi kenaikan nicho belum tentu karena resep tulisannya.",
+  "_catatan_rubrik_post": "Pemilik 13 Nov: post utama lab \"sesuaikan dengan bagaimana cara Sekar jualan\". Dari handover (riset afiliasi 121 referensi + keputusan Wane U-AF-095 + temuan U-AF-114): rubrik kurator Cek Dulu / Per Satuannya Berapa / Jangan Dulu + Tanya Warga; 14 post non-jual : 6 berlink (70:30); link hanya di balasan sendiri dan berlabel affiliate; bukti dari data & ulasan, bukan \"aku pakai\"; ada yang kalah; label rubrik menyatu di kalimat; tanpa kosakata lapak. Urutan di daftar ini digilir per post terkirim (7 tanya_warga tanpa link, 3 berlink)."
+ },
+ "klik": {
+  "_catatan": "alat/lab/klik.py (10 Nov). Mesin tidak membuka dashboard affiliate; pemilik menaruh ekspor Laporan Klik (.csv/.txt) di folder ini (Google Drive purmonda) atau mengetik \"lab klik <sub_id> <jumlah>\" di WA.",
+  "folder": "/home/kerja/drive/purmonda/lab-klik"
+ }
+}

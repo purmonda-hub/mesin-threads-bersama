@@ -1,0 +1,37 @@
+# Rahasia tidak pernah masuk repo
+.env
+*.env
+*.pem
+*.key
+*token*
+*secret*
+*credential*
+*cookie*
+*service-account*.json
+*_sa.json
+
+# Basis data & profil browser
+*.db
+*.db-*
+*.sqlite
+chrome-profil*/
+profil-chrome*/
+User Data/
+
+# Foto & video tidak disetor (teks dan angka saja)
+kontribusi/**/*.jpg
+kontribusi/**/*.jpeg
+kontribusi/**/*.png
+kontribusi/**/*.webp
+kontribusi/**/*.gif
+kontribusi/**/*.heic
+kontribusi/**/*.mp4
+kontribusi/**/*.mov
+
+# Sampah
+__pycache__/
+*.pyc
+node_modules/
+.DS_Store
+Thumbs.db
+desktop.ini

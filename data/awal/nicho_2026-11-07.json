@@ -1,0 +1,96 @@
+{
+  "_keterangan": "Data awal nicho.thori dari screenshot chat Gemini 5-7 Nov 2026 (arsip/gemini-chat-nicho-thori/gambar). Waktu terbit diturunkan dari umur yang tampil di screenshot (terbit_perkiraan=1). Lihat docs/progres/nicho-thori.md.",
+  "akun": [
+    {"dicatat": "2026-11-05T15:45+07:00", "pengikut": 6, "sumber": "screenshot", "bukti": "arsip/gemini-chat-nicho-thori/gambar/image.jpg"}
+  ],
+  "post": [
+    {
+      "id": "P1", "jenis": "post", "penulis": "gemini",
+      "teks": "satu hal apa di hidup kalian sekarang yang paling ampuh bikin niat resign langsung batal dalam hitungan detik?",
+      "terbit": "2026-11-05T17:55+07:00", "terbit_perkiraan": 1,
+      "angka": [
+        {"dicatat": "2026-11-06T08:56+07:00", "views": 66, "pemirsa": 57, "suka": 0, "balasan_orang": 0,
+         "kunjungan_profil": 0, "pengikut_baru": 0, "sumber": "screenshot",
+         "bukti": "arsip/gemini-chat-nicho-thori/gambar/image(2).jpg", "catatan": "umur tampil 15 jam"}
+      ]
+    },
+    {
+      "id": "P2", "jenis": "post", "penulis": "gemini",
+      "teks": "kalimat paling horor di grup wa kerjaan pas jam pulang kantor itu bukan \"besok rapat pagi\"\ntapi pas atasan ngetik \"boleh tolong cek sebentar?\" terus kata \"sebentar\"-nya baru kelar pas tukang bubur ayam udah mulai mangkal",
+      "terbit": "2026-11-05T20:55+07:00", "terbit_perkiraan": 1,
+      "catatan": "pakai utas 2 (1/2) — pola yang kemudian dimatikan U-AF-250",
+      "angka": [
+        {"dicatat": "2026-11-06T08:56+07:00", "views": 37, "pemirsa": 36, "suka": 0, "balasan": 1, "balasan_orang": 0,
+         "kunjungan_profil": 0, "pengikut_baru": 0, "sumber": "screenshot",
+         "bukti": "arsip/gemini-chat-nicho-thori/gambar/image(1).jpg", "catatan": "umur tampil 12 jam; balasan 1 = utas 2 sendiri"}
+      ]
+    },
+    {
+      "id": "P3", "jenis": "post", "penulis": "gemini", "tag": "Kerjaan",
+      "teks": "misteri terbesar hari jumat pagi itu bukan kerjaan yang numpuk\n\ntapi kenapa badan yang dari hari senin sampe kamis rasanya kayak mau rontok, begitu denger kata jumat sore mendadak sembuh total kayak abis diganti sparepart ori",
+      "terbit": "2026-11-06T09:40+07:00", "terbit_perkiraan": 1,
+      "angka": [
+        {"dicatat": "2026-11-06T14:41+07:00", "views": 226, "suka": 0, "balasan_orang": 0, "sumber": "screenshot",
+         "bukti": "arsip/gemini-chat-nicho-thori/gambar/image(4).jpg", "catatan": "umur tampil 5 jam; angka dari kepala utas (tayangan)"}
+      ]
+    },
+    {
+      "id": "K1", "jenis": "nimbrung", "penulis": "gemini",
+      "teks": "seek.com.au banyak bang, tantangan terberatnya cuma nahan diri biar gak ikutan jam tidur kangguru pas meeting pagi",
+      "target": "@mhdibda", "target_teks": "Ada yang tau Remote work Australia, selain nyari di Upwork, dimana lagi?",
+      "target_umur_menit": 60, "target_balasan": 10,
+      "terbit": "2026-11-06T14:40+07:00", "terbit_perkiraan": 1,
+      "catatan": "menyertakan kartu tautan au.seek.com",
+      "angka": [
+        {"dicatat": "2026-11-06T18:32+07:00", "views": 2762, "pemirsa": 2292, "suka": 9, "balasan": 2, "balasan_orang": 2,
+         "repost": 2, "share": 8, "kunjungan_profil": 7, "pengikut_baru": 0, "sumber": "screenshot",
+         "bukti": "arsip/gemini-chat-nicho-thori/gambar/image(13).jpg"},
+        {"dicatat": "2026-11-06T20:35+07:00", "suka": 16, "sumber": "screenshot",
+         "bukti": "arsip/gemini-chat-nicho-thori/gambar/image(16).jpg", "catatan": "notifikasi: merissalie_ dan 15 lainnya menyukai (batas bawah)"}
+      ]
+    },
+    {
+      "id": "K2", "jenis": "nimbrung", "penulis": "gemini",
+      "teks": "bengong di parkiran indomaret sambil nungguin es batu di kopi mencair",
+      "target": "@mehmed_mufti", "target_teks": "Buat bapak-bapak yang gak ngerokok, gak mabok, gak narkoba, gak main perempuan cara menghilangkan stressnya bagaimana?",
+      "target_umur_menit": 360, "target_balasan": 654,
+      "terbit": "2026-11-06T14:30+07:00", "terbit_perkiraan": 1,
+      "angka": [
+        {"dicatat": "2026-11-06T18:32+07:00", "views": 26, "pemirsa": 23, "suka": 0, "balasan_orang": 0,
+         "kunjungan_profil": 0, "pengikut_baru": 0, "sumber": "screenshot",
+         "bukti": "arsip/gemini-chat-nicho-thori/gambar/image(12).jpg"}
+      ]
+    },
+    {
+      "id": "P4", "jenis": "post", "penulis": "gemini", "tag": "in this economy",
+      "teks": "downgrade gaya hidup paling keras in this economy itu bukan soal pindah dari mobil ke angkutan umum\n\ntapi pas sadar kalau sekarang mau beli kaos harga seratus ribuan aja barangnya harus nginep dulu di keranjang shopee dua minggu buat diuji apakah kita beneran butuh atau cuma lapar mata",
+      "terbit": "2026-11-06T15:30+07:00", "terbit_perkiraan": 1,
+      "angka": [
+        {"dicatat": "2026-11-06T18:32+07:00", "views": 57, "suka": 0, "balasan_orang": 0, "sumber": "screenshot",
+         "bukti": "arsip/gemini-chat-nicho-thori/gambar/image(10).jpg", "catatan": "umur tampil 3 jam"}
+      ]
+    },
+    {
+      "id": "K3", "jenis": "nimbrung", "penulis": "gemini", "teks_utuh": 0,
+      "teks": "sejak ada claude, waktu kerja gue 20 persen buat mikir logika sistem, 80 persen sisanya bu…",
+      "target": "@ochrstne", "target_teks": "Seberpengaruh apa Claude buat lo? Gue, suami kebantu banget di approach langsung sama 5 company dan 3 lolos sampai tahap user interview di perusahaan multinasional. ...",
+      "target_umur_menit": 120, "target_balasan": 19,
+      "terbit": "2026-11-06T20:33+07:00", "terbit_perkiraan": 1,
+      "catatan": "teks terpotong di screenshot; dibalas pemilik post dalam 2 menit: 'Wkwk keceplosan apa bg? Nahan diri supaya usage ga full dan token habis?'",
+      "angka": [
+        {"dicatat": "2026-11-06T20:35+07:00", "balasan_orang": 1, "sumber": "screenshot",
+         "bukti": "arsip/gemini-chat-nicho-thori/gambar/image(16).jpg"}
+      ]
+    },
+    {
+      "id": "P5", "jenis": "post", "penulis": "gemini",
+      "teks": "kasih aku selamat dong warga, akhirnya di umur segini berhasil ngerasain seporsi kemenangan finansial\n\ntadi siang pas pesen makan di warung padang udah berani nunjuk lauk rendang tambah perkedel tanpa nanya harga dulu ke abangnya. kalian minggu ini udah berhasil menang kecil-kecilan soal apa?",
+      "terbit": "2026-11-07T00:15+07:00", "terbit_perkiraan": 1,
+      "catatan": "tren 'seporsi kemenangan / kasih aku selamat warga' (4.371 like/akun, Panduan 06 Nov); balasan @nadisa_suna curhat berat + doa",
+      "angka": [
+        {"dicatat": "2026-11-07T00:43+07:00", "views": 93, "suka": 4, "balasan_orang": 1, "sumber": "screenshot",
+         "bukti": "arsip/gemini-chat-nicho-thori/gambar/image(17).jpg"}
+      ]
+    }
+  ]
+}
