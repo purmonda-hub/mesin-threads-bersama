@@ -71,3 +71,17 @@ konsekuensinya bila ada aturan yang mau dilonggarkan.
 - Pelajaran pemakai lain di `kontribusi/` adalah **pembanding**, bukan aturan. Ambil hanya bila terbukti juga di akun pemakai.
 - Setor hasil ke `kontribusi/<akun>/` minimal seminggu sekali: semua post, nimbrung, dan balasan beserta angkanya, termasuk yang gagal.
   Data yang gagal sama pentingnya dengan yang berhasil.
+
+## 5. Ikut update dari mesin pemilik
+
+Repo ini diperbarui pemilik lewat sinkron (commit `sinkron dari repo utama <hash>`). **Mesin pemakai tidak ikut berubah otomatis**,
+karena kodenya dibangun sendiri. Tiap kali pemakai minta "cek update" (atau sebelum sesi kerja):
+
+1. `git pull`, lalu baca `PERUBAHAN.md` (daftar perubahan sinkron terakhir). Riwayat lengkap ada di `git log --grep "sinkron dari repo utama"`.
+   Kalau sudah lama tidak di-pull, baca semua sinkron sejak terakhir kali.
+2. Untuk tiap perubahan, lihat isinya (`git show <commit-sinkron> -- <berkas>`, `CHANGELOG.md`), lalu kelompokkan:
+   - **perbaikan bug / pengaman / gerbang baru**: tawarkan lebih dulu
+   - **pelajaran konten** (gaya, jam, tema): pembanding saja, uji dulu di data akun pemakai
+   - **khusus akun pemilik** (persona nicho/Lily, jadwal pemilik): lewati
+3. Jelaskan ke pemakai dengan bahasa awam, dan terapkan ke mesinnya **hanya yang dia setujui**. Catat di mesin pemakai sampai sinkron
+   mana yang sudah dibaca.

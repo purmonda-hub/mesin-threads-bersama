@@ -13,7 +13,9 @@ Repo ini dibagikan pemilik (`nicho.thori`) ke teman-temannya. Isinya:
 2. Minta ke agen: *"Baca AGENTS.md dan docs/ringkasan, lalu bantu aku bikin mesin Threads sendiri di folder terpisah untuk akunku
    `<akunmu>`, niche `<niche-mu>`. Mulai mode usul."*
 3. Pakai akun AI dan kunci milikmu sendiri. Simpan semua kunci di luar repo ini.
-4. Seminggu sekali, minta agen: *"Setor hasil belajarku ke kontribusi/<akunmu> sesuai FORMAT.md, cek, lalu push."*
+4. Saat pemilik memperbarui mesinnya, repo ini ikut diperbarui. Mesinmu tidak berubah sendiri: minta agen *"cek update"*. Dia akan
+   `git pull`, membaca `PERUBAHAN.md`, lalu menawarkan perubahan mana yang cocok untuk mesinmu.
+5. Seminggu sekali, minta agen: *"Setor hasil belajarku ke kontribusi/<akunmu> sesuai FORMAT.md, cek, lalu push."*
 
 ## Yang perlu diingat
 

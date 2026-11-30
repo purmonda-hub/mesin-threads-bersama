@@ -178,7 +178,7 @@ tiap 02.47 ke Drive purmonda (`Cadangan Mesin Threads VPS/`): [`docs/infra/cadan
 client OAuth bawaan rclone dipensiunkan selama 2026, jadi pemilik perlu membuat client_id sendiri (WA "GAGAL" = tandanya).
 
 **30 Nov — berbagi ke teman:** repo utama TIDAK dibagi. Teman dapat repo bacaan terpisah `mesin-threads-bersama` (salinan bersih +
-`AGENTS.md` + `kontribusi/` untuk setor hasil belajar): [`berbagi/README.md`](berbagi/README.md). Menunggu pemilik membuat repo & menambah kunci deploy.
+`AGENTS.md` + `kontribusi/` untuk setor hasil belajar): [`berbagi/README.md`](berbagi/README.md). Terbit pertama 30 Nov 20.0x (`34c3356`, 241 berkas); sinkron otomatis 01.17 & 13.17 (`nicho-berbagi.timer`, pemilik "otomatislah").
 
 ## Tugas Wane di proyeknya (konteks, bukan tugas pemilik repo)
 

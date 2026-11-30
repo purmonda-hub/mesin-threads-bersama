@@ -96,6 +96,8 @@ Setiap snapshot kumulatif: yang terbaru memuat semua isi sebelumnya.
   lewat Antigravity; riset Wane "sudah boleh"): **repo bacaan bersama** `purmonda-hub/mesin-threads-bersama` (terpisah, repo utama tetap
   privat karena kolaborator = bisa push ke `main` yang dipasang kaizen). Salinan bersih tanpa riwayat + `AGENTS.md` + `kontribusi/` (format,
   pengecek, contoh). Tanpa CLAUDE.md, infra, pasang, arsip chat, DB, kunci, foto. `berbagi/`, `tests/test_berbagi.py`.
+  Sinkron otomatis 01.17 & 13.17 dari `origin/main` (pemilik "otomatislah"), skrip+templat salinan tetap di `/usr/local/lib/nicho-berbagi`
+  (perubahan kaizen ke `berbagi/` tidak ikut tersebar), daftar perubahan per sinkron (`PERUBAHAN.md`) + `AGENTS.md` §5 "cek update", gagal = WA.
 
 ## Log perubahan mesin sejak snapshot 01 (U-AF-249…266)
 
