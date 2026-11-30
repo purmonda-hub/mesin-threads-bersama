@@ -748,6 +748,16 @@ def akun_median_suka(conn):
 
 
 NAIK_LAJU, NAIK_BALASAN, NAIK_SUKA, NAIK_UMUR_MIN = 0.5, 0.05, 10, 10
+RASIO_PANCINGAN = 0.5   # kaizen 30 Nov: balasan nicho 8-30 Nov ke utas >= 10 suka (n=100, angka radar saat kita masuk):
+                        # balasan/suka >= 0,5 -> 3 dari 20 tembus 200 views; < 0,5 -> 36 dari 80. Di antara utas "naik dini":
+                        # 1 dari 10 vs 22 dari 39. Utas pancingan jawab ("KALIAN TIM ...??", "ayo jawab") = semua orang
+                        # menjawab, balasan kita satu di antara puluhan jawaban setara (30 Nov 17.26: 4 views).
+
+
+def pancingan(p):
+    """Utas yang balasannya sudah >= separuh sukanya saat kita masuk (pola utas pancingan jawab)."""
+    suka = p.get('suka') or 0
+    return suka > 0 and (p.get('balasan') or 0) >= RASIO_PANCINGAN * suka
 
 
 def naik_dini(p):
@@ -756,12 +766,12 @@ def naik_dini(p):
     25 Nov: tanpa batas suka & umur, aturan ini mendahulukan utas 4-6 menit ber-1-4 suka (balasan 4-96 views) -> batas ditambahkan."""
     u = p.get('umur_menit')
     return u is not None and NAIK_UMUR_MIN <= u <= 60 and (p.get('suka') or 0) >= NAIK_SUKA and (p.get('balasan') or 0) < BALASAN_TENGGELAM and \
-        (p.get('suka') or 0) / max(u, 1) >= NAIK_LAJU and (p.get('balasan') or 0) / max(u, 1) >= NAIK_BALASAN
+        (p.get('suka') or 0) / max(u, 1) >= NAIK_LAJU and (p.get('balasan') or 0) / max(u, 1) >= NAIK_BALASAN and not pancingan(p)
 
 
 def skor_ts(p, tren_url, median_akun):
     """Trafik sekarang x kualitas akun x tren. Tren x2, centang biru x1,5, akun yang biasa ramai s/d x2, niche x1,3,
-    tema lokal x0,5, sudah >= 40 balasan x0,5 (balasan kita tenggelam)."""
+    tema lokal x0,5, sudah >= 40 balasan x0,5 (balasan kita tenggelam), utas pancingan jawab x0,5."""
     s = max(p['laju'], 0.01)
     if p['url'] in tren_url:
         s *= 2
@@ -775,6 +785,8 @@ def skor_ts(p, tren_url, median_akun):
     if lokal(p['teks']):
         s *= 0.5
     if (p.get('balasan') or 0) >= BALASAN_TENGGELAM:
+        s *= 0.5
+    if pancingan(p):          # turun urutan saja, bukan larangan (n=20)
         s *= 0.5
     return s
 

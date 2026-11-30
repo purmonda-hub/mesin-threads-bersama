@@ -87,6 +87,11 @@ Setiap snapshot kumulatif: yang terbaru memuat semua isi sebelumnya.
   cringe rata-rata 7,8) vs marah_bareng 13/80 (cringe 3,0), dan post terbaik akun (9,5 rb & 4,2 rb views) marah_bareng. Draf "di luar
   loker" diarahkan ke uang & hak sehari-hari. Lily tidak berubah (persona ibu, prompt sendiri). Tes `tests/test_arah_tema_nicho.py`.
   Usulan: buang `haru` dari `janji_emosi` di `konfig/profil.json` dan koreksi poin buku 51 ("utamakan haru") dengan bukti akun ini.
+- 30 Nov (sesi kaizen; dampak nimbrung median 185 n=4 vs 372 n=5): pemilih utas nimbrung nicho tidak lagi mendahulukan **utas pancingan
+  jawab** (balasan >= separuh suka saat kita masuk, mis. "KALIAN TIM PULANG KERJA JAM BERAPA??" 10 suka/23 balasan -> balasan kita 4 views).
+  Balasan nicho 8–30 Nov ke utas >= 10 suka (n=100, angka radar): rasio >= 0,5 -> 3/20 tembus 200 views, < 0,5 -> 36/80; di antara utas
+  "naik dini" 1/10 vs 22/39. Utas begitu keluar dari jalur naik dini dan skornya x0,5 (bukan larangan). Lily memakai pemilih sendiri,
+  tidak berubah. Tes `tests/test_juri.py`.
 - 28 Nov (pemilik "jangan link dong yg dikirim post nya"): kabar TERKIRIM (Lily & nicho) berisi teks kiriman, tanpa tautan; nimbrung: "ke: @akun".
 - 30 Nov (pemilik "waduh tolong cadangkan ya"): **cadangan harian data** ke Drive purmonda `Cadangan Mesin Threads VPS/`, tiap 02.47.
   Isinya nicho.db, lab.db, dan lily.db (salinan online + integrity_check), pelajaran kaizen, kalibrasi, log, arsip kirim, dan media.

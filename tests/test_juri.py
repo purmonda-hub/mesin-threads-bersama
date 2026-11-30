@@ -34,6 +34,15 @@ class UjiNilaiUlang(unittest.TestCase):
         for k in (dict(balasan=1), dict(umur_menit=61), dict(suka=9), dict(balasan=40), dict(umur_menit=6)):
             self.assertFalse(tulis.naik_dini(dict(p, **k)), k)
 
+    def test_utas_pancingan_jawab_tidak_didahulukan(self):
+        # kaizen 30 Nov: "KALIAN TIM PULANG KERJA JAM BERAPA??" 10 suka 23 balasan -> balasan kita 4 views;
+        # utas naik dini dengan balasan >= separuh suka: 1 dari 10 tembus 200 views vs 22 dari 39
+        p = {'url': 'u', 'akun': 'a', 'teks': 'kalian tim pulang kerja jam berapa??', 'laju': 0.6, 'umur_menit': 17,
+             'suka': 10, 'balasan': 23}
+        self.assertFalse(tulis.naik_dini(p))
+        self.assertTrue(tulis.naik_dini(dict(p, balasan=4)))
+        self.assertEqual(tulis.skor_ts(p, set(), {}), tulis.skor_ts(dict(p, balasan=4), set(), {}) / 2)
+
     def test_jangkar_dan_urutan(self):
         from alat import db, usulan
         c = db.buka(':memory:')
