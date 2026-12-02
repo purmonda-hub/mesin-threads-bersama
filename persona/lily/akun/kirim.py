@@ -5,7 +5,7 @@
   kirim.py kirim <berkas> --ya kirim SATU post teks (perintah pemilik per kejadian)
   kirim.py balas <id-post-sendiri> <berkas> --ya  balas SATU post milik akun ini yang tercatat di kiriman.jsonl"""
 import json, os, sys, time, urllib.error, urllib.parse, urllib.request
-DIR = os.path.dirname(os.path.abspath(__file__)); G = 'https://graph.threads.net/v1.0/'; MAKS_HARI = 4; MAKS_HURUF = 500
+DIR = os.path.dirname(os.path.abspath(__file__)); G = 'https://graph.threads.net/v1.0/'; MAKS_HARI = 5; MAKS_HURUF = 500
 class Galat(Exception): pass
 def token():
     with open(os.path.join(DIR, 'token.json')) as f: return json.load(f)

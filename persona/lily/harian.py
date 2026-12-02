@@ -158,9 +158,24 @@ def catat_angka(x, d, jam):
                   (x['id'], time.strftime('%Y-%m-%dT%H:%M+07:00'), int(jam * 60), d.get('views'), d.get('likes'), d.get('replies'))); c.commit()
     except sqlite3.Error as e: print('angka tidak tercatat:', e)
     finally: c.close()
+def catat_pengikut(conn, n, kini=None):
+    """Pengikut Lily (API resmi) -> akun_angka, sekali per jalan insight; kembalikan selisih dari catatan sebelumnya (None bila belum ada).
+    2 Des: tabel ini kosong sejak awal, jadi konversi views -> pengikut tidak bisa diukur."""
+    if n is None: return None
+    r = conn.execute('SELECT pengikut FROM akun_angka WHERE pengikut IS NOT NULL ORDER BY dicatat DESC LIMIT 1').fetchone()
+    conn.execute("INSERT OR IGNORE INTO akun_angka (dicatat, pengikut, sumber) VALUES (?, ?, 'api')", (kini or time.strftime('%Y-%m-%dT%H:%M+07:00'), int(n)))
+    conn.commit(); return None if r is None else int(n) - r[0]
 def insight():
     import importlib.util
     s = importlib.util.spec_from_file_location('k', os.path.join(A, 'kirim.py')); k = importlib.util.module_from_spec(s); s.loader.exec_module(k); t = k.token(); b = []
+    try:
+        import sqlite3
+        f = k.panggil('me/threads_insights', 'GET', t, metric='followers_count').get('data', [])
+        n = next(((v.get('total_value') or {}).get('value') for v in f if v.get('name') == 'followers_count'), None)
+        if n is not None and os.environ.get('NICHO_DB'):
+            c = sqlite3.connect(os.environ['NICHO_DB'], timeout=20); sel = catat_pengikut(c, n); c.close()
+            b.append('pengikut: %s%s' % (n, '' if sel is None else ' (%+d sejak catatan lalu)' % sel))
+    except Exception as e: b.append('pengikut tidak terbaca: %s' % str(e)[:80])
     for x in k.riwayat():
         jam = (time.time() - x['waktu']) / 3600
         if not 24 <= jam <= 48: continue

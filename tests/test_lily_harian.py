@@ -30,6 +30,15 @@ class UjiHarian(Senyap):
     def setUp(self):
         self.m = muat()
 
+    def test_catat_pengikut_dan_selisih(self):
+        import sqlite3
+        c = sqlite3.connect(':memory:')
+        c.execute('CREATE TABLE akun_angka (dicatat TEXT PRIMARY KEY, pengikut INTEGER, sumber TEXT, bukti TEXT)')
+        self.assertIsNone(self.m.catat_pengikut(c, 1, '2026-12-02T20:00+07:00'))
+        self.assertEqual(self.m.catat_pengikut(c, 4, '2026-12-03T20:00+07:00'), 3)
+        self.assertIsNone(self.m.catat_pengikut(c, None))
+        self.assertEqual(c.execute('SELECT COUNT(*) FROM akun_angka').fetchone()[0], 2)
+
     def test_pilih_hanya_yang_cukup_yakin(self):
         u = [{'teks': 'a', 'skor': {'peluang': 6.0, 'janji': 'haru'}}, {'teks': 'b', 'skor': {'peluang': 8.0, 'janji': 'tawa'}}]
         self.assertIsNone(self.m.pilih(u, 7.0))
