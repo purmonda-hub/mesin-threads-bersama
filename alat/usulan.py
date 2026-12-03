@@ -90,6 +90,28 @@ def skor_data(o):
     return (o.get('peluang') or 0) + (o.get('arousal') or 0) + (1 if (o.get('jangkar') or 0) >= 3 else 0)
 
 
+# Kaizen 3 Des: baris pertama berisi PENDIRIAN (sikap soal hak/kewajiban/kewajaran) vs dibuka adegan. Post nicho 13 Nov-3 Des:
+# dibuka pendirian median 191 views (n 12; termasuk 9,5 rb "berhak dapet kabar" & 4,2 rb "sekarang ngeri"), dibuka adegan 97 (n 17).
+# 12-03 siang & malam draf pendirian SERI dengan draf adegan, yang terkirim adegan (65 & 31 views). Kutipan dialog tidak dihitung.
+PENDIRIAN = re.compile(r'\b(?:harusnya|seharusnya|mestinya|semestinya|berhak|hak|wajib|jangan|gak ngotak|nggak ngotak)\b|'
+                       r'\b(?:gak|nggak|ga|tidak) (?:pantes|pantas|boleh|wajar)\b|\blebih (?:kasar|parah|jahat) dari(?:pada)?\b|'
+                       r'\bkalau\b.*\bjuga bisa\b|\bsekarang (?:makin |udah )?(?:ngeri|kejam|parah)\b', re.I)
+
+
+def berpendirian(teks):
+    """True bila baris pertama teks menyatakan sikap (bukan adegan). Isi kutipan "..." diabaikan."""
+    baris = (teks or '').strip().split('\n')[0]
+    return bool(PENDIRIAN.search(re.sub(r'["“][^"”]*["”]', '', baris)))
+
+
+def _bonus_pendirian(o, jenis):
+    """+1 (setara jangkar) untuk POST berpendirian yang tetap bisa terkirim saat pemilik diam (peluang >= 7), supaya bonus tidak
+    pernah memindahkan rekomendasi ke draf 'ragu' dan mengosongkan slot. Nimbrung tidak dinilai (balasan bukan post berdiri sendiri)."""
+    if jenis not in ('post', 'kutip') or (o.get('peluang') or 0) < PELUANG_MIN_DIAM_POST:
+        return 0
+    return 1 if berpendirian(o.get('teks')) else 0
+
+
 def rekomendasi(conn, opsi, otak=None, jenis=None):
     """-> (nomor 1.., alasan). Data saja (pemilik 11 Nov): skor_data() tertinggi; seri -> urutan juri (yang lebih atas).
     Tiruan selera lewat model dibuang: pada 6 keputusan pemilik yang punya >= 2 pilihan, tiruan selera cocok 3 kali,
@@ -100,7 +122,8 @@ def rekomendasi(conn, opsi, otak=None, jenis=None):
     layak = [i for i in range(len(opsi)) if jenis == 'nimbrung' or (opsi[i].get('janji') or '').lower() != 'tawa']
     if not layak:
         return 0, 'semua pilihan bernada bercanda; tidak kukirim kecuali kamu memilih'
-    i = max(layak, key=lambda i: (skor_data(opsi[i]), -i))
+    # seri -> peluang lebih tinggi dulu (ragu_post menahan peluang < 7), baru urutan juri
+    i = max(layak, key=lambda i: (skor_data(opsi[i]) + _bonus_pendirian(opsi[i], jenis), opsi[i].get('peluang') or 0, -i))
     o = opsi[i]
     if o.get('arousal') is None:
         return i + 1, 'data: peluang juri tertinggi (%s)' % o.get('peluang')

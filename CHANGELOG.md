@@ -92,6 +92,11 @@ Setiap snapshot kumulatif: yang terbaru memuat semua isi sebelumnya.
   Balasan nicho 8–30 Nov ke utas >= 10 suka (n=100, angka radar): rasio >= 0,5 -> 3/20 tembus 200 views, < 0,5 -> 36/80; di antara utas
   "naik dini" 1/10 vs 22/39. Utas begitu keluar dari jalur naik dini dan skornya x0,5 (bukan larangan). Lily memakai pemilih sendiri,
   tidak berubah. Tes `tests/test_juri.py`.
+- 3 Des (sesi kaizen; dampak post median 65 n=3 vs 175,5 n=6): rekomendasi post nicho memberi +1 (setara jangkar) pada draf yang baris
+  pertamanya **pendirian** (berhak/wajib/harusnya/sekarang ngeri/...), hanya bila peluangnya >= 7 supaya tidak memindah rekomendasi ke draf
+  "ragu"; seri -> peluang lebih tinggi. Post nicho 13 Nov-3 Des: dibuka pendirian median 191 views (n 12), dibuka adegan 97 (n 17). Usulan
+  3 Des siang & malam: draf pendirian seri dengan adegan, yang terkirim adegan (65 & 31 views). Prompt penulis: minimal satu draf cerita
+  kecil dibuka baris sikap; saran juri "buang pembuka esai" tidak diikuti untuk baris itu. Lily tidak berubah. Tes `tests/test_pendirian.py`.
 - 28 Nov (pemilik "jangan link dong yg dikirim post nya"): kabar TERKIRIM (Lily & nicho) berisi teks kiriman, tanpa tautan; nimbrung: "ke: @akun".
 - 30 Nov (pemilik "waduh tolong cadangkan ya"): **cadangan harian data** ke Drive purmonda `Cadangan Mesin Threads VPS/`, tiap 02.47.
   Isinya nicho.db, lab.db, dan lily.db (salinan online + integrity_check), pelajaran kaizen, kalibrasi, log, arsip kirim, dan media.

@@ -41,6 +41,12 @@ pemenang & pecundang berciri sama dibandingkan). Dipakai sebagai eksperimen: **m
   disusun AI, mengemis simpati". Istri boleh muncul sambil lalu sebagai SATU kutipan yang menyentil (post PS5 "lunasin utang
   dulu mas" 316 views), bukan drama;
 - **tampilkan kejadiannya, biarkan pembaca yang menyebut maknanya** (jangan menutup dengan hikmah/doa; poin 38).
+- **Bukti akun sendiri (kaizen 3 Des): baris PENDIRIAN di atas, cerita kecil di bawahnya sebagai bukti.** Post akun ini yang baris
+  pertamanya menyatakan sikap soal hak/kewajaran ("Pelamar yang udah dateng interview berhak dapet kabar ditolak" 9,5 rb views;
+  "proses rekrutmen sekarang ngeri" 4,2 rb) median 191 views (n 12, 13 Nov-3 Des); yang langsung dibuka adegan tanpa sikap median 97
+  (n 17), dan 30 Nov-3 Des lima adegan murni dapat 17-65 views. Maka minimal satu draf format CERITA KECIL dibuka satu baris sikap
+  yang tenang, lalu adegan + angka + kutipan sebagai buktinya. Saran juri "buang pembuka yang mirip esai, langsung mulai dari adegan"
+  TIDAK diikuti untuk baris sikap ini; yang diperbaiki cukup kalimatnya supaya terdengar seperti orang ngetik, bukan esai.
 Tetap berlaku: tanpa peristiwa publik yang bisa dicek (ikut aksi, repost), tanpa testimoni barang, tanpa menuduh.
 
 ## Dugaan kalah dari akun Sekar 13–19 Nov (HIPOTESIS, belum lolos uji balik; hindari bila ragu, bukan larangan mutlak)
