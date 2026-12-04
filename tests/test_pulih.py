@@ -88,6 +88,49 @@ class UjiPulih(unittest.TestCase):
         self.assertIn('SEBAB GAGAL', b)
         self.assertEqual(pulih.bahan_perbaikan(self.conn, KINI + dt.timedelta(days=20)), '')
 
+    def _draf_db(self, teks, alasan, peluang=5, menit=0, lolos=0):
+        self.conn.execute("INSERT INTO draf (dibuat, slot, teks, lolos, penulis, alasan, skor) VALUES (?, '20:30 p1', ?, ?, 'uji', ?, ?)",
+                          (waktu.iso(KINI - dt.timedelta(minutes=menit)), teks, lolos, alasan, json.dumps({'peluang': peluang})))
+
+    # slot 20:30 4 Des kosong: 9 dari 18 draf menulis ulang ide "interview batal padahal pelamar sudah di lobi" yang (n 7 hari)
+    # sudah gugur 38x dan 0x terkirim, karena bahan HAMPIR LOLOS terus menyodorkan versi gugurnya yang terbaru
+    IDE = ['Interview yang batal cukup dikabari sebelum pelamarnya berangkat dari rumah\n\nKTP udah ditukar kartu tamu dari jam 9 pagi, '
+           'pas nanya ke meja depan resepsionis bilang interviewnya batal',
+           'Interview yang batal cukup dikabari sebelum pelamarnya berangkat dari rumah\n\nPelamar duduk di lobi 40 menit, kartu tamu '
+           'dikalungin dari jam 9, resepsionis bilang interviewnya batal',
+           'Interview yang batal cukup dikabari sebelum pelamarnya berangkat dari rumah\n\nKartu tamu di lobi baru aja dikalungin, karcis '
+           'parkir motor masih di kantong, resepsionis bilang batal',
+           'Jadwal interview boleh batal, asal pelamarnya dikabari sebelum keluar rumah\n\nKTP udah ditukar kartu tamu di lobi jam 9 pagi, '
+           'resepsionis cuma bilang interviewnya batal']
+    LAIN = 'Kerja beres cepet di kantor itu jarang berbuah naik gaji\n\nBulan lalu sistem beres sebelum tenggat, besoknya dikasih kerjaan orang lain'
+
+    def test_ide_yang_gugur_berulang_tidak_disodorkan_lagi(self):
+        for i, t in enumerate(self.IDE):
+            self._draf_db(t, 'peluang 5.0<6; tebak_ai 6.0>5', peluang=6, menit=i)
+        self._draf_db(self.LAIN, 'cocok_konteks 6.0<7', peluang=5, menit=30)
+        b = pulih.bahan_perbaikan(self.conn, KINI)
+        awal, hampir = b.split('HAMPIR LOLOS')
+        self.assertIn('IDE YANG SUDAH GUGUR', awal)
+        self.assertIn('gugur 4x', awal)
+        self.assertIn('Jadwal interview boleh batal', awal)       # wakilnya versi terbaru
+        self.assertNotIn('interview', hampir.lower())             # versi gugurnya tidak lagi diminta "tulis ulang"
+        self.assertIn('Kerja beres cepet', hampir)              # ide lain yang hampir lolos tetap dibawa
+        self.assertNotIn('Kerja beres cepet', awal)
+
+    def test_ide_baru_gugur_tiga_kali_masih_boleh_diperbaiki(self):
+        for i, t in enumerate(self.IDE[:3]):
+            self._draf_db(t, 'peluang 5.0<6', peluang=6, menit=i)
+        b = pulih.bahan_perbaikan(self.conn, KINI)
+        self.assertNotIn('IDE YANG SUDAH GUGUR', b)
+        self.assertIn('Interview yang batal', b)
+
+    def test_ide_gugur_hanya_tujuh_hari_dan_tidak_melihat_masa_depan(self):
+        for i, t in enumerate(self.IDE):
+            self._draf_db(t, 'peluang 5.0<6', peluang=6, menit=i)
+        self.assertEqual(len(pulih.ide_gugur(self.conn, KINI)), 1)
+        self.assertEqual(pulih.ide_gugur(self.conn, KINI + dt.timedelta(days=8)), [])
+        self.assertEqual(pulih.ide_gugur(self.conn, KINI - dt.timedelta(hours=1)), [])
+
     def test_poin_penangkal_tidak_diistirahatkan(self):
         c = self.conn.execute("INSERT INTO kaizen (jenis, induk, teks, status, dibuat, diubah) VALUES ('aturan','D',"
                               "\"Ganti kata tiap post; jangan pakai lagi 'yang pernah kalian terima'.\",'dugaan','a','a')")

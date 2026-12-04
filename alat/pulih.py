@@ -137,12 +137,44 @@ def teks_frasa(conn):
 
 
 HAMPIR_HARI, HAMPIR_N, HAMPIR_PELUANG = 14, 4, 4
+# Ide yang terus ditulis ulang dan terus gugur. Slot 20:30 4 Des kosong: 18 draf, 16 di antaranya hanya dua ide ("interview batal
+# padahal pelamar sudah di lobi" 9x, "offering ditarik H-3" 7x), keduanya sudah gugur sejak 21 & 28 Nov. Sumbernya bahan
+# HAMPIR LOLOS + buku (poin 69/71 menyebut dua tahap itu) yang terus menyodorkan ide sama. Kemiripan = irisan kata >= 4 huruf.
+IDE_HARI, IDE_MIRIP, IDE_GUGUR, IDE_N = 7, 0.2, 4, 5
+
+
+def _kata_ide(t):
+    return set(re.findall(r'[a-z0-9]{4,}', (t or '').lower()))
+
+
+def _mirip(x, y):
+    return len(x & y) / max(len(x | y), 1)
+
+
+def ide_gugur(conn, sekarang=None):
+    """Ide post yang sudah gugur >= IDE_GUGUR kali dalam IDE_HARI hari (gerbang apa pun). -> [{'teks', 'gugur', 'sebab', 'kata'}],
+    wakilnya versi terbaru. Ide yang pernah lolos tetap dihitung dari versi yang gugur saja."""
+    kini = sekarang or waktu.sekarang()
+    baris = [(r['teks'] or '', golong([x for x in (r['alasan'] or '').split('; ') if x]), _kata_ide(r['teks']))
+             for r in conn.execute("SELECT teks, alasan FROM draf WHERE dibuat >= ? AND dibuat <= ? AND lolos = 0 "
+                                   "AND slot NOT LIKE 'nimbrung%' ORDER BY id DESC",
+                                   (waktu.iso(kini - dt.timedelta(days=IDE_HARI)), waktu.iso(kini)))]
+    hasil = []
+    for teks, _, k in baris:
+        if not k or any(_mirip(k, h['kata']) >= IDE_MIRIP for h in hasil):
+            continue
+        sebab = [s for _, s, kk in baris if _mirip(k, kk) >= IDE_MIRIP]
+        if len(sebab) >= IDE_GUGUR:
+            awal = next((x.strip() for x in teks.split('\n') if x.strip()), '')
+            hasil.append({'teks': awal, 'gugur': len(sebab), 'sebab': collections.Counter(sebab).most_common(1)[0][0], 'kata': k})
+    return hasil
 
 
 def bahan_perbaikan(conn, sekarang=None):
     """Ingatan revisi antar-slot (pemilik 24 Nov: "ketika di tolak tu revisinya membawa bahan perbaikan ga? kalau engga kan boros").
     Draf post yang HAMPIR lolos (hanya kalah mutu) + alasan & saran juri, dan sebab gagal tersering. Dulu hilang begitu slot selesai."""
     sejak = waktu.iso((sekarang or waktu.sekarang()) - dt.timedelta(days=HAMPIR_HARI))
+    gugur = ide_gugur(conn, sekarang)
     sebab, hampir, lihat = collections.Counter(), [], set()
     for r in conn.execute("SELECT teks, alasan, skor FROM draf WHERE dibuat >= ? AND lolos = 0 AND slot NOT LIKE 'nimbrung%' "
                           'ORDER BY id DESC', (sejak,)):
@@ -153,11 +185,17 @@ def bahan_perbaikan(conn, sekarang=None):
         except ValueError:
             s = {}
         kunci = ' '.join((r['teks'] or '').split())[:60]
-        if gagal and all(MUTU.match(g) for g in gagal) and (s.get('peluang') or 0) >= HAMPIR_PELUANG and kunci not in lihat:
+        if gagal and all(MUTU.match(g) for g in gagal) and (s.get('peluang') or 0) >= HAMPIR_PELUANG and kunci not in lihat \
+                and not any(_mirip(_kata_ide(r['teks']), g['kata']) >= IDE_MIRIP for g in gugur):
             lihat.add(kunci)
             hampir.append((s.get('peluang'), r['teks'], gagal, s.get('saran')))
     hampir.sort(key=lambda x: -x[0])
     baris = []
+    if gugur:
+        baris.append('IDE YANG SUDAH GUGUR >= %d KALI dalam %d hari (semua versinya ditolak). JANGAN ditulis ulang dengan kata lain, '
+                     'walau disebut buku atau langkah berikut; ambil kejadian lain:' % (IDE_GUGUR, IDE_HARI))
+        baris += ['- "%s" (gugur %dx, tersering: %s)' % (g['teks'][:140], g['gugur'], g['sebab'])
+                  for g in sorted(gugur, key=lambda g: -g['gugur'])[:IDE_N]]
     if hampir:
         baris.append('HAMPIR LOLOS di slot lalu. Pilih SATU, tulis ulang dengan perbaikan yang diminta juri (jangan disalin; pembuka dan penutup baru):')
         baris += ['- "%s" -> gagal: %s%s' % (t.replace('\n', ' / ')[:220], '; '.join(g)[:120], ' · saran: %s' % str(sr)[:140] if sr else '')

@@ -97,6 +97,11 @@ Setiap snapshot kumulatif: yang terbaru memuat semua isi sebelumnya.
   "ragu"; seri -> peluang lebih tinggi. Post nicho 13 Nov-3 Des: dibuka pendirian median 191 views (n 12), dibuka adegan 97 (n 17). Usulan
   3 Des siang & malam: draf pendirian seri dengan adegan, yang terkirim adegan (65 & 31 views). Prompt penulis: minimal satu draf cerita
   kecil dibuka baris sikap; saran juri "buang pembuka esai" tidak diikuti untuk baris itu. Lily tidak berubah. Tes `tests/test_pendirian.py`.
+- 4 Des (sesi kaizen; slot 20:30 4 Des kosong, 18 draf): `pulih.ide_gugur` mengelompokkan draf post gugur 7 hari (irisan kata >= 0,2);
+  ide yang gugur >= 4x disebut di brief penulis nicho sebagai "jangan ditulis ulang" dan versinya dikeluarkan dari bahan HAMPIR LOLOS.
+  Sebab: 9 dari 18 draf malam itu menulis ulang "interview batal padahal pelamar sudah di lobi", 7 "offering ditarik H-3"; ide interview batal
+  gugur 38x, lolos 4x, terkirim 0x dari 192 draf post 27 Nov-4 Des (disodorkan HAMPIR LOLOS + poin buku 69/71). Gerbang & ambang tidak
+  diubah. Lily tidak memakai jalur ini. Tes `tests/test_pulih.py`.
 - 28 Nov (pemilik "jangan link dong yg dikirim post nya"): kabar TERKIRIM (Lily & nicho) berisi teks kiriman, tanpa tautan; nimbrung: "ke: @akun".
 - 30 Nov (pemilik "waduh tolong cadangkan ya"): **cadangan harian data** ke Drive purmonda `Cadangan Mesin Threads VPS/`, tiap 02.47.
   Isinya nicho.db, lab.db, dan lily.db (salinan online + integrity_check), pelajaran kaizen, kalibrasi, log, arsip kirim, dan media.
