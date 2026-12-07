@@ -408,8 +408,12 @@ def tulis(otak, sistem, pesan, mode='post'):
 
 def tulis_banyak(penulis, sistem, pesan, mode='post', menolak=None):
     """Semua penulis jalan paralel. Penulis yang gagal (limit, timeout, JSON rusak) dilewati.
-    `menolak` (list, opsional) diisi nama penulis yang menjawab tanpa draf (mis. TS di luar batas aman -> `[]`)."""
-    draf, galat = [], []
+    `menolak` (list, opsional) diisi nama penulis yang menjawab tanpa draf (mis. TS di luar batas aman -> `[]`).
+    Penulis yang gagal FATAL (login habis, limit, kuota) digantikan sekali oleh penulis yang berhasil menulis, supaya jumlah
+    draf tidak terbelah dua. 5 Des 20.xx-7 Des pagi login claude2 kedaluwarsa: draf post nicho 6/putaran jadi 3, slot 20:30
+    5 Des kosong (9 draf, 0 lolos; 4 Des dengan 18 draf masih ada 2 yang lolos); Lily 6 Des hanya 21 draf satu penulis."""
+    draf, galat, mati, hidup = [], [], [], []
+    otak = dict(penulis)
     with cf.ThreadPoolExecutor(max_workers=max(len(penulis), 1)) as ex:
         tugas = {ex.submit(tulis, o, sistem, pesan, mode): nama for nama, o in penulis}
         for t in cf.as_completed(tugas):
@@ -417,10 +421,25 @@ def tulis_banyak(penulis, sistem, pesan, mode='post', menolak=None):
                 hasil = t.result()
             except (OtakGagal, ValueError) as e:
                 galat.append('penulis %s: %s' % (tugas[t], str(e)[:160]))
+                if getattr(e, 'fatal', False):
+                    mati.append(tugas[t])
                 continue
             draf += hasil
-            if not hasil and menolak is not None:
+            if hasil:
+                hidup.append(tugas[t])
+            elif menolak is not None:
                 menolak.append(tugas[t])
+    for nama in mati:                              # pengganti berurutan, tidak paralel: jarang terjadi
+        if not hidup:
+            break
+        ganti = hidup[0]
+        try:
+            hasil = tulis(otak[ganti], sistem, pesan, mode)
+        except (OtakGagal, ValueError) as e:
+            galat.append('pengganti penulis %s (%s): %s' % (nama, ganti, str(e)[:160]))
+            continue
+        draf += hasil
+        galat.append('penulis %s gagal fatal; jatahnya ditulis %s (%d draf)' % (nama, ganti, len(hasil)))
     return draf, galat
 
 

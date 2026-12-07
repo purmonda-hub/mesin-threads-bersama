@@ -102,6 +102,11 @@ Setiap snapshot kumulatif: yang terbaru memuat semua isi sebelumnya.
   Sebab: 9 dari 18 draf malam itu menulis ulang "interview batal padahal pelamar sudah di lobi", 7 "offering ditarik H-3"; ide interview batal
   gugur 38x, lolos 4x, terkirim 0x dari 192 draf post 27 Nov-4 Des (disodorkan HAMPIR LOLOS + poin buku 69/71). Gerbang & ambang tidak
   diubah. Lily tidak memakai jalur ini. Tes `tests/test_pulih.py`.
+- 7 Des (sesi kaizen; slot 20:30 5 Des kosong, 9 draf): `tulis.tulis_banyak` menggantikan penulis yang gagal FATAL (login habis/limit/kuota)
+  dengan penulis yang berhasil menulis, sekali per putaran, supaya jumlah draf tidak terbelah. 5 Des malam-7 Des pagi login claude2 kedaluwarsa
+  tanpa alarm penulis: draf post nicho 6/putaran jadi 3 (5 Des 20:30: 9 draf 0 lolos; 4 Des: 18 draf 2 lolos), Lily 6 Des 21 draf satu
+  penulis (biasanya ±36-48). Gagal tidak fatal (waktu habis) dan penulis yang menolak TS tidak digantikan. Nicho & Lily. Tes
+  `tests/test_tulis_juri.py`.
 - 28 Nov (pemilik "jangan link dong yg dikirim post nya"): kabar TERKIRIM (Lily & nicho) berisi teks kiriman, tanpa tautan; nimbrung: "ke: @akun".
 - 30 Nov (pemilik "waduh tolong cadangkan ya"): **cadangan harian data** ke Drive purmonda `Cadangan Mesin Threads VPS/`, tiap 02.47.
   Isinya nicho.db, lab.db, dan lily.db (salinan online + integrity_check), pelajaran kaizen, kalibrasi, log, arsip kirim, dan media.

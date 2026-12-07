@@ -372,6 +372,39 @@ class UjiPenulis(unittest.TestCase):
         self.assertIn('DITOLAK juri', p)
         self.assertIn('gong kurang konkret', p)
 
+    def test_penulis_gagal_fatal_digantikan_yang_hidup(self):
+        # 5-6 Des: login claude2 habis -> draf per putaran terbelah dua dan slot 20:30 5 Des kosong
+        class Mati:
+            def tanya(self, *a, **k):
+                raise OtakGagal('semua jalur gagal: claude2: Failed to authenticate', fatal=True, jalur='semua')
+        hidup = OtakTiruan(json.dumps([{'teks': 'draf satu'}, {'teks': 'draf dua'}]), 'gemini')
+        draf, galat = tulis.tulis_banyak([('claude2', Mati()), ('gemini', hidup)], 'sistem', 'pesan')
+        self.assertEqual(len(draf), 4)
+        self.assertEqual(len(hidup.pesan), 2)
+        self.assertTrue(any('jatahnya ditulis gemini' in g for g in galat))
+
+    def test_penulis_gagal_tidak_fatal_tidak_digantikan(self):
+        # waktu habis (tidak fatal) tidak digandakan: pengganti hanya untuk login/limit/kuota
+        class Lambat:
+            def tanya(self, *a, **k):
+                raise OtakGagal('Claude Code tidak menjawab dalam 900 dtk', jalur='claude2')
+        hidup = OtakTiruan(json.dumps([{'teks': 'draf satu'}]), 'gemini')
+        menolak = []
+        draf, galat = tulis.tulis_banyak([('claude2', Lambat()), ('gemini', hidup)], 'sistem', 'pesan', menolak=menolak)
+        self.assertEqual(len(draf), 1)
+        self.assertEqual(len(hidup.pesan), 1)
+        self.assertEqual(menolak, [])
+
+    def test_penulis_menolak_tidak_jadi_pengganti(self):
+        # penulis yang menolak menulis (TS di luar batas aman -> []) tidak dipakai menggantikan, tetap tercatat menolak
+        class Mati:
+            def tanya(self, *a, **k):
+                raise OtakGagal('quota exceeded', fatal=True, jalur='claude2')
+        tolak = OtakTiruan('[]', 'gemini')
+        menolak = []
+        draf, galat = tulis.tulis_banyak([('claude2', Mati()), ('gemini', tolak)], 'sistem', 'pesan', 'nimbrung', menolak)
+        self.assertEqual((draf, menolak, len(tolak.pesan)), ([], ['gemini'], 1))
+
     def test_tulis_membuang_draf_berlink(self):
         o = OtakTiruan(json.dumps([{'teks': 'aman tanpa link', 'tunggangan': 'https://threads.com/x'},
                                    {'teks': 'cek https://s.shopee.co.id/x'}]), 'claude')
