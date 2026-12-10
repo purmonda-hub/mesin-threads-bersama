@@ -31,10 +31,19 @@ class ArahTemaNicho(unittest.TestCase):
         self.assertIn('"janji_emosi": "marah_bareng|validasi|kepo|gemas"', contoh)
         self.assertNotIn('haru', contoh)
 
+    def test_penutup_bukan_gambar_benda_diam(self):
+        # Kaizen 10 Des: 0 dari 13 post >= 240 views ditutup gambar benda; 43/99 draf gugur "terasa AI" (1-10 Des)
+        # disebut juri berpenutup sinematik/puitis. Benda bukti tetap dipakai, pindah ke baris tengah.
+        self.assertIn('baris terakhir BUKAN gambar benda diam dan BUKAN kalimat mutiara', self.s)
+        self.assertIn('Benda bukti ditaruh di baris tengah', self.s)
+        self.assertIn('**benda bukti**', self.s)             # bendanya tidak dilarang
+
     def test_lily_tidak_ikut_berubah(self):
         import os
         with open(os.path.join(tulis.AKAR, 'persona', 'lily', 'penulis.md'), encoding='utf-8') as f:
-            self.assertNotIn('**Haru TIDAK dipakai**', f.read())
+            isi = f.read()
+            self.assertNotIn('**Haru TIDAK dipakai**', isi)
+            self.assertNotIn('baris terakhir BUKAN gambar benda diam', isi)
 
 
 if __name__ == '__main__':

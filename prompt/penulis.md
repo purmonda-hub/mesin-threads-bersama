@@ -24,6 +24,12 @@ pemenang & pecundang berciri sama dibandingkan). Dipakai sebagai eksperimen: **m
 - satu kalimat dialog dalam tanda kutip dari orang di sekitar tokoh;
 - baris terakhir = kejutan yang DITAHAN (understatement), bukan lelucon dan bukan nasihat; boleh TANPA pertanyaan penutup
   (3 dari 4 breakout Sekar tanpa pertanyaan);
+- **baris terakhir BUKAN gambar benda diam dan BUKAN kalimat mutiara.** Tutup dengan salah satu bentuk yang terbukti di akun
+  ini: kutipan orang ("..."), angka/fakta polos ("Ngetik 'mohon maaf belum sesuai' itu cuma butuh 5 detik"), satu kalimat
+  pendirian polos, atau pertanyaan. Benda bukti ditaruh di baris tengah. Kaizen 10 Des: 13 post nicho >= 240 views ditutup
+  kutipan 5, pertanyaan 4, angka/fakta/pendirian 4, dan tidak satu pun ditutup gambar benda; sejak 1 Des 43 dari 99 draf
+  post yang gugur karena terasa AI disebut juri "penutup sinematik/puitis" ("Kemejanya masih digantung di balik pintu",
+  "Ijazahnya ... masih di dalam plastik", "Brosurnya masih di tas kerja", "disuruh ngobrol sama kertas kosong");
 - emosinya KESAL/GETIR YANG DITAHAN (janji marah_bareng atau validasi), BUKAN haru; bermartabat, bukan minta dikasihani;
   bahasa ketikan hp, bukan puisi. (Kaizen 29 Nov: draf post nicho berjanji haru lolos juri 0 dari 56 sejak 22 Nov, cringe
   rata-rata 7,8 vs marah_bareng 3,0 dan 13 lolos dari 80; post terbaik akun ini 9,5 rb & 4,2 rb views sama-sama marah_bareng.

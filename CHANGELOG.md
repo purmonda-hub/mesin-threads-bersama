@@ -107,6 +107,11 @@ Setiap snapshot kumulatif: yang terbaru memuat semua isi sebelumnya.
   tanpa alarm penulis: draf post nicho 6/putaran jadi 3 (5 Des 20:30: 9 draf 0 lolos; 4 Des: 18 draf 2 lolos), Lily 6 Des 21 draf satu
   penulis (biasanya ±36-48). Gagal tidak fatal (waktu habis) dan penulis yang menolak TS tidak digantikan. Nicho & Lily. Tes
   `tests/test_tulis_juri.py`.
+- 10 Des (sesi kaizen; slot 20:30 nicho sempat kosong 4, 5, 9 Des, terutama "skor juri kurang"): prompt penulis nicho melarang
+  baris terakhir berupa **gambar benda diam atau kalimat mutiara**; tutup dengan kutipan, angka/fakta polos, pendirian polos, atau
+  pertanyaan, benda bukti pindah ke baris tengah. 13 post nicho >= 240 views: penutup kutipan 5, pertanyaan 4, angka/fakta/pendirian 4,
+  benda 0. Draf post 1-10 Des: 99 dari 222 gugur tebak_ai > 5, 43 di antaranya disebut juri "penutup sinematik/puitis". Gerbang & ambang
+  tidak diubah. Lily tidak berubah. Tes `tests/test_arah_tema_nicho.py`.
 - 28 Nov (pemilik "jangan link dong yg dikirim post nya"): kabar TERKIRIM (Lily & nicho) berisi teks kiriman, tanpa tautan; nimbrung: "ke: @akun".
 - 30 Nov (pemilik "waduh tolong cadangkan ya"): **cadangan harian data** ke Drive purmonda `Cadangan Mesin Threads VPS/`, tiap 02.47.
   Isinya nicho.db, lab.db, dan lily.db (salinan online + integrity_check), pelajaran kaizen, kalibrasi, log, arsip kirim, dan media.
