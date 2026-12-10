@@ -142,8 +142,8 @@ class UjiHarian(Senyap):
 
     def test_rencana_slot_lain_tidak_menyusul(self):
         m = self.m
-        m.tulis(m.R, {'tanggal': m.hari(), 'slot': '12.15', 'teks': 'x', 'dikirim': False})
-        jam = m.time.struct_time((2026, 11, 24, 16, 30, 0, 1, 328, 0))
+        m.tulis(m.R, {'tanggal': m.hari(), 'slot': '20.00', 'teks': 'x', 'dikirim': False})
+        jam = m.time.struct_time((2026, 11, 24, 22, 5, 0, 1, 328, 0))
         with mock.patch.object(m, 'boleh', return_value=None), mock.patch.object(m.time, 'localtime', return_value=jam), \
                 mock.patch.object(m.subprocess, 'run', side_effect=AssertionError('tidak boleh mengirim')):
             m.kirim()
@@ -156,7 +156,7 @@ class UjiHarian(Senyap):
         self.assertTrue(m.baca(m.S)['jeda'])
 
     def test_slot(self):
-        self.assertEqual([self.m.slot_kini(j)[1] for j in (8, 11, 15, 18, 21, 23)], ['09.30', '12.15', '16.30', '20.00', '22.00', '22.00'])
+        self.assertEqual([self.m.slot_kini(j)[1] for j in (8, 11, 15, 18, 21, 23)], ['20.00', '20.00', '20.00', '20.00', '22.00', '22.00'])   # 10 Des: 2 post/hari
         self.assertEqual(self.m.BATAS_HARI, len(self.m.JAM))
 
     def test_kiriman_masuk_db_lily(self):

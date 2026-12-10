@@ -2,9 +2,6 @@
 Description=Jadwal Lily kirim
 
 [Timer]
-OnCalendar=*-*-* 09:30:00
-OnCalendar=*-*-* 12:15:00
-OnCalendar=*-*-* 16:30:00
 OnCalendar=*-*-* 20:00:00
 OnCalendar=*-*-* 22:00:00
 RandomizedDelaySec=20min

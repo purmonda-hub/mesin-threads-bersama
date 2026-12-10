@@ -5,7 +5,7 @@
   kirim.py kirim <berkas> --ya kirim SATU post teks (perintah pemilik per kejadian)
   kirim.py balas <id-post-sendiri> <berkas> --ya  balas SATU post milik akun ini yang tercatat di kiriman.jsonl"""
 import json, os, sys, time, urllib.error, urllib.parse, urllib.request
-DIR = os.path.dirname(os.path.abspath(__file__)); G = 'https://graph.threads.net/v1.0/'; MAKS_HARI = 5; MAKS_HURUF = 500
+DIR = os.path.dirname(os.path.abspath(__file__)); G = 'https://graph.threads.net/v1.0/'; MAKS_HARI = 2; MAKS_HURUF = 500; JENDELA = 22 * 3600
 class Galat(Exception): pass
 def token():
     with open(os.path.join(DIR, 'token.json')) as f: return json.load(f)
@@ -28,7 +28,9 @@ def periksa(teks):
     if 'http://' in teks or 'https://' in teks: raise Galat('memuat tautan, tidak dikirim')
     r = riwayat()
     if any(x['teks'] == teks for x in r): raise Galat('teks ini sudah pernah dikirim')
-    if sum(time.time() - x['waktu'] < 86400 for x in r) >= MAKS_HARI: raise Galat('batas %d post per 24 jam' % MAKS_HARI)
+    # 10 Des: jendela 22 jam, bukan 24. Timer kirim punya jeda acak 20 menit, jadi slot yang sama hari ini bisa jatuh lebih awal dari
+    # kemarin dan post ditolak "batas 5/24 jam" (5x sejak 2 Des, termasuk slot 22 yang terkuat). Batas per tanggal tetap di harian.py.
+    if sum(time.time() - x['waktu'] < JENDELA for x in r) >= MAKS_HARI: raise Galat('batas %d post per %d jam' % (MAKS_HARI, JENDELA // 3600))
 def main(a):
     if a[:1] == ['cek']:
         t = token(); d = panggil('me', 'GET', t, fields='id,username'); k = panggil('%s/threads_publishing_limit' % t['id'], 'GET', t, fields='quota_usage,config')

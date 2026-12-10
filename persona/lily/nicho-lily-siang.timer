@@ -2,9 +2,6 @@
 Description=Jadwal Lily siang
 
 [Timer]
-OnCalendar=*-*-* 08:15:00
-OnCalendar=*-*-* 11:15:00
-OnCalendar=*-*-* 15:30:00
 OnCalendar=*-*-* 18:40:00
 OnCalendar=*-*-* 21:00:00
 Unit=nicho-lily@siang.service

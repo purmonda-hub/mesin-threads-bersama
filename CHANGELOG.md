@@ -119,6 +119,11 @@ Setiap snapshot kumulatif: yang terbaru memuat semua isi sebelumnya.
   Sinkron otomatis 01.17 & 13.17 dari `origin/main` (pemilik "otomatislah"), skrip+templat salinan tetap di `/usr/local/lib/nicho-berbagi`
   (perubahan kaizen ke `berbagi/` tidak ikut tersebar), daftar perubahan per sinkron (`PERUBAHAN.md`) + `AGENTS.md` §5 "cek update", gagal = WA.
 
+- 10 Des (pemilik "tolong audit menyeluruh dan nyalain QC dan pemantau mesin kaizen"): **pemantau harian** `alat/jaga.py`
+  (timer `nicho-jaga` 08.05) -> 1 kabar WA: kaizen semalam, otak Claude (5-7 Des login claude2 habis, kaizen gagal 2 malam),
+  radar/tren, kiriman nicho & Lily, tren Lily, pengikut 7 hari; masalah ditandai "!!". **Lily ikut tren**: `jalan_post.salin_tren`
+  menyalin tren sah non-sensitif radar nicho ke DB Lily (tabel tren Lily kosong sejak awal). **Batas kirim Lily** jendela 22 jam
+  (jeda acak timer bikin 5 post gagal "batas 5/24 jam" sejak 2 Des, termasuk slot 22). Tes `test_jaga.py`, `test_lily_tren.py`.
 ## Log perubahan mesin sejak snapshot 01 (U-AF-249…266)
 
 Ringkasan dari §13 handover terbaru. Kalimat lengkapnya ada di file `.txt` snapshot 04.

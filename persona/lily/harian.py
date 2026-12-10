@@ -5,10 +5,12 @@
 Saklar `~/.config/threads-goresanlily/saklar.json`: {"jeda": bool, "tolak": "YYYY-MM-DD"} diisi lewat WA "jeda lily"/"lanjut lily"/"tolak lily"."""
 import json, os, random, re, subprocess, sys, time
 A = os.environ.get('LILY_DIR', '/home/kerja/.config/threads-goresanlily'); R = os.path.join(A, 'rencana.json'); S = os.path.join(A, 'saklar.json')
-NICHO = os.environ.get('LILY_NICHO_DB', '/home/kerja/proyek-affiliasi-kreana/data/nicho.db'); BATAS_HARI = 5
+NICHO = os.environ.get('LILY_NICHO_DB', '/home/kerja/proyek-affiliasi-kreana/data/nicho.db'); BATAS_HARI = 2
 # pemilik 24 Nov: 3/hari; 26 Nov "tambah kuantitas post sih jadi 5": +09.30 & +22.00. Radar tema rumah tangga (umur >= 6 jam), tembus
 # >= 300 suka per jam terbit: 09-11 75% (n 16), 21-23 74% (n 27), 18-20 80% (n 15); n kecil & radar condong ke post ramai = pegangan kasar.
-JAM = [(9, "09.30"), (12, "12.15"), (16, "16.30"), (20, "20.00"), (22, "22.00")]
+# 10 Des pemilik "batasi jadi 2 post sehari lihat dari hasil post yang paling tinggi kapan posting temanya apa":
+# 55 post >= 20 jam: jam 22 median 47 views (n12), 20 -> 23,5 (n12, puncak 132 & 108), 12 -> 25,5, 09 -> 14, 16 -> 13.
+JAM = [(20, "20.00"), (22, "22.00")]
 KATA = ['istri', 'suami', 'mertua', 'ibu', 'masak', 'belanja', 'selingkuh', 'insecure', 'resign', 'ilustrator', 'dapur', 'uang belanja']
 def baca(p, awal=None):
     try:
@@ -88,7 +90,7 @@ def pasang_bank():
         return d
     muat.lily = True; kanon.muat = muat
 def slot_kini(jam=None):
-    """Jam kirim yang sedang disiapkan: siapkan 08.15 -> 09.30, 11.15 -> 12.15, 15.30 -> 16.30, 18.40 -> 20.00, 21.00 -> 22.00."""
+    """Jam kirim yang sedang disiapkan: siapkan 18.40 -> 20.00, 21.00 -> 22.00."""
     jam = time.localtime().tm_hour if jam is None else jam
     return next((x for x in JAM if jam < x[0]), JAM[-1])
 def pakai_tolak():

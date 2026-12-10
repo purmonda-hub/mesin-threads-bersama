@@ -1,6 +1,9 @@
 """Nimbrung LILY dengan satu ketukan (pemilik 24 Nov: "waktunya tergantung post yang potensial untuk nimbrung aja" + "dan pasang").
 Tiap jam: cari utas rumah tangga tanpa login + pakai ulang radar nicho -> saring -> baca utas tanpa login -> mesin nicho menulis & menilai
--> kartu WA berisi link dan teks siap salin. PEMILIK yang mengirim dari HP; berkas ini tidak pernah mengirim apa pun ke Threads.
+-> kartu WA berisi link dan teks siap salin. PEMILIK yang mengirim dari HP.
+10 Des (pemilik "pasang aja kalau bisa" lalu "login lah"): bila saklar `nimbrung_otomatis` nyala, draf terbaik dikirim sendiri lewat Chrome
+Lily di VPS (CDP 9225, profil terpisah dari nicho, login oleh pemilik), maks 5/hari, jeda 60 menit; akun aktif wajib goresanlily.
+Gagal (belum login, akun lain, verifikasi) = rem 2 jam + kartu manual seperti biasa.
 Tidak ada utas yang layak = tidak ada WA. Verifikasi/CAPTCHA muncul = berhenti sampai besok."""
 import json, os, random, re, sqlite3, subprocess, sys, time
 from datetime import timedelta
@@ -43,6 +46,29 @@ def boleh(d, saklar, kini=None):
     n = sum(1 for x in d['usul'] if hari(x['waktu']) == hari(kini))
     if n >= MAKS_HARI: return 'sudah %d usulan hari ini' % n
     return None
+KIRIM_HARI, JEDA_KIRIM_MENIT, REM_KIRIM_JAM = 5, 60, 2
+LILY_CDP = os.environ.get('LILY_CDP', 'http://127.0.0.1:9225')
+REPO = os.path.dirname(os.path.dirname(AKAR))
+def otomatis(d, saklar, kini=None):
+    """-> alasan TIDAK mengirim otomatis, atau None (boleh kirim)."""
+    kini = kini or time.time()
+    if not saklar.get('nimbrung_otomatis') or saklar.get('jeda'): return 'saklar mati'
+    k = d.get('kirim', [])
+    if kini - d.get('rem_kirim', 0) < REM_KIRIM_JAM * 3600: return 'rem sesudah gagal'
+    n = sum(1 for x in k if hari(x['waktu']) == hari(kini))
+    if n >= KIRIM_HARI: return 'sudah %d terkirim hari ini' % n
+    if k and kini - k[-1]['waktu'] < JEDA_KIRIM_MENIT * 60: return 'jeda %d menit' % JEDA_KIRIM_MENIT
+    return None
+def kirim_browser(url, teks):
+    """Balas utas lewat Chrome Lily (alat/browser/kirim.js, pengaman sama dengan nicho). -> dict keluaran skrip."""
+    os.makedirs(os.path.join(A, 'draf'), exist_ok=True); b = os.path.join(A, 'draf', 'nimbrung.txt')
+    with open(b, 'w', encoding='utf-8') as f: f.write(teks)
+    env = dict(os.environ, NICHO_CDP=LILY_CDP, NICHO_AKUN='goresanlily')
+    try: r = subprocess.run(['node', os.path.join(REPO, 'alat', 'browser', 'kirim.js'), 'balas', url, b], capture_output=True, text=True, timeout=240, env=env)
+    except subprocess.TimeoutExpired: return {'galat': 'waktu habis'}
+    baris = (r.stdout or '').strip().splitlines()
+    try: return json.loads(baris[-1]) if baris else {'galat': (r.stderr or 'tanpa keluaran').strip()[:200]}
+    except ValueError: return {'galat': baris[-1][:200]}
 def cocok(x, a): return a.get('umur_min', 0) <= x['umur'] <= a['umur'] and x['suka'] >= a['suka'] and x['suka'] / max(x['umur'], 1) >= a['laju'] and x['balasan'] < a['balasan'] and x['balasan'] / max(x['umur'], 1) >= a.get('bls_menit', 0)
 def wilson(k, n, z=1.28):
     p = k / n; return (p + z * z / 2 / n - z * (p * (1 - p) / n + z * z / 4 / n / n) ** 0.5) / (1 + z * z / n)
@@ -240,6 +266,18 @@ def main():
         print('draf', len(h['semua']), '| lolos', len(h['lolos']), '| layak', bool(x), '|', p['url'], flush=True)
         if not x: continue
         umur = round((waktu.sekarang() - waktu.urai(p['terbit'])).total_seconds() / 60)
+        alasan = otomatis(d, harian.baca(harian.S))
+        if alasan is None:
+            k = kirim_browser(p['url'], x['teks'])
+            if k.get('terkirim'):
+                d['kirim'] = (d.get('kirim', []) + [{'url': p['url'], 'waktu': time.time()}])[-300:]
+                d['usul'] = (d['usul'] + [{'url': p['url'], 'waktu': time.time(), 'umur': umur, 'suka': p['suka'], 'balasan': p['balasan'], 'teks': x['teks'], 'skor': x['skor'], 'otomatis': True}])[-300:]; simpan(d)
+                wa('goresanlily · NIMBRUNG TERKIRIM otomatis: utas %d menit, %d suka, %d balasan (peluang %s)\n%s\n\n%s' % (umur, p['suka'], p['balasan'], x['skor'].get('peluang'), p['url'], x['teks']))
+                return print('terkirim otomatis', p['url'])
+            d['rem_kirim'] = time.time(); simpan(d)
+            g = str(k.get('galat') or 'tidak terbukti terkirim')[:160]
+            wa('goresanlily · nimbrung otomatis gagal (%s). Berhenti %d jam; kartu manual di bawah.%s' % (g, REM_KIRIM_JAM, ' Chrome Lily belum login/akun lain.' if re.search(r'akun|login|log in', g, re.I) else ''))
+            print('kirim otomatis gagal:', g, flush=True)
         # 29 Nov (pemilik "beneran komen di komentar orang ga di post nya langsung?"): kutipan = ISI POST yang dibalas, diberi label
         wa('goresanlily · NIMBRUNG%s: utas %d menit, %d suka, %d balasan (peluang %s).\nKomentar LANGSUNG di post ini (bukan membalas komentar orang) '
            'sebagai @goresanlily; draf Lily ada di bubble berikutnya. Lewat 30 menit lebih baik dilewati.\n%s\n\nIsi post yang dibalas: "%s"' % (

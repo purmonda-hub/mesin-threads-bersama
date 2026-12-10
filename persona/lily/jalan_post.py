@@ -28,6 +28,19 @@ def dari_riset(berkas, kini):
                           balasan=ek[1] if len(ek) > 1 else 0, kata=x['kata'])
     return sorted(lihat.values(), key=lambda r: -(r['suka'] + 3 * r['balasan']))
 
+def salin_tren(n, conn):
+    """Tren sah hitungan terakhir radar nicho -> DB Lily, tanpa yang sensitif (politik/pejabat/aksi).
+    10 Des: tabel tren Lily kosong sejak awal, jadi penulis Lily tidak pernah melihat tren (pemilik "ga ada perkembangan mengikuti trend")."""
+    r = n.execute('SELECT MAX(dihitung) FROM tren').fetchone()
+    if not r or not r[0] or conn.execute('SELECT 1 FROM tren WHERE dihitung = ?', (r[0],)).fetchone(): return 0
+    m = 0
+    for f, d, spa, na, u, b in n.execute('SELECT frasa, dihitung, suka_per_akun, n_akun, umur_hari, bukti FROM tren WHERE dihitung = ? AND sah = 1', (r[0],)).fetchall():
+        try: j = json.loads(b or '{}')
+        except ValueError: continue
+        if j.get('sensitif') or tulis.bertema_politik(' '.join(str(j.get(k, '')) for k in ('nama', 'ringkas'))): continue
+        conn.execute('INSERT INTO tren (frasa, dihitung, suka_per_akun, n_akun, umur_hari, sah, bukti) VALUES (?,?,?,?,?,1,?)', (f, d, spa, na, u, b)); m += 1
+    conn.commit(); return m
+
 def siapkan(conn, berkas, kini):
     riset = dari_riset(berkas, kini)
     for r in riset:
@@ -37,6 +50,7 @@ def siapkan(conn, berkas, kini):
     batas = waktu.iso(kini - timedelta(hours=72)); pasar_n = 0
     for r in n.execute('SELECT url, akun, teks, terbit, diambil, kata_kunci, suka, balasan, repost, share, sumber, centang, tag FROM radar WHERE diambil >= ?', (batas,)):
         conn.execute('INSERT OR IGNORE INTO radar (url, akun, teks, terbit, diambil, kata_kunci, suka, balasan, repost, share, sumber, centang, tag) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?)', tuple(r)); pasar_n += 1
+    salin_tren(n, conn)
     evaluasi.siapkan_kaizen(conn); masuk = 0
     for r in n.execute("SELECT jenis, induk, teks FROM kaizen WHERE kunci = 0 AND status IN ('syarat','uji')"):
         if BUANG.search(r['teks']) or re.search(r'nicho|slot|20[.:]30|13[.:]20', r['teks'], re.I): continue
@@ -81,6 +95,12 @@ def tema(teks):
     n = {k: len(re.findall(p, (teks or '').lower())) for k, p in TEMA.items()}; k = max(n, key=n.get)
     return k if n[k] else None
 
+# 10 Des (pemilik "lihat ... temanya apa"): topik terkuat dari 55 post Lily >= 20 jam.
+TEMA_TERKUAT = ('\nTEMA TERKUAT LILY (data 55 post): Parenting (anak, hamil, lahiran, sekolah anak) median 47 views (n14), '
+                'lalu Ibu Rumah Tangga (dapur, belanja, suami) median 33 (n16); Keluarga 17,5 (n6), Pernikahan 16,5 (n2). '
+                'Utamakan %s.\n')
+def tema_slot(jam):
+    return TEMA_TERKUAT % ('cerita Parenting' if jam < 21 else 'cerita Ibu Rumah Tangga atau Parenting')
 def suasana(jam):
     for a, b, s in [(4, 10, 'PAGI: rumah baru mulai, tangan sibuk, pikiran ke bekal, pasar, dan jadwal hari ini'), (10, 15, 'SIANG: rumah sepi, kerjaan rumah separuh jalan, waktu buka hp sebentar'),
                     (15, 18, 'SORE: capek, masak, menunggu orang rumah pulang')]:
@@ -98,7 +118,7 @@ def main(berkas):
     sp = importlib.util.spec_from_file_location('harian_lily', os.path.join(os.path.dirname(os.path.abspath(__file__)), 'harian.py')); hr = importlib.util.module_from_spec(sp); sp.loader.exec_module(hr)
     hr.pasang_bank(); kirim = [x['teks'] for x in hr.selaraskan(conn)]; tema_baru = {tema(x) for x in kirim[-2:]} - {None}
     g_asli = tulis.gaya_terbukti; tulis.gaya_terbukti = lambda c, n=5: [g for g in g_asli(c, n) if g['views'] >= 300]   # post sepi bukan "gaya terbukti"
-    s_teks = suasana(int(os.environ.get('LILY_JAM', '20')))
+    s_teks = suasana(int(os.environ.get('LILY_JAM', '20'))) + tema_slot(int(os.environ.get('LILY_JAM', '20')))
     if kirim: s_teks += 'KIRIMAN LILY TERAKHIR (jangan mengulang benda, kejadian, atau temanya; tema %s sedang diistirahatkan):\n' % (', '.join(sorted(tema_baru)) or '-') + '\n'.join('- ' + re.sub(r'\s+', ' ', x)[:120] for x in kirim[-6:]) + '\n'
     lama = tulis.pesan_penulis
     tulis.pesan_penulis = lambda *a, **k: lama(*a, **k) + ref_teks + s_teks

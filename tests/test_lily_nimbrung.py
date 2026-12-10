@@ -41,6 +41,18 @@ class UjiNimbrung(Senyap):
     def setUp(self):
         self.m = muat()
 
+    def test_otomatis_saklar_batas_jeda_rem(self):
+        m = self.m; kini = time.time()
+        self.assertEqual(m.otomatis({'usul': []}, {}, kini), 'saklar mati')
+        on = {'nimbrung_otomatis': True}
+        self.assertIsNone(m.otomatis({'usul': []}, on, kini))
+        self.assertEqual(m.otomatis({'usul': []}, dict(on, jeda=True), kini), 'saklar mati')
+        self.assertIn('jeda', m.otomatis({'kirim': [{'waktu': kini - 600}]}, on, kini))
+        self.assertIn('rem', m.otomatis({'rem_kirim': kini - 3600}, on, kini))
+        lima = [{'waktu': kini - 7200 - i} for i in range(m.KIRIM_HARI)]
+        if all(m.hari(x['waktu']) == m.hari(kini) for x in lima):
+            self.assertIn('terkirim hari ini', m.otomatis({'kirim': lima}, on, kini))
+
     def test_utas_yang_dibalas_nicho_dilewati_lily(self):
         import sqlite3
         from alat import db
@@ -179,11 +191,15 @@ class UjiNimbrung(Senyap):
             self.assertEqual(m.cari(d, None), [])
         self.assertEqual(m.baca()['rem'], m.hari())
 
-    def test_tidak_ada_jalan_mengirim_ke_threads(self):
+    def test_kirim_hanya_lewat_chrome_lily(self):
+        # 10 Des: pengiriman otomatis dibuka pemilik, tapi HANYA lewat Chrome Lily (9225, akun goresanlily), tidak lewat Chrome nicho/API.
         with open(os.path.join(AKAR, 'persona', 'lily', 'nimbrung.py'), encoding='utf-8') as f:
             t = f.read()
-        for x in ('kirim.py', 'kirim.js', '9223', 'graph.threads', "'POST'"):
+        for x in ('kirim.py', '9223', 'graph.threads', "'POST'"):
             self.assertNotIn(x, t)
+        self.assertEqual(t.count("'kirim.js'"), 1)
+        self.assertIn("NICHO_AKUN='goresanlily'", t)
+        self.assertIn('9225', t)
 
 
 if __name__ == '__main__':
