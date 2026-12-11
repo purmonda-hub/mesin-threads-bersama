@@ -185,6 +185,21 @@ class UjiPilihTS(unittest.TestCase):
         tambah_post(conn, 'N', 'nimbrung', '2026-11-08T08:50+07:00', 'mesin; balas u3')
         self.assertEqual(tulis.pilih_ts(conn, kini, akun='nicho.thori'), 'u4')
 
+    def test_utas_ramai_didahulukan_atas_utas_niche_kecil(self):
+        # Kaizen 11 Des: utas < 30 suka saat kita masuk -> 7/32 tembus 200 views; >= 30 suka -> 44/75
+        conn = db.buka(':memory:')
+        kini = waktu.urai('2026-12-10T21:30:00+07:00')
+        for url, teks, suka, balasan in (
+                ('kecil', 'siapa yang jam segini masih di kantor? lembur lagi', 12, 2),              # niche, naik dini
+                ('ramai', 'anak kecil di masjid lari-larian terus marbotnya malah ngajak main', 90, 3)):  # luar niche, laju 4,5/mnt
+            conn.execute('INSERT INTO radar (url, akun, teks, terbit, diambil, suka, balasan, sumber) VALUES '
+                         "(?, 'orang', ?, '2026-12-10T21:10:00+07:00', '2026-12-10T21:29+07:00', ?, ?, 'chrome')",
+                         (url, teks, suka, balasan))
+        self.assertTrue(tulis.naik_dini({'umur_menit': 20, 'suka': 12, 'balasan': 2, 'teks': 'x'}))
+        self.assertEqual(tulis.pilih_ts(conn, kini, akun='nicho.thori', tren=[]), 'ramai')
+        # tak ada utas ramai -> utas kecil tetap dibalas (jumlah nimbrung tidak berkurang)
+        self.assertEqual(tulis.pilih_ts(conn, kini, akun='nicho.thori', tren=[], kecuali={'ramai'}), 'kecil')
+
     def test_utas_yang_dikartukan_untuk_lily_dilewati_nicho(self):
         import json, tempfile, time
         self.assertEqual(tulis.kode_post('https://www.threads.net/@a/post/DgM2LC1Ezl1?xmt=1'), 'DgM2LC1Ezl1')

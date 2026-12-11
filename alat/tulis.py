@@ -846,6 +846,20 @@ def ada_tanda_naik(p):
     return (p.get('suka') or 0) >= NIMBRUNG_SUKA_MIN
 
 
+# Kaizen 11 Des (dampak: nimbrung median 33 views n 6 vs 3266 n 4). 107 balasan nicho 27 Nov-11 Des dengan potret utas
+# "sebelum": utas yang suka-nya < 30 saat kita masuk -> 7 dari 32 tembus 200 views (22%), 3 tembus 1.000; >= 30 suka ->
+# 44 dari 75 (59%), 21 tembus 1.000 (28%). Di kira-kira 19 dari 32 kasus kecil itu radar mencatat utas >= 30 suka berumur
+# 10-50 mnt pada 40 mnt yang sama (sebelum saringan lain), tapi urutan lama (naik dini > niche > tren) bisa mendahulukan
+# utas niche yang masih kecil. Contoh 10 Des 21.23: utas "siapa yang jam segini masih di kantor" 12 suka -> 23 views.
+# Hanya URUTAN: bila tak ada utas ramai, utas kecil tetap dibalas (3 dari 32 utas kecil tetap jadi breakout, mis. 23.600
+# views), jadi jumlah nimbrung tidak berkurang. Bukan penyebab turunnya 11 Des (enam utasnya sudah 45-76 suka).
+NIMBRUNG_SUKA_RAMAI = 30
+
+
+def ruang_ramai(p):
+    return (p.get('suka') or 0) >= NIMBRUNG_SUKA_RAMAI
+
+
 def kode_post(url):
     """'https://www.threads.com/@a/post/DgM2LC1Ezl1?x' -> 'DgM2LC1Ezl1' (threads.net/.com & parameter tidak berpengaruh)."""
     m = re.search(r'/post/([A-Za-z0-9_-]+)', url or '')
@@ -903,7 +917,7 @@ def pilih_ts(conn, sekarang=None, akun=None, tren=None, kecuali=(), tanpa_politi
         # keresahan sehari-hari) yang bukan politik didahulukan, baru anggota tren. Data balasan nicho: utas kerja/niche
         # n=14, 4 tembus 200 views, maks 14.900; utas politik/aksi n=4, maks 241.
         niche = cocok_niche(p['teks']) and not bertema_politik(p['teks'])
-        calon.append((naik_dini(p), niche, p['url'] in tren_url, skor_ts(p, tren_url, median_akun), p['url']))
+        calon.append((ruang_ramai(p), naik_dini(p), niche, p['url'] in tren_url, skor_ts(p, tren_url, median_akun), p['url']))
     return max(calon)[-1] if calon else None
 
 

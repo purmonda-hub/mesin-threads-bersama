@@ -112,6 +112,11 @@ Setiap snapshot kumulatif: yang terbaru memuat semua isi sebelumnya.
   pertanyaan, benda bukti pindah ke baris tengah. 13 post nicho >= 240 views: penutup kutipan 5, pertanyaan 4, angka/fakta/pendirian 4,
   benda 0. Draf post 1-10 Des: 99 dari 222 gugur tebak_ai > 5, 43 di antaranya disebut juri "penutup sinematik/puitis". Gerbang & ambang
   tidak diubah. Lily tidak berubah. Tes `tests/test_arah_tema_nicho.py`.
+- 11 Des (sesi kaizen; dampak nimbrung median 33 n=6 vs 3266 n=4): pemilih utas nimbrung nicho (`tulis.pilih_ts`) kini
+  mendahulukan utas yang sudah >= 30 suka (`ruang_ramai`) di atas urutan naik dini/niche/tren. 107 balasan ber-potret "sebelum":
+  < 30 suka 7/32 tembus 200 views, >= 30 suka 44/75. Hanya urutan; utas kecil tetap dibalas bila tak ada yang ramai. Turunnya
+  11 Des sendiri bukan dari sini (enam utasnya 45-76 suka); dugaan "ruang doa/semangat" diuji dan tidak terbukti (6/11 vs 42/89).
+  Lily tidak berubah. Tes `tests/test_kirim_otomat.py`.
 - 28 Nov (pemilik "jangan link dong yg dikirim post nya"): kabar TERKIRIM (Lily & nicho) berisi teks kiriman, tanpa tautan; nimbrung: "ke: @akun".
 - 30 Nov (pemilik "waduh tolong cadangkan ya"): **cadangan harian data** ke Drive purmonda `Cadangan Mesin Threads VPS/`, tiap 02.47.
   Isinya nicho.db, lab.db, dan lily.db (salinan online + integrity_check), pelajaran kaizen, kalibrasi, log, arsip kirim, dan media.
