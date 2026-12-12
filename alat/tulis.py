@@ -856,8 +856,13 @@ def ada_tanda_naik(p):
 NIMBRUNG_SUKA_RAMAI = 30
 
 
+# Kaizen 12 Des (dampak nimbrung 12 Des: 7 balasan, maks 62 views): ruang_ramai di urutan PERTAMA tidak memeriksa pancingan,
+# jadi utas ramai yang kolom komentarnya sudah penuh jawaban mengalahkan utas naik dini yang sehat (naik_dini sudah menolak
+# pancingan sejak 30 Nov). Balasan nicho ke utas >= 30 suka (potret "sebelum", n=77): balasan/suka >= 0,5 -> 2 dari 11 tembus
+# 200 views; < 0,5 -> 41 dari 66. Sesudah 76a7477: 2 dari 5 utas ramai yang dipilih ternyata pancingan ("lagi kondangan ...
+# iseng" 59 suka/44 balasan -> 50 views; "SABTU KOK MASIH KERJA" 35/28 -> 38). Pancingan tetap boleh dibalas, hanya turun urutan.
 def ruang_ramai(p):
-    return (p.get('suka') or 0) >= NIMBRUNG_SUKA_RAMAI
+    return (p.get('suka') or 0) >= NIMBRUNG_SUKA_RAMAI and not pancingan(p)
 
 
 def kode_post(url):

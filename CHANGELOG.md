@@ -117,6 +117,11 @@ Setiap snapshot kumulatif: yang terbaru memuat semua isi sebelumnya.
   < 30 suka 7/32 tembus 200 views, >= 30 suka 44/75. Hanya urutan; utas kecil tetap dibalas bila tak ada yang ramai. Turunnya
   11 Des sendiri bukan dari sini (enam utasnya 45-76 suka); dugaan "ruang doa/semangat" diuji dan tidak terbukti (6/11 vs 42/89).
   Lily tidak berubah. Tes `tests/test_kirim_otomat.py`.
+- 12 Des (sesi kaizen; nimbrung nicho 12 Des 7 balasan, maks 62 views): `ruang_ramai` kini menolak utas pancingan (balasan/suka
+  >= 0,5). Prioritas 11 Des berada di depan `naik_dini` tapi tidak memeriksa pancingan, jadi utas ramai yang kolom komentarnya
+  sudah penuh jawaban mendahului utas sehat. Utas >= 30 suka (n=77): pancingan 2/11 tembus 200 views, bukan pancingan 41/66;
+  sesudah 76a7477 2 dari 5 pilihan ramai adalah pancingan (38 & 50 views). Hanya urutan; pancingan tetap dibalas bila tak ada
+  pilihan lain. Pemilih ini dipakai bersama, jadi aturan sama berlaku bila Lily memakainya. Tes `tests/test_kirim_otomat.py`.
 - 28 Nov (pemilik "jangan link dong yg dikirim post nya"): kabar TERKIRIM (Lily & nicho) berisi teks kiriman, tanpa tautan; nimbrung: "ke: @akun".
 - 30 Nov (pemilik "waduh tolong cadangkan ya"): **cadangan harian data** ke Drive purmonda `Cadangan Mesin Threads VPS/`, tiap 02.47.
   Isinya nicho.db, lab.db, dan lily.db (salinan online + integrity_check), pelajaran kaizen, kalibrasi, log, arsip kirim, dan media.

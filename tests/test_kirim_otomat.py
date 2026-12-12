@@ -200,6 +200,23 @@ class UjiPilihTS(unittest.TestCase):
         # tak ada utas ramai -> utas kecil tetap dibalas (jumlah nimbrung tidak berkurang)
         self.assertEqual(tulis.pilih_ts(conn, kini, akun='nicho.thori', tren=[], kecuali={'ramai'}), 'kecil')
 
+    def test_utas_ramai_pancingan_tidak_mendahului_utas_naik_dini(self):
+        # Kaizen 12 Des: utas >= 30 suka dengan balasan/suka >= 0,5 -> 2/11 tembus 200 views; < 0,5 -> 41/66.
+        # Kasus 12 Des 16.24: "lagi kondangan ... iseng" 59 suka/44 balasan dipilih -> 50 views.
+        conn = db.buka(':memory:')
+        kini = waktu.urai('2026-12-10T21:30:00+07:00')
+        for url, teks, suka, balasan in (
+                ('kecil', 'siapa yang jam segini masih di kantor? lembur lagi', 12, 2),                    # niche, naik dini
+                ('pancing', 'lagi kondangan temen, selesai makan iseng ke belakang ternyata rame banget', 59, 44)):
+            conn.execute('INSERT INTO radar (url, akun, teks, terbit, diambil, suka, balasan, sumber) VALUES '
+                         "(?, 'orang', ?, '2026-12-10T21:10:00+07:00', '2026-12-10T21:29+07:00', ?, ?, 'chrome')",
+                         (url, teks, suka, balasan))
+        self.assertFalse(tulis.ruang_ramai({'suka': 59, 'balasan': 44}))
+        self.assertTrue(tulis.ruang_ramai({'suka': 59, 'balasan': 10}))
+        self.assertEqual(tulis.pilih_ts(conn, kini, akun='nicho.thori', tren=[]), 'kecil')
+        # tak ada pilihan lain -> utas pancingan tetap dibalas (hanya turun urutan)
+        self.assertEqual(tulis.pilih_ts(conn, kini, akun='nicho.thori', tren=[], kecuali={'kecil'}), 'pancing')
+
     def test_utas_yang_dikartukan_untuk_lily_dilewati_nicho(self):
         import json, tempfile, time
         self.assertEqual(tulis.kode_post('https://www.threads.net/@a/post/DgM2LC1Ezl1?xmt=1'), 'DgM2LC1Ezl1')
