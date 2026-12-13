@@ -240,7 +240,10 @@ pecundang). Butir itu WAJIB dihindari. Butir lain di bawah = selera pemilik akun
   kalimat lain. Kode menolak draf yang mengulang.
 - **Aturan penulis 24 Nov (3 slot kosong: 51 draf, 0 lolos).** Empat kata berurutan yang sama dengan post lama = ditolak kode,
   jadi cek pembuka DAN penutup tiap draf terhadap "FRASA YANG SUDAH TERPAKAI" dan post lama di pesan.
-  Dalam satu jawaban: paling banyak SATU draf berpembuka "X sekarang ngeri/kejam/makin ..."; pembuka dan penutup antar draf
+  Dalam satu jawaban: paling banyak SATU draf berpembuka "X sekarang ngeri/kejam/makin ..." dan paling banyak SATU draf berpembuka
+  kontras "X boleh/wajar/urusan kantor, tapi Y jangan/kelewatan" (13 Des: 29 draf bercetakan ini, 0 lolos, juri "template AI yang
+  sama"; kode membuang salinan kedua dst.). Baris sikap lain ditulis sebagai klaim polos ("Pelamar yang udah dateng interview berhak
+  dapet kabar ditolak") atau mulai dari adegan/angka; pembuka dan penutup antar draf
   harus berbeda bentuk (adegan, kutipan orang, angka di struk, pengakuan), bukan ganti kata benda saja.
   Minimal satu draf bertema di luar loker/rekrutmen, dan minimal satu draf orang pertama dengan satu kejadian dan satu benda.
   Draf di luar loker itu tetap marah_bareng/validasi soal uang & hak sehari-hari (contoh lolos 29 Nov: biaya kecil yang mestinya

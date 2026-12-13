@@ -440,7 +440,33 @@ def tulis_banyak(penulis, sistem, pesan, mode='post', menolak=None):
             continue
         draf += hasil
         galat.append('penulis %s gagal fatal; jatahnya ditulis %s (%d draf)' % (nama, ganti, len(hasil)))
+    if mode == 'post':
+        draf = satu_kontras(draf)
     return draf, galat
+
+
+# Pembuka kontras "X boleh/wajar/urusan kantor, tapi Y jangan/kelewatan". Bentuknya pernah menang (9 Des, 1.800 views), lalu
+# penulis menyalinnya ke banyak draf sekaligus: 10-13 Des 29 draf post berpembuka ini, 0 lolos (draf lain 13 dari 73), tebak_ai
+# rata-rata 7,0 vs 6,2; juri 13 Des: "template AI yang persis sama dengan t03 dan t05". Bentuknya TIDAK dilarang: tetap satu per
+# putaran (yang pertama), sisanya dibuang sebelum juri supaya juri tidak menilai sekumpulan salinan.
+_KONTRAS = re.compile(r'^[^\n]{0,90}?\b(wajar|boleh|sah[- ]sah aja|hak (perusahaan|kantor|atasan|hrd)|urusan (kantor|perusahaan)|'
+                      r'mungkin masih)\b[^\n,]{0,40}?(,|\btapi\b)[^\n]*?\b(jangan|enggak|gak|kelewatan|aneh|bukan|itu udah)\b', re.I)
+
+
+def pembuka_kontras(teks):
+    return bool(_KONTRAS.match((teks or '').strip()))
+
+
+def satu_kontras(draf):
+    """Paling banyak satu draf berpembuka kontras per putaran (lihat _KONTRAS)."""
+    ada, hasil = False, []
+    for d in draf:
+        if pembuka_kontras(d.get('teks')):
+            if ada:
+                continue
+            ada = True
+        hasil.append(d)
+    return hasil
 
 
 def ringkas_kritik(hasil_draf, n=6):
