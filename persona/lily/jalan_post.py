@@ -5,7 +5,9 @@ from datetime import timedelta
 from alat import db, evaluasi, tulis, usulan, waktu
 NICHO = os.environ.get('LILY_NICHO_DB', '/home/kerja/proyek-affiliasi-kreana/data/nicho.db')
 RUMAH = re.compile(r'\b(suami|istri|ibu|mertua|menantu|anak|masak|dapur|belanja|rumah|nikah|pacar|selingkuh|cemburu|insecure|resign|gambar|ilustra)', re.I)
-BUANG = re.compile(r'loker|lowongan|rekrut|interview|hrd|probation|jobstreet|lamar|pelamar|tes kerja', re.I)
+# Pelajaran nicho yang mengandung pola ini tidak disalin ke buku Lily. Kaizen 15 Des: + dunia kerja nicho (evaluasi.DUNIA_KERJA);
+# sebelumnya "pendirian soal kerja", "dua pekerja (gaji ... ijazah)" ikut masuk brief penulis Lily.
+BUANG = re.compile(r'loker|lowongan|rekrut|interview|hrd|probation|jobstreet|lamar|pelamar|tes kerja|' + evaluasi.DUNIA_KERJA.pattern, re.I)
 
 def angka(x):
     m = re.fullmatch(r'(\d+(?:[.,]\d+)?)\s*(rb|jt|k|m)?', x.strip().lower())

@@ -122,6 +122,12 @@ Setiap snapshot kumulatif: yang terbaru memuat semua isi sebelumnya.
   sudah penuh jawaban mendahului utas sehat. Utas >= 30 suka (n=77): pancingan 2/11 tembus 200 views, bukan pancingan 41/66;
   sesudah 76a7477 2 dari 5 pilihan ramai adalah pancingan (38 & 50 views). Hanya urutan; pancingan tetap dibalas bila tak ada
   pilihan lain. Pemilih ini dipakai bersama, jadi aturan sama berlaku bila Lily memakainya. Tes `tests/test_kirim_otomat.py`.
+- 15 Des (sesi kaizen; Lily): pelajaran nicho yang dibagi ke buku Lily kini juga disaring dari topik dunia kerja (`evaluasi.DUNIA_KERJA`,
+  dipakai `BUANG` di `persona/lily/jalan_post.py`); sebelumnya hanya kata loker. Buku Lily 15 Des: 4 dari 12 salinan "dari nicho" bertopik
+  kerja ("pendirian tegas soal kerja", "membuat pekerja mengangguk", "nasib dua pekerja ... gaji ... ijazah", "dicoret dari tahap pertama")
+  dan tampil di brief penulis Lily sebagai dugaan "minimal satu draf tiap slot mencobanya"; #117 nicho (pewawancara/kantor) akan ikut
+  tersalin. Yang terlanjur masuk + benih "Persona pekerja" di buku Lily -> `dicatat` (tidak tampil, bukan larangan). Buku nicho tidak
+  berubah. Dampak ke views belum terukur (perubahan brief, n Lily kecil). Tes `tests/test_lily_pelajaran_nicho.py`.
 - 28 Nov (pemilik "jangan link dong yg dikirim post nya"): kabar TERKIRIM (Lily & nicho) berisi teks kiriman, tanpa tautan; nimbrung: "ke: @akun".
 - 30 Nov (pemilik "waduh tolong cadangkan ya"): **cadangan harian data** ke Drive purmonda `Cadangan Mesin Threads VPS/`, tiap 02.47.
   Isinya nicho.db, lab.db, dan lily.db (salinan online + integrity_check), pelajaran kaizen, kalibrasi, log, arsip kirim, dan media.

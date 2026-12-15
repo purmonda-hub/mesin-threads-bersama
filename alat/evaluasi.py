@@ -186,6 +186,7 @@ def siapkan_kaizen(conn, sekarang=None, jalur=None):
         _benih_sekali(conn, SUMBER_HO19, BENIH_HO19, kini)
         _koreksi_ho19_sore(conn, kini)
         _benih_sekali(conn, SUMBER_RISET24, BENIH_RISET24, kini)
+        _lepas_kerja_dari_nicho(conn, kini)
         return
     for jenis, induk, status, teks, sumber, kunci in BENIH:
         conn.execute('INSERT INTO kaizen (jenis, induk, teks, status, kunci, sumber, dibuat, diubah, riwayat) '
@@ -258,6 +259,36 @@ def _koreksi_ho19_sore(conn, kini):
                 r['id']))
     conn.commit()
     _benih_sekali(conn, SUMBER_HO19S, BENIH_HO19S, kini)
+
+
+# Kaizen 15 Des: mesin Lily menyalin pelajaran nicho (status syarat/uji) ke bukunya sebagai dugaan, tetapi saringannya hanya kata
+# loker. Pelajaran dunia kerja nicho ikut masuk ke brief penulis Lily ("WAJIB diikuti", dugaan = "minimal satu draf tiap slot
+# mencobanya"): buku Lily 15 Des, 4 dari 12 pelajaran "dari nicho" bertopik kerja ("pendirian tegas soal kerja", "setiap baris
+# harus membuat pekerja mengangguk", "membandingkan nasib dua pekerja (gaji besar ... ijazah vs kerja nyata)", "kenapa gak dicoret
+# dari tahap pertama"), dan #117 nicho ("pewawancara ... kantor yang menunda posisi") akan ikut tersalin. Lily = ibu rumah tangga
+# yang sudah resign; contoh/topik nicho tidak masuk Lily. Saringan salin di persona/lily/jalan_post.py (BUANG) memakai pola ini;
+# yang sudah terlanjur masuk dijadikan 'dicatat' (tidak tampil di brief, bukan larangan; teksnya tetap ada jadi tidak disalin ulang).
+# Hanya baris bersumber SUMBER_DARI_NICHO (tidak pernah ada di buku nicho sendiri); pelajaran Lily sendiri tidak disentuh.
+SUMBER_DARI_NICHO = 'dari nicho 24 Nov'
+DUNIA_KERJA = re.compile(r'kerja|kantor|karyawan|atasan|pewawancara|gaji|lembur|layoff|\bphk\b|ijazah|paklaring|offering|seleksi|'
+                         r'tahap pertama', re.I)
+
+
+def _lepas_kerja_dari_nicho(conn, kini):
+    """-> jumlah pelajaran salinan nicho bertopik dunia kerja yang dilepas dari brief (status -> 'dicatat'). Buku yang menerima
+    salinan nicho adalah buku akun lain (Lily), jadi benih HO19 "Persona pekerja: ..." (untuk persona pekerja nicho) ikut dilepas."""
+    if not conn.execute('SELECT 1 FROM kaizen WHERE sumber = ?', (SUMBER_DARI_NICHO,)).fetchone():
+        return 0                                   # buku nicho sendiri: tidak ada yang diubah
+    n = 0
+    for r in conn.execute("SELECT id, status, teks, riwayat FROM kaizen WHERE kunci = 0 AND status IN ('dugaan', 'uji', 'syarat') "
+                          "AND (sumber = ? OR (sumber = ? AND teks LIKE 'Persona pekerja:%'))", (SUMBER_DARI_NICHO, SUMBER_HO19)).fetchall():
+        if not DUNIA_KERJA.search(r['teks']):
+            continue
+        conn.execute("UPDATE kaizen SET status = 'dicatat', diubah = ?, riwayat = ? WHERE id = ?", (kini, (
+            (r['riwayat'] or '') + '\n%s %s->dicatat topik dunia kerja nicho, bukan persona akun ini (kaizen 15 Des)' % (kini[:16], r['status'])).strip(), r['id']))
+        n += 1
+    conn.commit()
+    return n
 
 
 # Riset 24 Nov (217 post viral vs 60 sepi; docs/riset/analisa-konten-2026-11-24.md). Pengamatan pasar, belum diuji di akun ini.
