@@ -128,6 +128,12 @@ Setiap snapshot kumulatif: yang terbaru memuat semua isi sebelumnya.
   dan tampil di brief penulis Lily sebagai dugaan "minimal satu draf tiap slot mencobanya"; #117 nicho (pewawancara/kantor) akan ikut
   tersalin. Yang terlanjur masuk + benih "Persona pekerja" di buku Lily -> `dicatat` (tidak tampil, bukan larangan). Buku nicho tidak
   berubah. Dampak ke views belum terukur (perubahan brief, n Lily kecil). Tes `tests/test_lily_pelajaran_nicho.py`.
+- 16 Des (sesi kaizen; nicho): rekomendasi usulan post kini mendahulukan topik yang terbukti menang di akun ini (`usulan.topik_unggul`,
+  dihitung dari post matang >= 24 jam: median topik >= 1,5x post lain, masing-masing n >= 5). Data 15 Nov-15 Des: Loker median 221 views
+  (n 18, keempat post >= 1.800 views), topik lain median ±80 (n 48). Kasus: 16 Des 13:00 draf Loker & draf cuti hangus sama-sama 7/8,
+  bonus pendirian memilih draf cuti (16 views di 8,5 jam). Bonus +1 hanya untuk post peluang >= 7 (tidak memindahkan rekomendasi ke draf
+  ragu), dan saat seri penuh topik unggul menang sebelum urutan juri. Nimbrung tidak berubah; Lily tidak memakai pemilih ini.
+  Tes `tests/test_topik_unggul.py`.
 - 28 Nov (pemilik "jangan link dong yg dikirim post nya"): kabar TERKIRIM (Lily & nicho) berisi teks kiriman, tanpa tautan; nimbrung: "ke: @akun".
 - 30 Nov (pemilik "waduh tolong cadangkan ya"): **cadangan harian data** ke Drive purmonda `Cadangan Mesin Threads VPS/`, tiap 02.47.
   Isinya nicho.db, lab.db, dan lily.db (salinan online + integrity_check), pelajaran kaizen, kalibrasi, log, arsip kirim, dan media.

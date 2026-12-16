@@ -112,6 +112,54 @@ def _bonus_pendirian(o, jenis):
     return 1 if berpendirian(o.get('teks')) else 0
 
 
+# Kaizen 16 Des: topik post yang terbukti menang DI AKUN INI ikut memecah skor seri. Post nicho matang (>= 24 jam) 15 Nov-15 Des:
+# topik Loker median 221 views (n 18) dan memuat keempat post >= 1.800 views (1,8 rb; 4,2 rb; 9,5 rb; 14,4 rb). Semua topik
+# lain median ±80 (n 48), tanpa satu pun breakout. 16 Des 13:00 draf Loker & draf cuti hangus sama-sama 7/8, bonus pendirian
+# memenangkan draf cuti (16 views di 8,5 jam). Topiknya dihitung dari data, bukan ditulis mati: kalau Loker berhenti menang,
+# bonus ikut hilang. Seperti bonus pendirian, hanya untuk post yang tetap bisa terkirim saat pemilik diam (peluang >= 7).
+TOPIK_MIN_N = 5           # post matang minimal per topik DAN untuk pembandingnya
+TOPIK_KALI = 1.5          # median topik >= 1,5 x median post lain
+TOPIK_MATANG_MENIT = 24 * 60
+
+
+def _median(x):
+    x = sorted(x)
+    n = len(x)
+    return (x[n // 2] if n % 2 else (x[n // 2 - 1] + x[n // 2]) / 2) if n else 0
+
+
+def topik_unggul(conn):
+    """-> {'topik', 'median', 'n', 'median_lain', 'n_lain'} untuk topik post akun ini yang median views-nya >= TOPIK_KALI x
+    median post lain (masing-masing >= TOPIK_MIN_N post matang), atau None. Post tanpa topik masuk 'post lain'."""
+    if conn is None:
+        return None
+    per = {}
+    try:
+        baris = conn.execute(
+            "SELECT p.tag AS tag, MAX(a.views) AS v FROM post p JOIN angka a ON a.post_id = p.id "
+            "WHERE p.jenis = 'post' AND p.status != 'hapus' GROUP BY p.id "
+            'HAVING MAX(a.umur_menit) >= ? AND MAX(a.views) IS NOT NULL', (TOPIK_MATANG_MENIT,)).fetchall()
+    except Exception:
+        return None
+    for r in baris:
+        per.setdefault((r['tag'] or '').strip().lower(), []).append(r['v'])
+    terbaik = None
+    for t, v in per.items():
+        lain = [x for k, xs in per.items() if k != t for x in xs]
+        if not t or len(v) < TOPIK_MIN_N or len(lain) < TOPIK_MIN_N:
+            continue
+        m, ml = _median(v), _median(lain)
+        if m >= TOPIK_KALI * max(ml, 1) and (terbaik is None or m > terbaik['median']):
+            terbaik = {'topik': t, 'median': m, 'n': len(v), 'median_lain': ml, 'n_lain': len(lain)}
+    return terbaik
+
+
+def _bonus_topik(o, jenis, unggul):
+    if not unggul or jenis not in ('post', 'kutip') or (o.get('peluang') or 0) < PELUANG_MIN_DIAM_POST:
+        return 0
+    return 1 if (o.get('topik') or '').strip().lower() == unggul['topik'] else 0
+
+
 def rekomendasi(conn, opsi, otak=None, jenis=None):
     """-> (nomor 1.., alasan). Data saja (pemilik 11 Nov): skor_data() tertinggi; seri -> urutan juri (yang lebih atas).
     Tiruan selera lewat model dibuang: pada 6 keputusan pemilik yang punya >= 2 pilihan, tiruan selera cocok 3 kali,
@@ -123,11 +171,16 @@ def rekomendasi(conn, opsi, otak=None, jenis=None):
     if not layak:
         return 0, 'semua pilihan bernada bercanda; tidak kukirim kecuali kamu memilih'
     # seri -> peluang lebih tinggi dulu (ragu_post menahan peluang < 7), baru urutan juri
-    i = max(layak, key=lambda i: (skor_data(opsi[i]) + _bonus_pendirian(opsi[i], jenis), opsi[i].get('peluang') or 0, -i))
+    unggul = topik_unggul(conn) if jenis in ('post', 'kutip') else None
+    i = max(layak, key=lambda i: (skor_data(opsi[i]) + _bonus_pendirian(opsi[i], jenis) + _bonus_topik(opsi[i], jenis, unggul),
+                                  _bonus_topik(opsi[i], jenis, unggul), opsi[i].get('peluang') or 0, -i))
     o = opsi[i]
     if o.get('arousal') is None:
         return i + 1, 'data: peluang juri tertinggi (%s)' % o.get('peluang')
-    return i + 1, 'data: peluang %s + arousal %s = tertinggi' % (o.get('peluang'), o.get('arousal'))
+    tambah = (' + topik %s (median akun ini %s views, n %d; post lain %s, n %d)' % (
+        o.get('topik'), round(unggul['median']), unggul['n'], round(unggul['median_lain']), unggul['n_lain'])
+        if _bonus_topik(o, jenis, unggul) else '')
+    return i + 1, 'data: peluang %s + arousal %s = tertinggi%s' % (o.get('peluang'), o.get('arousal'), tambah)
 
 
 def ragu_post(opsi, nomor, peluang_min=PELUANG_MIN_DIAM_POST):
