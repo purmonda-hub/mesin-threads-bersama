@@ -41,6 +41,17 @@ class UjiNimbrung(Senyap):
     def setUp(self):
         self.m = muat()
 
+    def test_jatah_habis_berhenti_menulis(self):
+        import sys
+        from unittest import mock
+        m = self.m; kini = time.time()
+        h = mock.MagicMock(); h.baca.return_value = {'nimbrung_otomatis': True}; h.S = 'S'
+        d = {'usul': [], 'coba': [], 'kirim': [{'waktu': kini - 60 * i} for i in range(m.KIRIM_HARI)]}
+        with mock.patch.dict(sys.modules, {'harian': h}), mock.patch.object(m, 'baca', return_value=d), \
+                mock.patch.object(m, 'cari', side_effect=AssertionError('tidak boleh mencari/menulis')):
+            if all(m.hari(x['waktu']) == m.hari() for x in d['kirim']):
+                m.main()
+
     def test_otomatis_saklar_batas_jeda_rem(self):
         m = self.m; kini = time.time()
         self.assertEqual(m.otomatis({'usul': []}, {}, kini), 'saklar mati')

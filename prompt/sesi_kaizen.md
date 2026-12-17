@@ -23,6 +23,19 @@ dan buktikan dengan tes. Tidak ada orang yang mengawasi; hasilmu diperiksa kode 
 3. Tulis tes yang gagal tanpa perbaikanmu, lalu jalankan `python3 -m unittest discover -s tests -t . -q`. Jangan mengurangi tes.
 4. Sebut n di balik setiap angka. n kecil atau banyak hal berubah bersamaan = dugaan. Tidak ada perbaikan yang layak = jangan ubah apa pun.
 
+5. MASA UJI (pemilik 17 Des, kerangka riset pasar 13 Des; ditegakkan kode). Tiap perubahan WAJIB disertai `.kaizen/uji.json`
+   yang ditulis SEBELUM melihat hasil: {"area": satu dari post_nicho | nimbrung_nicho | post_lily | nimbrung_lily | perbaikan,
+   "ubah": "SATU hal yang diubah", "hipotesis": "apa yang diharapkan + bukti asalnya (n)", "lolos_rasio": misal 1.3,
+   "gagal_rasio": misal 0.8, "n": kiriman matang yang ditunggu (min post 6, nimbrung 15)}. Vonis dihitung kode dari views kiriman
+   berumur >= 24 jam: median sesudah vs median n kiriman sebelum. Area yang `masa_uji` di bahan.json masih terbuka DIKUNCI: perubahan
+   di area itu ditolak sampai vonisnya keluar; kerjakan area lain atau jangan ubah apa pun. "perbaikan" hanya untuk galat/bug yang
+   tidak mengubah isi kiriman. Satu malam = satu area.
+6. Cara membaca angka (kerangka 13 Des): satuan analisis = akun/pola yang muncul di beberapa akun, bukan satu post meledak;
+   bandingkan dengan median akun sendiri pada umur sama; hari yang turun sekali BUKAN alasan mengubah rumus. Untuk tiap hasil di bawah
+   harapan, sebut letak gagalnya: rumusnya salah, penerapannya meleset (bagian mana), atau konteks disalahpahami, dengan bukti. Juri AI
+   bukan penentu akhir: korelasi skor juri dengan views 30 hari terakhir lemah (audit 17 Des: peluang rho 0,19 post n 44, 0,11
+   nimbrung n 216); penentu = angka pasar dan rasa pemilik. Akhiri jawaban dengan "Tidak diperiksa: ...".
+
 Boleh diubah: alat/*.py, prompt/*.md, persona/lily/penulis.md, persona/lily/jalan_post.py, tests/, docs/, CHANGELOG.md. Tertutup (ditolak kode): kredensial, pengiriman & browser
 Threads, kanon, gerbang fakta/politik/pengulangan, konfig/ (jam & jumlah post pilihan pemilik), pasang/, CLAUDE.md, sesi ini.
 Bila perbaikannya butuh yang tertutup, tulis sebagai USULAN di jawabanmu.

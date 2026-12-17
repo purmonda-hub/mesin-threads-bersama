@@ -296,9 +296,10 @@ class UjiPanelJuri(unittest.TestCase):
             c = juri.nilai_panel(panel, draf, acak=random.Random(1))['draf'][2]
         self.assertEqual((c['juri'], c['lolos']), ('claude2/m', True))            # tanpa pengecualian: aturan K-20 lama
         with mock.patch.object(juri, 'muat_kalibrasi', return_value={}):
-            d = juri.nilai_panel(panel[1:], draf[:1], acak=random.Random(1))['draf'][0]
-        self.assertFalse(d['lolos'])                                              # Claude tidak menilai draf Claude
-        self.assertIsNone(d['juri'])
+            h = juri.nilai_panel(panel[1:], draf[:1], acak=random.Random(1))
+        d = h['draf'][0]                      # 17 Des: tanpa juri lain (Vertex habis anggaran) Claude menilai draf Claude, dengan catatan
+        self.assertEqual(d['juri'], 'claude2/m')
+        self.assertTrue(any('sekeluarga' in c for c in h['curiga']))
 
     def test_juri_terbalik_tidak_dipakai(self):
         nyata = [{'teks': 'n%d' % v, 'mode': 'post', 'nyata': v} for v in (40, 30, 20, 10)]
@@ -336,10 +337,11 @@ class UjiPanelJuri(unittest.TestCase):
         with self.assertRaises(OtakGagal):
             juri.nilai_panel([('codex', rusak)], [{'teks': 'x', 'jalur': 'vertex'}])
 
-    def test_tanpa_juri_sah_gagal(self):
+    def test_tanpa_juri_lain_dinilai_sekeluarga_dengan_catatan(self):
+        # 17 Des: Vertex habis anggaran -> hanya Claude; draf Claude tetap dinilai (bukan semua gugur), dengan catatan curiga
         h = juri.nilai_panel([('c', OtakTiruan(juri_seragam(SKOR_TINGGI), 'claude2'))], [{'teks': 'x', 'jalur': 'claude'}])
-        self.assertFalse(h['draf'][0]['lolos'])
-        self.assertIn('tidak ada juri sah', h['draf'][0]['gagal'][0])
+        self.assertTrue(h['draf'][0]['lolos'])
+        self.assertTrue(any('sekeluarga' in c for c in h['curiga']))
 
 
 class UjiPenulis(unittest.TestCase):

@@ -217,6 +217,23 @@ class UjiPilihTS(unittest.TestCase):
         # tak ada pilihan lain -> utas pancingan tetap dibalas (hanya turun urutan)
         self.assertEqual(tulis.pilih_ts(conn, kini, akun='nicho.thori', tren=[], kecuali={'kecil'}), 'pancing')
 
+    def test_utas_tren_tua_hanya_cadangan_bila_ada_utas_muda(self):
+        # Kaizen 17 Des: nimbrung terkirim saat utas >= 50 mnt (jalur kelonggaran tren/centang) median 75 views (n=16);
+        # 35-49 mnt median 202 (n=45). 17 Des 10.27: utas tren 58 mnt ramai menang di ruang_ramai -> 195 views.
+        conn = db.buka(':memory:')
+        kini = waktu.urai('2026-12-17T10:25:00+07:00')
+        for url, teks, terbit, suka, balasan, centang in (
+                ('tua', 'kalian lebih suka kerja dari rumah atau dari kantor', '2026-12-17T09:27:00+07:00', 300, 20, 1),
+                ('muda', 'hrd nanya ekspektasi gaji, gue jawab apa ya', '2026-12-17T10:00:00+07:00', 15, 3, 0)):
+            conn.execute('INSERT INTO radar (url, akun, teks, terbit, diambil, suka, balasan, centang, sumber) VALUES '
+                         "(?, 'orang', ?, ?, '2026-12-17T10:24+07:00', ?, ?, ?, 'chrome')",
+                         (url, teks, terbit, suka, balasan, centang))
+        self.assertTrue(tulis.ruang_ramai({'suka': 300, 'balasan': 20}))
+        self.assertFalse(tulis.ruang_ramai({'suka': 15, 'balasan': 3}))
+        self.assertEqual(tulis.pilih_ts(conn, kini, akun='nicho.thori', tren=[]), 'muda')
+        # tak ada utas muda -> utas centang/tren tua tetap dibalas (jumlah nimbrung tidak berkurang)
+        self.assertEqual(tulis.pilih_ts(conn, kini, akun='nicho.thori', tren=[], kecuali={'muda'}), 'tua')
+
     def test_utas_yang_dikartukan_untuk_lily_dilewati_nicho(self):
         import json, tempfile, time
         self.assertEqual(tulis.kode_post('https://www.threads.net/@a/post/DgM2LC1Ezl1?xmt=1'), 'DgM2LC1Ezl1')

@@ -291,7 +291,7 @@ def _janji_mayoritas(label):
 # juri lain hanya menilai draf yang tidak boleh ia nilai. 11 Nov, 150 post pasar berlabel: Argon sendirian meloloskan 38
 # pemenang & 5 pecundang, rata-rata Claude+Argon 32 & 9 (docs/kalibrasi/benchmark-2026-11-11.md bagian 4). Kosong = semua
 # juri sah dirata-rata seperti dulu.
-JURI_UTAMA = os.environ.get('NICHO_JURI_UTAMA', 'vertex')
+JURI_UTAMA = os.environ.get('NICHO_JURI_UTAMA', 'vertex')   # 17 Des tetap: 11 Nov Argon sendirian lebih bersih dari rata-rata; juri lain = pembanding
 # Juri yang boleh menilai tulisan sekeluarganya. Aturan bawaan (K-20): juri tidak menilai tulisan modelnya sendiri. Pemilik
 # 11 Nov ±13.0x: "gemini tetap tulis lah kan beda prompt". Uji silang hari itu (30 draf, semua dinilai 3 juri,
 # docs/kalibrasi/uji-penulis-2026-11-11.md): Argon TIDAK menganakemaskan draf Gemini (meloloskan 6 dari 20; Claude
@@ -353,11 +353,15 @@ def nilai_panel(panel, draf, nyata=(), konteks=(), contoh=(), acak=None):
     for i, d in enumerate(draf):
         sah = [h for h in per_juri if not h['terbalik'] and (keluarga(h['otak']['jalur']) != keluarga(d.get('jalur'))
                                                              or h['otak']['jalur'] in JURI_BOLEH_SEKELUARGA)]
-        if any(h['otak']['jalur'] == JURI_UTAMA for h in sah):        # juri utama cukup sendirian (lihat JURI_UTAMA)
+        if JURI_UTAMA and any(h['otak']['jalur'] == JURI_UTAMA for h in sah):        # juri utama cukup sendirian (lihat JURI_UTAMA)
             sah = [h for h in sah if h['otak']['jalur'] == JURI_UTAMA]
+        if not sah and any(not h['terbalik'] for h in per_juri):     # 17 Des: Vertex habis anggaran -> hanya juri sekeluarga
+            sah = [h for h in per_juri if not h['terbalik']]          # penulis tersisa; dinilai dengan catatan, bukan semua gugur
+            curiga.append('draf %d dinilai juri sekeluarga penulis (juri lain tidak ada)' % (i + 1))
         x = dict(d)
         x['juri'] = ', '.join(label(h) for h in sah) or None
-        x['skor_juri'] = {label(h): h['draf'][i]['skor'] for h in sah}
+        # 17 Des: skor SEMUA juri dicatat (juri kedua = pembanding buta untuk audit kecocokan & daya tebak), gerbang tetap juri sah
+        x['skor_juri'] = {label(h): h['draf'][i]['skor'] for h in per_juri}
         x['skor'] = _rata([h['draf'][i]['skor'] for h in sah])
         pal = [h['palang'] for h in sah if h['palang'] is not None]
         x['palang'] = round(sum(pal) / len(pal), 1) if pal else None

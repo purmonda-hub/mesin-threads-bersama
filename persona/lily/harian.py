@@ -192,11 +192,13 @@ def insight():
         c = sqlite3.connect(os.environ['NICHO_DB'], timeout=20); selaraskan(c); b += n.ukur(c, k, t); c.close()
     except Exception as e: b.append('ukur nimbrung gagal: %s' % str(e)[:80])
     if b: kabari('INSIGHT LILY\n' + '\n'.join(b))
-TITIK = (1, 2, 3, 6, 12, 24)        # jam sesudah terbit; angka dicatat sekali per titik (26 Nov, pemilik "kaizen lily tiap 2jam dst ga ada kah?")
+TITIK = (1, 2, 3, 6, 12, 24, 72, 168)      # 17 Des: + 72 jam & 7 hari (kerangka riset pasar: tumbuh atau datar; hasil akhir uji balik)        # jam sesudah terbit; angka dicatat sekali per titik (26 Nov, pemilik "kaizen lily tiap 2jam dst ga ada kah?")
 TITIK_BENDERA, NAIK_MIN, N_BANDING = 2, 200, 5
 def titik_jatuh(jam, sudah):
-    """Titik yang sudah lewat tetapi belum dicatat; lewat 25 jam = selesai (sisanya dibaca insight harian)."""
-    return [] if jam > 25 else [h for h in TITIK if jam >= h and h not in sudah]
+    """Titik yang sudah lewat tetapi belum dicatat; lewat 170 jam = selesai. Titik yang terlewat > 6 jam tidak disusulkan
+    (angka umur 30 jam bukan angka 24 jam), kecuali 72 & 168 yang dibaca begitu jatuh."""
+    if jam > 170: return []
+    return [h for h in TITIK if jam >= h and h not in sudah and (jam - h <= 6 or h >= 72)]
 def bendera(views, median, n):
     """Tanda +2 jam: NAIK bila >= max(200, 3x median Lily +2 jam); SEPI bila < sepertiga median (butuh >= 5 pembanding).
     Hanya peringatan: kelas post ditentukan angka >= 24 jam (post bisa meledak belakangan), dan tidak ada yang diarsip karena angka."""
@@ -227,7 +229,7 @@ def pantau():
                 b, int(jam), d.get('views'), d.get('likes'), d.get('replies'), med, n,
                 ' -> balas komentarnya selagi ramai' if b == 'NAIK' else ' -> dugaan, kelas akhir dari angka +24 jam; tidak diarsip',
                 x['teks'][:90].replace('\n', ' / ')))
-    st = {i: v for i, v in st.items() if any(i == x['id'] and time.time() - x['waktu'] < 3 * 86400 for x in k.riwayat())}
+    st = {i: v for i, v in st.items() if any(i == x['id'] and time.time() - x['waktu'] < 8 * 86400 for x in k.riwayat())}
     tulis(P, st)
     for m in pesan: kabari('POST LILY ' + m)
     potret_utas()

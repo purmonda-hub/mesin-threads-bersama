@@ -33,6 +33,8 @@ import time
 import urllib.error
 import urllib.request
 
+from alat import anggaran
+
 BATAS_DETIK = int(os.environ.get('NICHO_OTAK_BATAS', '900'))
 FATAL = re.compile(r'usage limit|limit reached|rate.?limit|resets? (at|in)|hit your limit|overloaded|credit balance|'
                    r'reached your .{0,40}limit|switch to another model|usage credits|'
@@ -410,7 +412,9 @@ class VertexGemini:
         return {'teks': teks, 'jalur': self.jalur, 'model': self.model, 'detik': round(time.time() - t0, 1),
                 'token_masuk': u.get('promptTokenCount'), 'token_cache': u.get('cachedContentTokenCount'),
                 'token_keluar': (u.get('candidatesTokenCount') or 0) + (u.get('thoughtsTokenCount') or 0),
-                'usd': None, 'usd_setara': None}      # ditagih; dihitung dari tabel harga di alat/pemakaian.py
+                'usd': round(anggaran.usd(self.model, u.get('promptTokenCount'),
+                       (u.get('candidatesTokenCount') or 0) + (u.get('thoughtsTokenCount') or 0)), 5),
+                'usd_setara': None}      # ditagih; perkiraan dari harga di alat/anggaran.py (17 Des; sebelumnya tidak tercatat)
 
 
 class VertexCarbon(VertexGemini):
@@ -439,6 +443,12 @@ class Otak:
             if getattr(j, 'jalur', None) in JALUR_MATI:
                 self.pindah.append('%s: dimatikan pemilik' % j.jalur)
                 continue
+            if getattr(j, 'jalur', None) in ('vertex', 'carbon'):      # batas biaya Vertex (pemilik 17 Des, alat/anggaran.py)
+                ok, alasan = anggaran.boleh_vertex(keperluan)
+                if not ok:
+                    self.pindah.append('%s: %s' % (j.jalur, alasan))
+                    galat = OtakGagal(alasan, fatal=True, jalur=j.jalur)
+                    continue
             rehat = sedang_rehat(j.jalur)
             if rehat:
                 self.pindah.append('%s: dilewati, sedang rehat (%s)' % (j.jalur, rehat[:80]))

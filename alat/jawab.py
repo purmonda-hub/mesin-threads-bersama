@@ -28,7 +28,20 @@ JALUR_PROMPT = os.path.join(AKAR, 'prompt', 'jawab.md')
 BAWAAN = {'aktif': True, 'per_hari': 5, 'jeda_menit': 20, 'tiap_menit': 30, 'kiriman_jam': 72, 'balasan_umur_jam': 24,
           'halaman_per_jalan': 3, 'urgensi_min': 2, 'kirim_per_jalan': 2}
 KUNCI = 'jawab_terakhir'
-POLA_TANYA_AI = re.compile(r'\b(?:bot|ai|robot|chatgpt|gpt|admin|otomatis|mesin)\b', re.I)
+POLA_TANYA_AI = re.compile(r'\b(?:bot|ai|robot|chatgpt|gpt|admin|otomatis|mesin)\b', re.I)     # kata kasar; dipakai lab
+# 17 Des (pemilik "ada false flag mengira bertanya soal AI padahal ga ada"): 2 dari 2 tanda 11-17 Des palsu, dipicu "admin nya yg
+# ga paham" (admin perusahaan) dan "otomatis BPJS jg" (otomatis = dengan sendirinya). Kini kata AI harus DITUJUKAN ke penulis/akun.
+_SAPA = r'(?:kamu|km|kmu|lu|lo|loe|elo|elu|kak|ka|mas|mbak|mba|bang|bro|sis|akun ini|akunmu|ini|yg nulis|yang nulis|nulisnya|tulisannya|postinganmu)'
+_AI = r'(?:bot|ai|a\.i\.?|robot|chatgpt|chat gpt|gpt|claude|gemini)'
+POLA_AI_TUJU = re.compile(r'\b%s\b[^.!?\n]{0,20}\b%s\b|\b(?:pake|pakai|pakek|dibantu|bikinan|buatan|ditulis(?:in)?|nulis pake|digenerate|generate)\s+(?:sama\s+|pake\s+)?%s\b'
+                          r'|\b%s\s*(?:ya|yah|kah|bukan|bkn|beneran|kan)\b\s*\??|\b(?:mimin|admin)(?:nya)?\s+(?:akun|threads)\b|\b(?:kamu|km|kak|mas|bang)\s+(?:admin|mimin)\b'
+                          r'|\bbeneran manusia\b|\bmanusia (?:bukan|apa)\b' % (_SAPA, _AI, _AI, _AI), re.I)
+
+
+def tanya_ai(teks):
+    """Balasan yang menanyakan apakah penulis/akun ini AI/bot/admin. Kata AI di topik lain (admin perusahaan, "otomatis") tidak dihitung."""
+    t = (teks or '').lower()
+    return bool(POLA_AI_TUJU.search(t) and (POLA_TANYA.search(t) or re.search(r'\b(?:ya|kah|bukan|kan)\b', t)))
 POLA_TANYA = re.compile(r'\?|\b(?:apa|gimana|kenapa|kok|mana|berapa|siapa|kapan|beneran|serius)\b', re.I)
 
 SKEMA = """
@@ -91,7 +104,7 @@ def saring(b, teks_kiriman):
     t = (b.get('teks') or '').strip()
     if not _kata(t):
         return 'lewat', 'kosong/emoji'
-    if POLA_TANYA_AI.search(t.lower()) and POLA_TANYA.search(t.lower()):
+    if tanya_ai(t):
         return 'tanya_ai', 'menanyakan AI/bot/admin: tidak dijawab mesin (keputusan pemilik)'
     if len(_kata(t)) <= 2 and '?' not in t:
         return 'lewat', 'terlalu pendek, tidak mengajak bicara'
@@ -206,9 +219,9 @@ def jalan(conn, sekarang=None, jadwal=None, otak=None, pemeriksa=None, baca_fn=b
                 _catat(conn, b, p['id'], sekarang, s[0], s[1])
                 lap['tanya_ai' if s[0] == 'tanya_ai' else 'lewat'] += 1
                 if s[0] == 'tanya_ai':
-                    kabar_fn('nicho.thori: %s di balasan (tidak dijawab mesin, keputusan di kamu)\n"%s"\n%s' % (
+                    kabar_fn('nicho.thori: %s di balasan (tidak dijawab mesin, keputusan di kamu)\n"%s"\n%s\nbalasan untuk post kita: "%s"' % (
                         'ada yang menawarkan barang/uang atau minta alamat' if s[1].startswith('tawaran') else 'ada yang menanyakan AI/bot',
-                        (b.get('teks') or '')[:200], b['url']), kunci='jawab-ai:' + b['url'])
+                        (b.get('teks') or '')[:200], b['url'], (p['teks'] or '')[:80].replace('\n', ' / ')), kunci='jawab-ai:' + b['url'])
                 continue
             daftar['b%d' % (len(daftar) + 1)] = b
         if not daftar:
@@ -227,7 +240,7 @@ def jalan(conn, sekarang=None, jadwal=None, otak=None, pemeriksa=None, baca_fn=b
             if r['tanya_ai']:
                 _catat(conn, b, p['id'], sekarang, 'tanya_ai', r['alasan'], r['urgensi'])
                 kabar_fn('nicho.thori: ada yang menanyakan AI/bot di balasan (tidak dijawab mesin, keputusan di kamu)\n'
-                         '"%s"\n%s' % ((b.get('teks') or '')[:200], b['url']), kunci='jawab-ai:' + b['url'])
+                         '"%s"\n%s\nbalasan untuk post kita: "%s"' % ((b.get('teks') or '')[:200], b['url'], (p['teks'] or '')[:80].replace('\n', ' / ')), kunci='jawab-ai:' + b['url'])
                 lap['tanya_ai'] += 1
             elif not r['balas'] or r['urgensi'] < a['urgensi_min'] or not r['teks']:
                 _catat(conn, b, p['id'], sekarang, 'lewat', 'urgensi %d: %s' % (r['urgensi'], r['alasan']), r['urgensi'])

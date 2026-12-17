@@ -151,6 +151,31 @@ Setiap snapshot kumulatif: yang terbaru memuat semua isi sebelumnya.
   radar/tren, kiriman nicho & Lily, tren Lily, pengikut 7 hari; masalah ditandai "!!". **Lily ikut tren**: `jalan_post.salin_tren`
   menyalin tren sah non-sensitif radar nicho ke DB Lily (tabel tren Lily kosong sejak awal). **Batas kirim Lily** jendela 22 jam
   (jeda acak timer bikin 5 post gagal "batas 5/24 jam" sejak 2 Des, termasuk slot 22). Tes `test_jaga.py`, `test_lily_tren.py`.
+- 17 Des (pemilik "evaluasi dan audit juri kita dan hasil post kita ... false flag ... adaptasi kerangka berpikirnya dan pasang"):
+  **masa uji kaizen** `alat/masa_uji.py` (kerangka riset pasar 13 Des, `docs/rujukan/kerangka-riset-pasar.md`): tiap perubahan wajib
+  `.kaizen/uji.json` (satu area, ambang lolos/gagal ditulis dulu, n), area dikunci sampai vonis dari kiriman >= 24 jam; 10-16 Des ada
+  6 perubahan dalam 7 malam (2 berturut di nimbrung nicho). **Audit juri** di pemantau: peluang vs views 24 jam rho post 0,15 (n 41),
+  nimbrung 0,06 (n 203). **Tanda "tanya AI"** kini hanya bila AI/bot/admin ditujukan ke akun (`jawab.tanya_ai`, nicho & Lily); 2 dari 2
+  tanda 11-17 Des palsu ("admin nya yg ga paham", "otomatis BPJS"); kabar menyertakan post kita. Pemantau: kaizen tak lagi terbaca dari
+  pesannya sendiri, nimbrung otomatis Lily terhitung. Tes `test_masa_uji.py`, `test_tanya_ai.py`.
+- 17 Des sore (pemilik "ya boleh ... batasi biayanya 200rb per minggu"): **batas biaya Vertex** `alat/anggaran.py` (token × harga
+  Gemini 4 Argon $4/$20 per 1 jt, kurs 16.500; nicho + Lily; jendela 7 hari mulai 17 Des 17.00). >= 60% = Vertex hanya juri/foto/konteks,
+  menulis lewat claude2; >= 100% = Vertex berhenti. Biaya Vertex kini tercatat di `biaya.usd` (sebelumnya kosong; 10-16 Des ±Rp 410-450rb).
+  **Dua juri terpisah**: Gemini (gerbang, bukti 11 Nov) + Claude (pembanding buta), skor keduanya di `draf.skor.per_juri`; nilai ulang
+  3x satu model dihapus. Tanpa juri lain, draf dinilai juri sekeluarga dengan catatan (bukan semua gugur). **Titik baca Lily +72 jam &
+  +7 hari**. **Laporan mingguan (Senin) & bulanan (tgl 1)** di pemantau 08.05; pemantau juga menampilkan biaya & daya tebak tiap juri.
+- 17 Des malam (pemilik "jangan2 karena nulis banyak tapi ditolak semua", "ya gapapa pake claude2 aja biar pinter"): **penulis = claude2**
+  (Vertex cadangan saja). 10-16 Des: 324 draf post -> 25 terkirim, 594 draf nimbrung -> 87; Vertex ±$30/minggu = juri 53%, menulis 43%.
+  **Nimbrung Lily berhenti menulis** begitu jatah kirim otomatis (5) hari itu habis (346 draf -> 33 terkirim).
+- 17 Des malam (pemilik "bisa di hemat ga?" lalu "bukan hemat ding di efisiensikan ... masa QC masih ga langsung lolos dari sumbernya?"):
+  **QC di sumber** `tulis.qc_sumber`: brief penulis post & nimbrung (nicho + Lily) kini memuat syarat lolos juri dan 5 penyebab gugur
+  tersering akun itu 7 hari terakhir (nicho post: tebak_ai 92, cocok_konteks 75, peluang 53 dari 146 gugur; Lily nimbrung: peluang 81,
+  tebak_ai 66 dari 143), dan penulis menilai sendiri sebelum menyerahkan. **Jawaban juri dipangkas**: kalimat `rt` & `alasan` dihapus,
+  `saran` maks 20 kata (juri = 53% biaya Vertex, sebagian besar token keluaran). Pemantau: % draf lolos juri 24 jam vs 7 hari.
+- 17 Des 22.20 (sesi kaizen; nicho, area nimbrung_nicho): `tulis.pilih_ts` mendahulukan utas yang masih <= 45 mnt; kelonggaran
+  tren/centang (<= 75 mnt) kini hanya cadangan bila tak ada utas muda. Nimbrung terkirim saat utas >= 50 mnt: median 75 views, 1/16
+  tembus 1.000 (25 Nov-16 Des) vs 35-49 mnt median 202 (n=45), < 35 mnt 117 (n=96); 17 Des 4 dari 8 nimbrung lewat jalur tua.
+  Hanya urutan, jumlah nimbrung tidak berkurang. Tes `test_kirim_otomat.py`, `test_tren.py`. Masa uji `.kaizen/uji.json`.
 ## Log perubahan mesin sejak snapshot 01 (U-AF-249…266)
 
 Ringkasan dari §13 handover terbaru. Kalimat lengkapnya ada di file `.txt` snapshot 04.

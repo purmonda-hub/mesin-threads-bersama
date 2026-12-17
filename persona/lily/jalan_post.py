@@ -115,7 +115,7 @@ def main(berkas):
     print('riset rumah tangga (<=30 hari):', len(riset), '| pasar nicho 72 jam:', pn, '| pelajaran dibagi (dugaan):', kn, '| post nicho pembanding:', len(post_nicho), flush=True)
     if os.environ.get('LILY_CEK'): return
     _, ref_teks, ref_semua = referensi()
-    tulis.pasar_sekarang = pasar_lily(riset); tulis.JURI_ULANG = 2      # skor = median 3 penilaian (handover 24 Nov + uji goyang)
+    tulis.pasar_sekarang = pasar_lily(riset); tulis.JURI_ULANG = 0      # 17 Des: dua juri terpisah (Gemini + Claude) menggantikan median 3 penilaian satu model
     import importlib.util
     sp = importlib.util.spec_from_file_location('harian_lily', os.path.join(os.path.dirname(os.path.abspath(__file__)), 'harian.py')); hr = importlib.util.module_from_spec(sp); sp.loader.exec_module(hr)
     hr.pasang_bank(); kirim = [x['teks'] for x in hr.selaraskan(conn)]; tema_baru = {tema(x) for x in kirim[-2:]} - {None}

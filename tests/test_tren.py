@@ -95,7 +95,7 @@ class UjiKabarTrenBaru(unittest.TestCase):
 class UjiPilihTSTren(unittest.TestCase):
     def test_tren_centang_dan_lokal(self):
         conn = db.buka(':memory:')
-        isi(conn, [('ts_tren', 'a', 'gaji pertama habis buat paylater, kalian juga gak', 1, 40, 5, 0),
+        isi(conn, [('ts_tren', 'a', 'gaji pertama habis buat paylater, kalian juga gak', 0.6, 40, 5, 0),
                    ('ts_lokal', 'b', 'sebagai warga jogja, gaji umr di sini gak masuk akal', 0.5, 90, 5, 0),
                    ('ts_luar', 'c', 'film baru seru banget, aku nonton dua kali', 0.5, 20, 5, 0),      # < 1 suka/mnt
                    ('ts_centang', 'd', 'kalian lebih suka nonton film di rumah atau bioskop', 1.2, 60, 5, 1)])
@@ -103,7 +103,11 @@ class UjiPilihTSTren(unittest.TestCase):
         # ts_luar: tidak tren, tidak niche, tidak centang -> tidak dipilih; ts_tren > ts_lokal karena tren x2, lokal x0,5
         self.assertEqual(tulis.pilih_ts(conn, KINI, akun='nicho.thori', tren=t), 'ts_tren')
         self.assertEqual(tulis.pilih_ts(conn, KINI, akun='nicho.thori', tren=[]), 'ts_lokal')
-        conn.execute("DELETE FROM radar WHERE url IN ('ts_tren', 'ts_lokal')")
+        # kaizen 17 Des: utas tren yang sudah lewat 45 mnt hanya cadangan; utas 30 mnt yang lolos saringan didahulukan
+        isi(conn, [('ts_tren_tua', 'g', 'gaji pertama habis buat cicilan hp, kalian juga gak', 1, 400, 5, 0)])
+        t_tua = [{'nama': 'gaji pertama', 'url': ['ts_tren_tua']}]
+        self.assertEqual(tulis.pilih_ts(conn, KINI, akun='nicho.thori', tren=t_tua), 'ts_lokal')
+        conn.execute("DELETE FROM radar WHERE url IN ('ts_tren', 'ts_lokal', 'ts_tren_tua')")
         self.assertEqual(tulis.pilih_ts(conn, KINI, akun='nicho.thori', tren=[]), 'ts_centang')   # centang <= 75 mnt (12 Nov; dulu 3 jam)
         # 12 Nov: utas tren/centang yang sudah > 75 menit tidak lagi dipilih (terkirimnya pasti telat)
         isi(conn, [('ts_tua', 'f', 'kalian lebih suka kerja pagi atau malam', 2, 900, 5, 1)])

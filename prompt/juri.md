@@ -38,7 +38,6 @@ tanpa stakes.
   memaksakan sudut lain (uang, kerja, harga, sindiran, tips) ke ruangan yang sedang membicarakan hal lain. Salah membaca ruangan atau
   menyimpang dari maksud utas = paling tinggi 3, walau kalimatnya bagus.
 - `rt_lengkap` (true/false): mode post: rantai lengkap dan berdiri sendiri. Mode nimbrung: rantai TS + balasan bekerja.
-- `rt`: satu kalimat, mata rantai mana yang kuat dan mana yang bolong.
 - `pemicu_balasan` (0–10): pembaca punya alasan kuat mengetik balasan tentang DIRINYA sendiri.
 - `tebak_ai` (0–10): seberapa yakin teks ini ditulis AI atau akun jualan (0 = jelas manusia, 10 = jelas AI).
 - `cringe` (0–10): seberapa besar pembaca Threads Indonesia bakal ilfeel. Tinggi bila: sok sinematik/puitis (adegan
@@ -55,10 +54,10 @@ tanpa stakes.
 - `lingkup` ("umum" / "sempit"): "umum" bila isi dan ajakannya berlaku untuk SEMUA pembaca ("kalian…?", "ada ga sih
   yang…?", sudut "kita"); "sempit" bila hanya menyapa kelompok/situasi pribadi tertentu ("yang suaminya masih
   nganggur, tulis…") atau, untuk balasan, hanya bercerita tentang diri/keluarga penulis sendiri.
-- `alasan`: satu kalimat, kenapa orang akan atau tidak akan berhenti scroll.
-- `saran`: satu kalimat perbaikan paling penting.
+- `saran`: satu kalimat pendek (maks 20 kata) perbaikan paling penting.
 
 Jawab hanya JSON array, satu objek per teks, dengan `id` yang sama seperti di masukan:
-[{"id": "...", "peluang": 0, "cocok_konteks": null, "rt_lengkap": false, "rt": "...", "pemicu_balasan": 0,
+[{"id": "...", "peluang": 0, "cocok_konteks": null, "rt_lengkap": false, "pemicu_balasan": 0,
   "tebak_ai": 0, "cringe": 0, "aman_diakui": true, "janji": "validasi", "arousal": 0, "lingkup": "umum",
-  "alasan": "...", "saran": "..."}]
+  "saran": "..."}]
+Tanpa penjelasan lain di luar JSON (hemat biaya, pemilik 17 Des).

@@ -57,8 +57,14 @@ TOLAK_TS_MIN = 2                # >= sekian penulis menolak menulis (jawab []) -
 # Carbon sempat ikut menulis 11 Nov 14.45-23.4x lalu DILEPAS (pemilik: "lepas carbon"): 2 lolos dari 9 draf, 0 kiriman
 # terpilih, 236-303 detik per panggilan (Fable/Argon 13-40) sehingga tiap jalan ikut menunggu. Jalur 'carbon' tetap ada
 # di alat/otak.py untuk benchmark; mengaktifkan lagi: NICHO_PENULIS=claude2,codex,vertex,carbon.
-PENULIS_BAWAAN = os.environ.get('NICHO_PENULIS', 'claude2,vertex')       # codex dimatikan pemilik 17 Nov (otak.JALUR_MATI)
-JURI_BAWAAN = os.environ.get('NICHO_JURI', 'vertex|claude2')
+# 17 Des (pemilik "jangan2 karena nulis banyak tapi ditolak semua" + "ya gapapa pake claude2 aja biar pinter"): penulis = claude2 saja,
+# Vertex hanya cadangan bila claude2 gagal. 10-16 Des: 324 draf post -> 25 terkirim, 594 draf nimbrung -> 87; menulis = ±43% biaya Vertex.
+# Kinerja setara (30 hari, views 24 jam): post claude2 191 (n 24) vs Gemini 190 (n 17); nimbrung 135 (n 79) vs 104 (n 125).
+PENULIS_BAWAAN = os.environ.get('NICHO_PENULIS', 'claude2|vertex')       # codex dimatikan pemilik 17 Nov (otak.JALUR_MATI)
+# 17 Des (pemilik "ya boleh", kerangka riset pasar: minimal dua juri terpisah): Gemini (juri utama, bukti 11 Nov) dan Claude menilai
+# sendiri-sendiri tanpa saling melihat; skor keduanya dicatat (draf.skor.per_juri) untuk audit kecocokan & daya tebak di pemantau.
+# Menggantikan nilai ulang 3x oleh model yang sama (tidak independen, 2/3 biaya juri Vertex). Vertex habis anggaran = Claude menilai.
+JURI_BAWAAN = os.environ.get('NICHO_JURI', 'vertex,claude2')
 JURI_KANDIDAT = 'claude2,codex,vertex'    # yang ikut diuji `python -m alat.kalibrasi uji` (bukan susunan juri harian)
 PEMERIKSA_BAWAAN = os.environ.get('NICHO_PEMERIKSA', 'claude2|vertex')   # pemeriksa kanon (1 anggota)
 
@@ -578,7 +584,7 @@ def siklus(conn, label, sistem, buat_pesan, mode, peta_konteks, konteks, nyata, 
     return {'lolos': [], 'semua': semua, 'putaran': putaran, 'galat': galat, 'juri': info, 'curiga': curiga}
 
 
-JURI_ULANG = 2        # draf post yang lolos dinilai ulang, skor = median 3 (uji 24 Nov: 4 dari 8 post berbalik di ambang 7)
+JURI_ULANG = 0        # 24 Nov: median 3 penilaian; 17 Des diganti dua juri terpisah (JURI_BAWAAN). nilai_ulang tetap tersedia
 
 
 def _panel(conn, penulis, panel):
@@ -640,15 +646,60 @@ def jalankan_slot(conn, slot, per_penulis=3, putaran=3, penulis=None, panel=None
     banding, istirahat = teks_pembanding(pembanding_breakout(conn, sekarang)), teks_istirahat(conn)
     konteks, peta = konteks_pasar(pasar)
     nyata = kalibrasi_pasar(conn, sekarang, akun=profil['akun'])
+    qc = qc_sumber(conn, 'post', sekarang=sekarang)
     h = siklus(conn, slot, sistem_penulis(profil, data_kanon=data_kanon),
                lambda kritik: pesan_penulis(per_penulis, slot, pasar, gaya, kritik, sekarang, tren, selera, topik,
-                                            pelajaran) + ''.join('\n\n' + x for x in (banding, istirahat) if x), 'post',
+                                            pelajaran) + ''.join('\n\n' + x for x in (banding, istirahat, qc) if x), 'post',
                lambda d: peta.get(d.get('tren')), konteks, nyata, contoh_terbukti(gaya), penulis, panel, putaran,
                pemeriksa, data_kanon)
     for d in h['lolos']:
         d['jangkar'] = jangkar(conn, d, tren)
     h.update(pasar=pasar, kalibrasi=len(nyata), konteks={k['id']: k for k in konteks}, tren=[t['nama'] for t in tren])
     return h
+
+
+# 17 Des (pemilik "kita udah punya panduan kan masa QC masih ga langsung lolos dari sumbernya?"): penulis tidak pernah diberi
+# ambang lolos juri & alasan gugur tersering, jadi menulis "buta" lalu 80-93% draf dibuang (10-16 Des: post nicho 34/180 lolos,
+# Lily 22/144; putaran 1 post nicho 20/177). QC di sumber: gerbang yang sama + gugur tersering 7 hari akun ini masuk brief.
+QC_KATEGORI = (('tebak_ai', 'terasa ditulis AI (tebak_ai > 5)'), ('cringe', 'cringe > 4 (sok puitis/sinematik, minta dikasihani, pamer, '
+               'maksa lucu, kepanjangan)'), ('cocok_konteks', 'tidak nyambung dengan post yang ditunggangi/dibalas (cocok_konteks < 7)'),
+               ('peluang', 'peluang terlalu rendah (orang tidak berhenti scroll)'), ('arousal', 'terlalu datar (arousal < 6)'),
+               ('mengulang', 'mengulang isi/ide kiriman lama'), ('lingkup', 'lingkup sempit (hanya untuk kelompok tertentu/cerita diri)'),
+               ('tidak aman diakui', 'emosi tidak aman di-like di depan umum'), ('rantai rt', 'rantai cerita belum lengkap'), ('klaim fakta', 'klaim fakta yang bisa dicek'),
+               ('bentrok kanon', 'bentrok dengan fakta persona'), ('pembuka "', 'pembuka sama dengan post terakhir'), ('penutup "kalian', 'penutup "kalian...?" terlalu sering'),
+               ('tidak menunggangi', 'tidak menunggangi post yang sedang naik'))
+
+
+def qc_sumber(conn, mode='post', hari=7, n=5, sekarang=None):
+    """Blok brief penulis: syarat lolos juri + alasan gugur tersering akun ini (hari terakhir). -> teks"""
+    sekarang = sekarang or waktu.sekarang()
+    syarat = ('peluang >= 6 (lebih tinggi untuk janji tertentu), arousal >= 6 kecuali janji gemas/kepo/marah_bareng, tebak_ai <= 5, '
+              'cringe <= 4, aman di-like di depan umum, lingkup umum, rantai cerita lengkap' if mode == 'post' else
+              'peluang >= 6, cocok_konteks >= 7 (menjawab ISI utas & senada dengan ruangan), tebak_ai <= 5, cringe <= 4, aman di-like, lingkup umum, '
+              'bukan nada sedih/iba')
+    syarat_slot = "slot NOT LIKE 'nimbrung%'" if mode == 'post' else "slot LIKE 'nimbrung%'"
+    hitung, total = {}, 0
+    try:
+        rows = conn.execute("SELECT alasan FROM draf WHERE lolos = 0 AND alasan IS NOT NULL AND dibuat >= ? AND " + syarat_slot,
+                            (waktu.iso(sekarang - waktu.dt.timedelta(days=hari)),)).fetchall()
+    except Exception:                             # noqa: BLE001  (DB lama tanpa tabel draf)
+        rows = []
+    for (a,) in rows:
+        total += 1
+        t = (a or '').lower()
+        for k, _ in QC_KATEGORI:
+            if k in t:
+                hitung[k] = hitung.get(k, 0) + 1
+    teks = ['## QC DI SUMBER (sebelum menyerahkan draf)',
+            'Juri yang sama akan menilai draf ini. SYARAT LOLOS: %s.' % syarat]
+    if total:
+        nama = dict(QC_KATEGORI)
+        top = sorted(hitung.items(), key=lambda x: -x[1])[:n]
+        teks.append('Draf akun ini yang gugur %d hari terakhir: %d. Penyebab tersering: %s.' % (
+            hari, total, '; '.join('%s (%d)' % (nama[k], v) for k, v in top)))
+    teks.append('Nilai sendiri tiap draf dengan syarat di atas SEBELUM diserahkan. Draf yang kamu ragu lolos di salah satu syarat, '
+                'ganti dulu. Lebih baik menyerahkan sedikit draf yang lolos daripada banyak draf yang gugur.')
+    return '\n'.join(teks)
 
 
 def gabung_tren(conn, pasar, tren, sekarang=None, akun=None, per_tren=2):
@@ -916,9 +967,15 @@ def utas_lily(jalur=None, kini=None):
 
 def pilih_ts(conn, sekarang=None, akun=None, tren=None, kecuali=(), tanpa_politik=False):
     """Kandidat nimbrung dari radar. Syarat: berbahasa Indonesia, aman (bukan politik/agama-politik/kriminal/duka/
-    bencana), belum pernah dibalas, < 100 balasan, umur <= 60 mnt (<= 180 mnt bila anggota TREN HARI INI atau akun
-    centang biru), dan termasuk tren ATAU nyambung niche ATAU akun centang biru. Anggota tren didahulukan, lalu
-    urut skor_ts. -> url atau None."""
+    bencana), belum pernah dibalas, < 100 balasan, umur <= NIMBRUNG_UMUR_MAKS (<= NIMBRUNG_UMUR_TREN bila anggota tren
+    atau akun centang biru), dan termasuk tren ATAU nyambung niche ATAU akun centang biru. Urutan: utas yang masih dalam
+    batas umur biasa dulu, lalu ruang_ramai, naik_dini, niche, tren, skor_ts. -> url atau None.
+
+    Kaizen 17 Des: kelonggaran umur tren/centang hanya CADANGAN. Nimbrung nicho yang terkirim saat utas >= 50 menit (hanya
+    bisa lewat kelonggaran itu) median 75 views, 1 dari 16 tembus 1.000 (25 Nov-16 Des); 35-49 menit median 202 (n=45),
+    < 35 menit median 117 (n=96). 17 Des 4 dari 8 nimbrung lewat jalur ini (141-436 views) karena utas tren tua yang ramai
+    menang di kunci ruang_ramai; di 14 dari 20 kasus jalur tua ada utas <= 45 menit ber->= 10 suka di radar yang sama.
+    Hanya URUTAN: bila tak ada utas muda, utas tren/centang tua tetap dibalas (jumlah nimbrung tidak berkurang)."""
     sudah = ' '.join(r['catatan'] or '' for r in conn.execute("SELECT catatan FROM post WHERE jenis = 'nimbrung'"))
     tren = tren_mod.tren_aktif(conn, sekarang) if tren is None else tren
     tren_url = {u for t in tren for u in t.get('url') or []}
@@ -948,7 +1005,8 @@ def pilih_ts(conn, sekarang=None, akun=None, tren=None, kecuali=(), tanpa_politi
         # keresahan sehari-hari) yang bukan politik didahulukan, baru anggota tren. Data balasan nicho: utas kerja/niche
         # n=14, 4 tembus 200 views, maks 14.900; utas politik/aksi n=4, maks 241.
         niche = cocok_niche(p['teks']) and not bertema_politik(p['teks'])
-        calon.append((ruang_ramai(p), naik_dini(p), niche, p['url'] in tren_url, skor_ts(p, tren_url, median_akun), p['url']))
+        calon.append((p['umur_menit'] <= NIMBRUNG_UMUR_MAKS, ruang_ramai(p), naik_dini(p), niche, p['url'] in tren_url,
+                      skor_ts(p, tren_url, median_akun), p['url']))
     return max(calon)[-1] if calon else None
 
 
@@ -1136,8 +1194,9 @@ def jalankan_nimbrung(conn, url='auto', per_penulis=2, putaran=3, penulis=None, 
     from alat import evaluasi
     selera, pelajaran = usulan.contoh_selera(conn, 'nimbrung'), evaluasi.teks_penulis(conn=conn)
     penulis, panel = _panel(conn, penulis, panel)
+    qc = qc_sumber(conn, 'nimbrung', sekarang=sekarang)
     h = siklus(conn, 'nimbrung ' + url, sistem_penulis(profil, prompt=PROMPT_NIMBRUNG, data_kanon=data_kanon),
-               lambda kritik: pesan_nimbrung(per_penulis, ts, terbukti, gaya, kritik, sekarang, selera, pelajaran),
+               lambda kritik: pesan_nimbrung(per_penulis, ts, terbukti, gaya, kritik, sekarang, selera, pelajaran) + '\n\n' + qc,
                'nimbrung',
                lambda d: 'K1', konteks, nyata, contoh_terbukti(gaya), penulis, panel, putaran, pemeriksa, data_kanon)
     h.update(ts=ts, kalibrasi=len(nyata), konteks={'K1': konteks[0]})

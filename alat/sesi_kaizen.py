@@ -18,7 +18,7 @@ import re
 import sqlite3
 import subprocess
 
-from alat import AKAR, kabar, pulih, waktu
+from alat import AKAR, kabar, masa_uji, pulih, waktu
 
 REPO = os.environ.get('KAIZEN_REPO', '/home/kerja/proyek-affiliasi-kreana')
 KERJA = os.environ.get('KAIZEN_KERJA', '/home/kerja/kaizen-kerja')
@@ -28,7 +28,7 @@ BOLEH = re.compile(r'^(alat/[\w/]+\.py|prompt/[\w.-]+\.md|tests/test_[\w]+\.py|d
                    r'persona/lily/(penulis\.md|jalan_post\.py))$')     # Lily: pemilik 26 Nov "pasang" (kaizen Lily)
 LILY_DB = os.environ.get('KAIZEN_LILY_DB', '/home/kerja/.config/threads-goresanlily/lily.db')
 LILY_SIAPKAN = os.environ.get('KAIZEN_LILY_SIAPKAN', '/home/kerja/mesin-lily/persona/lily/siapkan.sh')
-TERLARANG = re.compile(r'^(alat/(kirim|kabar|kanon|otak|jawab|penunggu|arsip|baca|biaya|db|sesi_kaizen)\.py|alat/(browser|lab)/.*|'
+TERLARANG = re.compile(r'^(alat/(kirim|kabar|kanon|otak|jawab|penunggu|arsip|baca|biaya|db|sesi_kaizen|masa_uji|jaga)\.py|alat/(browser|lab)/.*|'
                        r'prompt/(kanon|jawab|pemeriksa)[\w.-]*\.md|prompt/sesi_kaizen\.md|tests/test_gembok_pemenang\.py|'
                        r'CLAUDE\.md|konfig/.*|pasang/.*)$')   # gembok pemenang & tugas sesi ini: pemilik 26 Nov
 # nama tingkat atas yang tidak boleh berubah isinya walau berkasnya boleh diedit
@@ -258,8 +258,27 @@ def siapkan():
     s.row_factory = sqlite3.Row
     with open(os.path.join(bahan, 'bahan.json'), 'w', encoding='utf-8') as f:
         json.dump({'dibuat': waktu.iso(waktu.sekarang()), 'slot_gagal': pulih.ringkas(s),
-                   'dampak': dampak_aman(s), 'dampak_lily': dampak_lily()}, f, ensure_ascii=False, indent=1)
+                   'dampak': dampak_aman(s), 'dampak_lily': dampak_lily(),
+                   'masa_uji': masa_uji.ringkas_terbuka(s, akun_db(s))}, f, ensure_ascii=False, indent=1)
     s.close()
+
+
+def akun_db(n):
+    """{'nicho': koneksi DB nicho, 'lily': koneksi baca-saja DB Lily (bila ada)} untuk masa uji."""
+    h = {'nicho': n}
+    if os.path.exists(LILY_DB):
+        h['lily'] = sqlite3.connect('file:%s?mode=ro' % LILY_DB, uri=True)
+    return h
+
+
+def rencana_uji():
+    """`.kaizen/uji.json` tulisan sesi -> (rencana, alasan tolak)."""
+    try:
+        with open(os.path.join(KERJA, '.kaizen', 'uji.json'), encoding='utf-8') as f:
+            teks = f.read()
+    except OSError:
+        teks = ''
+    return masa_uji.baca_rencana(teks)
 
 
 def perintah():
@@ -357,6 +376,15 @@ def tahap_terbit(conn):
         berkas, tolak = periksa()
         if berkas and h['tes'] != 'OK':
             tolak.append('tes gagal: %s' % h['tes'])
+        rencana = None
+        if berkas:                                  # masa uji (pemilik 17 Des, kerangka riset pasar): ambang dulu, satu hal per area
+            rencana, alasan = rencana_uji()
+            if alasan:
+                tolak.append(alasan)
+            elif rencana['area'] != masa_uji.BEBAS:
+                sibuk = masa_uji.area_sibuk(conn, akun_db(conn), rencana['area'])
+                if sibuk:
+                    tolak.append(sibuk)
         if not berkas:
             teks = 'SESI KAIZEN: tidak ada perubahan.\n%s' % h['ringkasan'][:600]
         elif tolak:
@@ -365,10 +393,19 @@ def tahap_terbit(conn):
         else:
             c, status = terbitkan(berkas, h['ringkasan'], bool(konfigurasi().get('auto_pasang')))
             teks = 'SESI KAIZEN %s · %s\n%s\nberkas: %s' % (c, status, h['ringkasan'][:700], ', '.join(berkas))
+            if status.startswith('TERPASANG') and masa_uji.catat(conn, rencana, c):
+                teks += '\nMASA UJI %s dibuka: lolos bila median views 24 jam >= %gx sebelumnya, gagal bila <= %gx, sesudah %d kiriman.' % (
+                    rencana['area'], rencana['lolos_rasio'], rencana['gagal_rasio'], rencana['n'])
             if status.startswith('TERPASANG'):
                 teks += '\nBalas "balik kaizen" untuk mengembalikan perubahan ini.'
     except Exception as e:                        # noqa: BLE001
         teks = 'SESI KAIZEN gagal: %s' % str(e)[:300]
+    try:
+        v = masa_uji.vonis(conn, akun_db(conn))
+    except Exception as e:                        # noqa: BLE001
+        v = ['masa uji tidak terbaca: %s' % str(e)[:120]]
+    if v:
+        teks += '\n\n' + '\n'.join(v)
     if laporan_dampak:
         teks += '\n\n' + laporan_dampak
     kabar.kabarkan(conn, teks)

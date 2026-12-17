@@ -70,7 +70,11 @@ class UjiHarian(Senyap):
         self.assertEqual(m.titik_jatuh(0.5, []), [])
         self.assertEqual(m.titik_jatuh(2.2, [1]), [2])
         self.assertEqual(m.titik_jatuh(6.5, [1, 2]), [3, 6])               # titik terlewat dicatat sekali, tidak dobel
-        self.assertEqual(m.titik_jatuh(26, []), [])
+        self.assertEqual(m.titik_jatuh(26, []), [24])                    # 17 Des: titik <= 6 jam terlewat masih dicatat
+        self.assertEqual(m.titik_jatuh(40, [1, 2, 3, 6, 12, 24]), [])
+        self.assertEqual(m.titik_jatuh(73, [1, 2, 3, 6, 12, 24]), [72])      # + 72 jam
+        self.assertEqual(m.titik_jatuh(169, [1, 2, 3, 6, 12, 24, 72]), [168])   # + 7 hari
+        self.assertEqual(m.titik_jatuh(171, []), [])
         self.assertEqual(m.bendera(300, 12, 6), 'NAIK')
         self.assertEqual(m.bendera(30, 8, 6), None)                         # 3x median tetapi < 200: bukan naik
         self.assertEqual(m.bendera(2, 12, 6), 'SEPI')

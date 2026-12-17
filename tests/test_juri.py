@@ -25,8 +25,10 @@ class UjiNilaiUlang(unittest.TestCase):
         self.assertEqual(draf[1]['skor']['janji'], 'gemas')
         self.assertTrue(draf[1]['lolos'])
 
-    def test_nicho_memakai_median_tiga(self):
-        self.assertEqual(tulis.JURI_ULANG, 2)
+    def test_nicho_dua_juri_terpisah(self):
+        # 17 Des: median 3 penilaian satu model diganti dua juri terpisah (Gemini utama + Claude pembanding)
+        self.assertEqual(tulis.JURI_ULANG, 0)
+        self.assertEqual(tulis.JURI_BAWAAN, 'vertex,claude2')
 
     def test_utas_naik_dini_didahulukan(self):
         p = {'url': 'u', 'akun': 'a', 'teks': 'x', 'laju': 1, 'umur_menit': 40, 'suka': 26, 'balasan': 4}

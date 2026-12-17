@@ -249,8 +249,12 @@ def layak(h):
 def main():
     from alat import db, tulis, waktu
     import harian
-    d = baca(); kenapa = boleh(d, harian.baca(harian.S))
+    d = baca(); sk = harian.baca(harian.S); kenapa = boleh(d, sk)
     if kenapa: return print('tidak jalan:', kenapa)
+    # 17 Des (pemilik "jangan2 karena nulis banyak tapi ditolak semua"): jatah kirim otomatis hari ini habis = berhenti menulis.
+    # 10-16 Des: 346 draf nimbrung Lily -> 33 terkirim; kartu manual di luar jatah hampir tidak pernah ditempel (3 dalam 30 hari).
+    if sk.get('nimbrung_otomatis') and sum(1 for x in d.get('kirim', []) if hari(x['waktu']) == hari()) >= KIRIM_HARI:
+        return print('tidak jalan: jatah kirim otomatis hari ini habis')
     kini = waktu.sekarang(); sudah = {x['url'] for x in d['usul'] + d['coba']} | utas_nicho()
     mentah = cari(d, kini)
     if d.get('rem') == hari(): return wa('goresanlily · nimbrung: Threads minta verifikasi saat mencari, jadi berhenti sampai besok.')
