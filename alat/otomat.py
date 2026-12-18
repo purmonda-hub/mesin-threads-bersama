@@ -239,7 +239,7 @@ def slot(conn, label=None, sekarang=None):
     info = {'slot': label, 'radar': radar_aman(conn, sekarang)}
     if _tahan_pasar_basi(conn, sekarang, info):
         return _tahan_pasar_basi(conn, sekarang, info)
-    h = tulis.jalankan_slot(conn, label, per_penulis=PER_PENULIS_POST, putaran=3, pemeriksa=tulis.pemeriksa_bawaan(conn))
+    h = tulis.jalankan_slot(conn, label, per_penulis=PER_PENULIS_POST, putaran=3, pemeriksa=tulis.pemeriksa_bawaan(conn), unggul=True)
     info.update(draf=len(h['semua']), lolos=len(h['lolos']), putaran=h['putaran'], galat=h['galat'][:4])
     if not h['lolos']:
         h = pulihkan_slot(conn, label, h, sekarang, info)
@@ -259,7 +259,7 @@ def pulihkan_slot(conn, label, h, sekarang, info):
             ulang = True
             try:
                 h2 = tulis.jalankan_slot(conn, label, per_penulis=PER_PENULIS_POST, putaran=2,
-                                         pemeriksa=tulis.pemeriksa_bawaan(conn))
+                                         pemeriksa=tulis.pemeriksa_bawaan(conn), unggul=True)
                 if h2['lolos']:
                     kabar.kabarkan(conn, 'slot %s sempat kosong (%s); buku dirapikan, tulis ulang berhasil.' % (
                         label, ', '.join('%s %d' % x for x in p['sebab'].items())))

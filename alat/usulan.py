@@ -133,7 +133,7 @@ def topik_unggul(conn):
     median post lain (masing-masing >= TOPIK_MIN_N post matang), atau None. Post tanpa topik masuk 'post lain'."""
     if conn is None:
         return None
-    per = {}
+    per, nama = {}, {}
     try:
         baris = conn.execute(
             "SELECT p.tag AS tag, MAX(a.views) AS v FROM post p JOIN angka a ON a.post_id = p.id "
@@ -143,6 +143,7 @@ def topik_unggul(conn):
         return None
     for r in baris:
         per.setdefault((r['tag'] or '').strip().lower(), []).append(r['v'])
+        nama.setdefault((r['tag'] or '').strip().lower(), (r['tag'] or '').strip())
     terbaik = None
     for t, v in per.items():
         lain = [x for k, xs in per.items() if k != t for x in xs]
@@ -150,7 +151,7 @@ def topik_unggul(conn):
             continue
         m, ml = _median(v), _median(lain)
         if m >= TOPIK_KALI * max(ml, 1) and (terbaik is None or m > terbaik['median']):
-            terbaik = {'topik': t, 'median': m, 'n': len(v), 'median_lain': ml, 'n_lain': len(lain)}
+            terbaik = {'topik': t, 'nama': nama[t], 'median': m, 'n': len(v), 'median_lain': ml, 'n_lain': len(lain)}
     return terbaik
 
 

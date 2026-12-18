@@ -629,9 +629,24 @@ def jangkar(conn, d, tren):
     return conn.execute('SELECT COUNT(*) FROM (SELECT url FROM radar WHERE url IN (%s) GROUP BY url HAVING MAX(suka) >= ?)' % q, (*t['url'], PEMBANDING_SUKA)).fetchone()[0]
 
 
-def jalankan_slot(conn, slot, per_penulis=3, putaran=3, penulis=None, panel=None, sekarang=None, pemeriksa=None):
+# Kaizen 18 Des (nicho): pemilih usulan (usulan.topik_unggul, 16 Des) memberi bonus ke draf bertopik unggul, tetapi penulis tidak pernah
+# diberi tahu topik itu: sejak 13 Des draf post 65 rekrutmen : 64 lain, kolom topik opsional sering kosong ("HRD capek ngadepin
+# kandidat" 17 Des tanpa topik), dan 12-17 Des hanya 3 dari 9 post bertopik Loker. Post Loker median 221 views (n 18) vs lain 66 (n 48);
+# Des 1-18 keluhan kantor internal (atasan, cuti, grup WA) median 86 (n 7). Dihitung dari data akun yang sedang menulis, jadi ikut
+# hilang bila topiknya berhenti menang. Hanya nicho (jalankan_slot(unggul=True)); Lily punya TEMA_TERKUAT sendiri.
+def teks_topik_unggul(u):
+    if not u:
+        return ''
+    return ('TOPIK UNGGUL AKUN INI (dihitung dari post matang >= 24 jam): "%s" median %d views (n %d), post lain median %d (n %d). '
+            'Minimal DUA dari draf di jawabanmu bertopik ini (inti ceritanya memang soal itu, bukan keluhan kantor umum seperti atasan, '
+            'grup WA, cuti, atau lembur), dan isi `topik` draf itu persis "%s" supaya pemilih mengenalinya. Draf lain tetap boleh di luar '
+            'topik ini.' % (u['nama'], round(u['median']), u['n'], round(u['median_lain']), u['n_lain'], u['nama']))
+
+
+def jalankan_slot(conn, slot, per_penulis=3, putaran=3, penulis=None, panel=None, sekarang=None, pemeriksa=None, unggul=False):
     """Post awal untuk satu slot. -> dict hasil siklus + 'pasar', 'kalibrasi', 'konteks'.
-    `pemeriksa` = otak pemeriksa kanon (None = tanpa cek kanon; CLI selalu memakai pemeriksa_bawaan)."""
+    `pemeriksa` = otak pemeriksa kanon (None = tanpa cek kanon; CLI selalu memakai pemeriksa_bawaan).
+    `unggul` = brief memuat topik unggul akun ini (nicho; Lily tidak)."""
     penulis, panel = _panel(conn, penulis, panel)
     profil, data_kanon = muat_profil(), kanon.muat()
     pasar = pasar_sekarang(conn, sekarang, akun=profil['akun'])
@@ -647,9 +662,10 @@ def jalankan_slot(conn, slot, per_penulis=3, putaran=3, penulis=None, panel=None
     konteks, peta = konteks_pasar(pasar)
     nyata = kalibrasi_pasar(conn, sekarang, akun=profil['akun'])
     qc = qc_sumber(conn, 'post', sekarang=sekarang)
+    tu = teks_topik_unggul(usulan.topik_unggul(conn)) if unggul else ''
     h = siklus(conn, slot, sistem_penulis(profil, data_kanon=data_kanon),
                lambda kritik: pesan_penulis(per_penulis, slot, pasar, gaya, kritik, sekarang, tren, selera, topik,
-                                            pelajaran) + ''.join('\n\n' + x for x in (banding, istirahat, qc) if x), 'post',
+                                            pelajaran) + ''.join('\n\n' + x for x in (tu, banding, istirahat, qc) if x), 'post',
                lambda d: peta.get(d.get('tren')), konteks, nyata, contoh_terbukti(gaya), penulis, panel, putaran,
                pemeriksa, data_kanon)
     for d in h['lolos']:
@@ -1239,7 +1255,7 @@ def main(argv=None):
     conn = db.buka()
     try:
         if arg.slot:
-            h = jalankan_slot(conn, arg.slot, arg.per_penulis or 3, arg.putaran, pemeriksa=pemeriksa_bawaan(conn))
+            h = jalankan_slot(conn, arg.slot, arg.per_penulis or 3, arg.putaran, pemeriksa=pemeriksa_bawaan(conn), unggul=True)
             print('slot %s · pasar segar %d post · kalibrasi %d post · %d draf dalam %d putaran · %d LOLOS' % (
                 arg.slot, len(h['pasar']), h['kalibrasi'], len(h['semua']), h['putaran'], len(h['lolos'])))
         else:
