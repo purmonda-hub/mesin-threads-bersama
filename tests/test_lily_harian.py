@@ -204,6 +204,20 @@ class UjiTema(Senyap):
         self.assertIsNone(m.tema('hujan terus'))
         self.assertIn('SORE', m.suasana(16))
 
+    def test_dapur_kata_tempat_bukan_tema_masak(self):
+        # Kaizen 21 Des: post 19 Des 22.10 (kejutan suami, "nyusul ke dapur") dicap tema 'masak' karena kata "dapur", jadi 'masak'
+        # diistirahatkan; satu-satunya draf lolos slot 20.00 tgl 20 (me-time malam "duduk di lantai dapur", peluang 7) ikut dibuang
+        # -> slot kosong ("0 calon"). Kata tempat bukan tema; tema masak tetap dikenali dari kata masaknya.
+        s = importlib.util.spec_from_file_location('jalan_post', os.path.join(AKAR, 'persona', 'lily', 'jalan_post.py'))
+        m = importlib.util.module_from_spec(s)
+        s.loader.exec_module(m)
+        terbit = 'jam 10 malem aku mau ambil es batu, suami buru2 nyusul ke dapur "eh jangan, kulkasnya jangan dibuka dulu"'
+        draf = 'anak sama suami udh tidur. aku makan nasi sisa pake abon sambil duduk di lantai dapur, rasanya kayak lagi cuti'
+        self.assertIsNone(m.tema(terbit))
+        self.assertIsNone(m.tema(draf))
+        self.assertNotIn(m.tema(draf), {m.tema(terbit)} - {None})        # saringan pilih di main: draf ini tidak lagi dibuang
+        self.assertEqual(m.tema('mertuaku gak pernah nanya aku bisa masak apa enggak. di dapur dia cuma bilang bumbunya kurang'), 'masak')
+
 
 if __name__ == '__main__':
     unittest.main()

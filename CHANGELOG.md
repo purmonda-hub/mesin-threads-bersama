@@ -139,6 +139,12 @@ Setiap snapshot kumulatif: yang terbaru memuat semua isi sebelumnya.
   persis supaya bonus pemilih 16 Des bekerja. Sebab: sejak 13 Des draf post 65 rekrutmen : 64 lain, 12-17 Des hanya 3 dari 9 post
   bertopik Loker; Des 1-18 keluhan kantor internal (atasan, cuti, grup WA) median 86 (n 7) vs rekrutmen/cari kerja 370 (n 10, label
   manual). Lily tidak berubah (`jalankan_slot(unggul=False)` bawaan). Tes `tests/test_topik_unggul_brief.py`.
+- 21 Des (sesi kaizen; Lily, perbaikan salah cap, isi tulisan tidak berubah): kata "dapur" dibuang dari tema 'masak' di
+  `persona/lily/jalan_post.py`. Sebab: post 19 Des 22.10 ("nyusul ke dapur") dicap 'masak' -> tema masak diistirahatkan -> satu-satunya
+  draf lolos slot 20.00 tgl 20 ("duduk di lantai dapur", peluang 7) dibuang, slot kosong ("0 calon"). Sejak 1 Des 6 dari 6 draf lolos
+  Lily yang berkata "dapur" bukan soal memasak. Sejak 17 Des tiap putaran hanya 3 draf, jadi salah cap langsung mengosongkan slot.
+  Slot 20.00 tgl 21 kosong karena sebab lain (0 dari 6 draf lolos juri). Nicho tidak berubah. Tes `tests/test_lily_harian.py` (UjiTema).
+  Patch yang sama 20 Des ditolak pemeriksa hanya karena ambang uji 1,0.
 - 28 Nov (pemilik "jangan link dong yg dikirim post nya"): kabar TERKIRIM (Lily & nicho) berisi teks kiriman, tanpa tautan; nimbrung: "ke: @akun".
 - 30 Nov (pemilik "waduh tolong cadangkan ya"): **cadangan harian data** ke Drive purmonda `Cadangan Mesin Threads VPS/`, tiap 02.47.
   Isinya nicho.db, lab.db, dan lily.db (salinan online + integrity_check), pelajaran kaizen, kalibrasi, log, arsip kirim, dan media.

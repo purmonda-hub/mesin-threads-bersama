@@ -90,10 +90,12 @@ def referensi(acak=12):
     return r, teks, [x['teks'] for x in r]
 
 TEMA = {'rias': r'bedak|lipstik|skincare|sabun (?:muka|cuci muka)|gincu|parfum|sunscreen', 'belanja': r'uang belanja|pasar|struk|minimarket|keranjang|checkout|sekilo|cabai|telor',
-        'masak': r'masak|sayur|lodeh|tempe|wajan|dapur|bumbu|makan apa|terserah', 'gambar': r'gambar|ilustra|sketsa|pensil|buku catatan', 'kerja': r'resign|ngantor|kantor|gaji|ibu rumah tangga',
+        'masak': r'masak|sayur|lodeh|tempe|wajan|bumbu|makan apa|terserah', 'gambar': r'gambar|ilustra|sketsa|pensil|buku catatan', 'kerja': r'resign|ngantor|kantor|gaji|ibu rumah tangga',
         'rumah': r'cucian|jemuran|piring|galon|setrika|sapu|lemari'}
 def tema(teks):
-    """Tema utama satu draf (kelompok kata terbanyak) atau None."""
+    """Tema utama satu draf (kelompok kata terbanyak) atau None. Kaizen 21 Des: "dapur" dibuang dari 'masak' (kata tempat, bukan
+    tema; 6 dari 6 draf lolos Lily berkata "dapur" sejak 1 Des bukan soal memasak): post 19 Des 22.10 ("nyusul ke dapur") dicap
+    'masak', lalu satu-satunya draf lolos slot 20.00 tgl 20 ("duduk di lantai dapur") dibuang -> slot kosong."""
     n = {k: len(re.findall(p, (teks or '').lower())) for k, p in TEMA.items()}; k = max(n, key=n.get)
     return k if n[k] else None
 
