@@ -536,7 +536,7 @@ class UjiPerbaiki(Dasar):
         self.assertIn('kuperbaiki di cabang terpisah ' + CABANG, k[0][1])
         self.assertIn('(perbaikan 1/3 hari ini)', k[0][1])
         for bagian in ('usul perbaikan (cabang %s, commit abc1234)' % CABANG, 'akar masalah: batas CDP terlalu pendek',
-                       'berkas (2): alat/kabar.py, tests/test_kabar.py', '2 files changed', 'tes (dijalankan Kirana): 331 tes: OK',
+                       'berkas (2): alat/kabar.py, tests/test_kabar.py', '2 files changed', 'tes (dijalankan Melati): 331 tes: OK',
                        'balas `pasang` untuk memasang, `buang` untuk membatalkan'):
             self.assertIn(bagian, k[1][1])
         self.assertEqual([r['keperluan'] for r in self.conn.execute('SELECT keperluan FROM biaya')], ['kirana_perbaiki'])

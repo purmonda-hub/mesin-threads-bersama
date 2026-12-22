@@ -48,14 +48,14 @@ CREATE TABLE IF NOT EXISTS obrolan_wa (
 BANTUAN_LAB = ('perintah lab: lab status (penunggu, kiriman hari ini vs batas, jeda, uji klik) · lab evaluasi · '
                'lab rak (produk aktif) · lab jeda (hentikan otomasi lab) · lab lanjut (lepas jeda + penunggu yang '
                'menunggumu, mis. sesudah CAPTCHA kamu selesaikan lewat noVNC) · lab bantuan\n'
-               'lab <kalimat bebas> = ngobrol soal lab: Kirana menyelidiki dulu kode, data, dan log lab (otak claude2).\n'
-               'lab perbaiki <masalah> = Kirana membuat usul perbaikan di cabang terpisah; `pasang` memasang, '
+               'lab <kalimat bebas> = ngobrol soal lab: Melati menyelidiki dulu kode, data, dan log lab (otak claude2).\n'
+               'lab perbaiki <masalah> = Melati membuat usul perbaikan di cabang terpisah; `pasang` memasang, '
                '`buang` membatalkan.')
 
 PERINTAH_AKSI = 'lab jeda, lab lanjut, lab evaluasi, jeda, lanjut'
 
 # Prompt cara lama (tanpa tools): dipakai hanya bila agen selidik (alat/kirana.py) gagal atau kehabisan waktu.
-SISTEM = """Kamu Kirana, asisten operator dua mesin Threads milik pemilik: akun nicho.thori (mesin nicho) dan akun lab affiliate
+SISTEM = """Kamu Melati, asisten operator dua mesin Threads milik pemilik: akun nicho.thori (mesin nicho) dan akun lab affiliate
 Shopee sintenasmanee_ (mesin lab). Pemilik mengobrol denganmu lewat WhatsApp.
 
 Aturan:

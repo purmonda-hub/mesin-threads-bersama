@@ -27,6 +27,13 @@ class UjiAntrean(unittest.TestCase):
         kabar.lapor_terkirim(self.conn, {'id': p[0]['id'], 'ok': True, 'wa_id': ['w1']})
         self.assertEqual(kabar.ambil_keluar(self.conn, kini=9999), [])
 
+    def test_nomor_lain_tidak_memerintah(self):
+        kabar.terima(self.conn, {'id': 'a1', 'nomor': '628100', 'teks': 'status'})
+        kabar.terima(self.conn, {'id': 'b1', 'nomor': '628999', 'teks': 'jeda'})      # operator horor di Melati
+        self.assertEqual(kabar.keadaan(self.conn, kabar.KUNCI_NOMOR), '628100')
+        self.assertFalse(kabar.keadaan(self.conn, kabar.KUNCI_JEDA))
+        self.assertIsNone(self.conn.execute("SELECT 1 FROM kabar_masuk WHERE id = 'b1'").fetchone())
+
     def test_alarm_tidak_membanjiri(self):
         self.assertIsNotNone(kabar.kabarkan(self.conn, 'alarm', kunci='berhenti', jeda_ulang_jam=3))
         self.assertIsNone(kabar.kabarkan(self.conn, 'alarm lagi', kunci='berhenti', jeda_ulang_jam=3))

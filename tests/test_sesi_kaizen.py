@@ -120,8 +120,17 @@ class UjiPengaman26Nov(unittest.TestCase):
         from alat import waktu
         c, kini = self._db(), waktu.urai('2026-11-27T14:00+07:00')
         teks, mundur = sk.dampak(c, ('abc1234', '2026-11-26T12:08+07:00', 'kaizen otomatis: x'), kini)
+        self.assertFalse(mundur)                     # 22 Des: 2 post yang turun adalah derau, bukan alarm
+        self.assertIn('post: median 35 views (n 2) vs sebelumnya 250 (n 2)', teks)
+        self.assertNotIn('TURUN', teks)
+        c = self._db()
+        for i in range(12):                          # 12 post lama tinggi, 12 post baru rendah -> alarm sungguhan
+            for pid, w, v in (('l%d' % i, '2026-11-%02dT09:00+07:00' % (10 + i), 300 + i), ('s%d' % i, '2026-11-26T%02d:30+07:00' % (12 + i % 10), 20 + i)):
+                c.execute('INSERT INTO post (id, jenis, teks, terbit) VALUES (?, ?, ?, ?)', (pid, 'post', pid, w))
+                c.execute("INSERT INTO angka (post_id, dicatat, views, sumber) VALUES (?, '2026-11-27T13:00+07:00', ?, 'uji')", (pid, v))
+        teks, mundur = sk.dampak(c, ('abc1234', '2026-11-26T12:08+07:00', 'kaizen otomatis: x'), kini)
         self.assertTrue(mundur)
-        self.assertIn('post: median 35 views (n 2) vs sebelumnya 250 (n 2) TURUN', teks)
+        self.assertIn('TURUN', teks)
         self.assertIn('balik kaizen', teks)
         c = self._db()
         c.execute("UPDATE angka SET views = 260 WHERE post_id IN ('c', 'd')")

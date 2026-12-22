@@ -8,6 +8,16 @@ Kerangka "Panduan prompt riset pasar dan ekosistem konten" (Mukhlish Nur Ridwan,
 - "Satu konten = satu titik; simpulan sesudah minimal lima": vonis hanya dari kiriman berumur >= 24 jam, n minimal per area.
 - "Bandingkan pada umur sama": views diambil pada umur >= 24 jam untuk sesudah DAN sebelum.
 
+Audit 22 Des (pemilik: "kalau kaizen bikin turun namanya bukan kaizen ... audit lah perbaiki mesinnya"): aturan vonis lama (median n
+kiriman sesudah vs n sebelum, ambang 1,3x / 0,8x) diuji pada riwayat TANPA perubahan apa pun (17 Nov-21 Des): nimbrung nicho 41%
+"LOLOS" palsu dan 39% "GAGAL" palsu (216 titik), post nicho 35%/35% (31 titik), Lily 45-50% / 22-28%. Vonis "GAGAL" b94b121 (422 -> 295)
+adalah derau: terhadap 30-45 kiriman sebelumnya hasilnya seimbang (0,52-0,57). Views berekor panjang, median belasan kiriman melompat sendiri.
+Aturan baru = peluang menang berpasangan (Mann-Whitney): dari semua pasangan (kiriman sesudah, kiriman sebelum), berapa bagian yang
+sesudahnya lebih tinggi. LOLOS >= 0,70, GAGAL <= 0,30, dengan n sesudah dan jendela sebelum per area di AREA. Pada riwayat yang sama vonis
+palsu 0-3% (nimbrung nicho 30 vs 45: 0%/0%; post 12 vs 20: 11-12% lolos palsu, 0% gagal palsu). Harganya: hanya efek besar yang
+tertangkap (kenaikan 2x tertangkap 27-82%), jadi perubahan kecil tidak akan pernah "terbukti" dan area terkunci lebih lama.
+`lolos_rasio`/`gagal_rasio` di uji.json tetap dicatat sebagai harapan penulisnya, tetapi tidak lagi menentukan vonis.
+
 Area 'perbaikan' = bug/galat yang tidak mengubah isi kiriman: tidak membuka masa uji dan tidak diblokir.
 """
 import json
@@ -15,12 +25,13 @@ import statistics
 
 from alat import waktu
 
-AREA = {      # area -> (akun, jenis kiriman, n minimal)
-    'post_nicho': ('nicho', ('post',), 6),
-    'nimbrung_nicho': ('nicho', ('nimbrung',), 15),
-    'post_lily': ('lily', ('post',), 6),
-    'nimbrung_lily': ('lily', ('nimbrung',), 15),
+AREA = {      # area -> (akun, jenis kiriman, n sesudah minimal, n jendela sebelum)
+    'post_nicho': ('nicho', ('post',), 12, 20),
+    'nimbrung_nicho': ('nicho', ('nimbrung',), 30, 45),
+    'post_lily': ('lily', ('post',), 12, 20),
+    'nimbrung_lily': ('lily', ('nimbrung',), 20, 30),
 }
+MENANG_LOLOS, MENANG_GAGAL = 0.70, 0.30
 BEBAS = 'perbaikan'
 UMUR_MATANG_MENIT = 1440
 N_MAKS = 40
@@ -28,6 +39,18 @@ SKEMA = """CREATE TABLE IF NOT EXISTS uji_kaizen (
     id INTEGER PRIMARY KEY AUTOINCREMENT, commit_h TEXT, mulai TEXT NOT NULL, area TEXT NOT NULL, ubah TEXT, hipotesis TEXT,
     lolos_rasio REAL, gagal_rasio REAL, n INTEGER, status TEXT NOT NULL DEFAULT 'berjalan', median_sebelum REAL,
     median_sesudah REAL, n_sesudah INTEGER, vonis_pada TEXT, catatan TEXT)"""
+
+
+def menang(sebelum, sesudah):
+    """Bagian pasangan (sesudah, sebelum) yang sesudahnya lebih tinggi; seri dihitung setengah. 0,5 = tidak ada beda."""
+    if not sebelum or not sesudah:
+        return None
+    return sum((y > x) + 0.5 * (y == x) for x in sebelum for y in sesudah) / (len(sebelum) * len(sesudah))
+
+
+def perlu(u):
+    """n kiriman matang yang ditunggu: masa uji lama (n 6/15) ikut minimal baru."""
+    return max(int(u['n'] or 0), AREA[u['area']][2])
 
 
 def siapkan(conn):
@@ -89,9 +112,9 @@ def area_sibuk(conn, akun_db, area):
         if u['area'] != area:
             continue
         c = akun_db.get(AREA[area][0])
-        k = len(views_matang(c, AREA[area][1], sejak=u['mulai'], n=u['n'])) if c is not None else 0
+        k = len(views_matang(c, AREA[area][1], sejak=u['mulai'], n=perlu(u))) if c is not None else 0
         return 'area %s masih masa uji sejak %s (%s): %d/%d kiriman matang. Ubah satu hal, tunggu vonisnya' % (
-            area, waktu.urai(u['mulai']).strftime('%d/%m'), u['commit_h'], k, u['n'])
+            area, waktu.urai(u['mulai']).strftime('%d/%m'), u['commit_h'], k, perlu(u))
     return None
 
 
@@ -107,34 +130,35 @@ def catat(conn, rencana, commit_h, mulai=None):
 
 
 def vonis(conn, akun_db, sekarang=None):
-    """Masa uji yang sudah punya n kiriman matang -> LOLOS / GAGAL / TIDAK JELAS menurut ambang yang ditulis SEBELUM hasil. -> [teks]"""
+    """-> [teks] (lihat vonis_rinci)."""
+    return [v['teks'] for v in vonis_rinci(conn, akun_db, sekarang)]
+
+
+def vonis_rinci(conn, akun_db, sekarang=None):
+    """Masa uji yang sudah punya n kiriman matang -> LOLOS / GAGAL / TIDAK JELAS menurut peluang menang berpasangan (ambang tetap di
+    kode, bukan pilihan sesi kaizen). -> [{'teks', 'hasil', 'commit', 'area'}]"""
     sekarang = sekarang or waktu.sekarang()
     keluar = []
     for u in terbuka(conn):
-        akun, jenis, _ = AREA[u['area']]
+        akun, jenis, _, n_sebelum = AREA[u['area']]
         c = akun_db.get(akun)
         if c is None:
             continue
-        sesudah = views_matang(c, jenis, sejak=u['mulai'], n=u['n'])
-        if len(sesudah) < u['n']:
+        sesudah = views_matang(c, jenis, sejak=u['mulai'], n=perlu(u))
+        if len(sesudah) < perlu(u):
             continue
-        sebelum = views_matang(c, jenis, sebelum=u['mulai'], n=u['n'])
+        sebelum = views_matang(c, jenis, sebelum=u['mulai'], n=n_sebelum)
         ms, mb = statistics.median(sesudah), (statistics.median(sebelum) if sebelum else None)
-        if not mb:
-            hasil = 'TIDAK JELAS'
-        elif ms >= u['lolos_rasio'] * mb:
-            hasil = 'LOLOS'
-        elif ms <= u['gagal_rasio'] * mb:
-            hasil = 'GAGAL'
-        else:
-            hasil = 'TIDAK JELAS'
+        m = menang(sebelum, sesudah) if len(sebelum) >= n_sebelum // 2 else None
+        hasil = 'TIDAK JELAS' if m is None else 'LOLOS' if m >= MENANG_LOLOS else 'GAGAL' if m <= MENANG_GAGAL else 'TIDAK JELAS'
         conn.execute("UPDATE uji_kaizen SET status = ?, median_sebelum = ?, median_sesudah = ?, n_sesudah = ?, vonis_pada = ? WHERE id = ?",
                      (hasil.lower().replace(' ', '_'), mb, ms, len(sesudah), waktu.iso(sekarang), u['id']))
-        keluar.append('MASA UJI %s (%s, %s): %s. Median views 24 jam %g (n %d) vs sebelumnya %s (n %d); ambang lolos >= %gx, gagal <= %gx '
-                      '(ditulis %s).%s' % (u['area'], u['commit_h'], u['ubah'][:80], hasil, ms, len(sesudah), '-' if mb is None else '%g' % mb,
-                                          len(sebelum), u['lolos_rasio'], u['gagal_rasio'], waktu.urai(u['mulai']).strftime('%d/%m'),
-                                          ' Usul: balas "balik kaizen" bila ini perubahan terakhir, atau minta sesi Claude membalik %s.' % u['commit_h']
-                                          if hasil == 'GAGAL' else ''))
+        arti = {'LOLOS': 'terbukti naik, dikunci', 'GAGAL': 'terbukti turun', 'TIDAK JELAS': 'tidak terbukti naik atau turun; dibiarkan'}[hasil]
+        keluar.append({'hasil': hasil, 'commit': u['commit_h'], 'area': u['area'], 'teks':
+                       'MASA UJI %s (%s, %s): %s (%s). Dari tiap 100 pasangan kiriman sesudah vs sebelum, yang sesudah lebih tinggi %s '
+                       '(lolos >= %d, gagal <= %d). Median views 24 jam %g (n %d) vs sebelumnya %s (n %d).' % (
+                           u['area'], u['commit_h'], u['ubah'][:80], hasil, arti, '-' if m is None else '%d' % round(m * 100),
+                           MENANG_LOLOS * 100, MENANG_GAGAL * 100, ms, len(sesudah), '-' if mb is None else '%g' % mb, len(sebelum))})
     conn.commit()
     return keluar
 
@@ -144,6 +168,6 @@ def ringkas_terbuka(conn, akun_db):
     h = []
     for u in terbuka(conn):
         c = akun_db.get(AREA[u['area']][0])
-        h.append({'area': u['area'], 'commit': u['commit_h'], 'mulai': u['mulai'], 'ubah': u['ubah'], 'n': u['n'],
-                  'matang': len(views_matang(c, AREA[u['area']][1], sejak=u['mulai'], n=u['n'])) if c is not None else 0})
+        h.append({'area': u['area'], 'commit': u['commit_h'], 'mulai': u['mulai'], 'ubah': u['ubah'], 'n': perlu(u),
+                  'matang': len(views_matang(c, AREA[u['area']][1], sejak=u['mulai'], n=perlu(u))) if c is not None else 0})
     return h

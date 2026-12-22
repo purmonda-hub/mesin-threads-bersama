@@ -187,6 +187,16 @@ Setiap snapshot kumulatif: yang terbaru memuat semua isi sebelumnya.
   tren/centang (<= 75 mnt) kini hanya cadangan bila tak ada utas muda. Nimbrung terkirim saat utas >= 50 mnt: median 75 views, 1/16
   tembus 1.000 (25 Nov-16 Des) vs 35-49 mnt median 202 (n=45), < 35 mnt 117 (n=96); 17 Des 4 dari 8 nimbrung lewat jalur tua.
   Hanya urutan, jumlah nimbrung tidak berkurang. Tes `test_kirim_otomat.py`, `test_tren.py`. Masa uji `.kaizen/uji.json`.
+- 22 Des (pemilik "hapus salurannya dari sana karena itu khusus untuk proyek NOBAR ... pindah ke saluran WA nya melati"): kabar WA
+  pindah dari Kirana ke Melati (saluran `threads`), token diganti, terowongan Kirana dinonaktifkan, hanya nomor pemilik yang dilayani.
+  Melati perlu ditautkan ulang oleh pemilik (terputus sejak 15 Des).
+- 22 Des (pemilik "kalau kaizen bikin turun namanya bukan kaizen dong tolong audit lah perbaiki mesinnya"): **audit vonis kaizen**.
+  Aturan masa uji 17 Des (median 6/15 kiriman, 1,3x/0,8x) diuji pada riwayat tanpa perubahan: 35-41% LOLOS palsu dan 22-39% GAGAL palsu.
+  Vonis GAGAL b94b121 = derau (tidak dibalik; dicatat ulang TIDAK JELAS). Aturan baru `alat/masa_uji.py`: peluang menang berpasangan
+  >= 0,70 / <= 0,30, n sesudah 12 post / 30 nimbrung nicho / 20 nimbrung Lily terhadap 20/45/30 sebelumnya (vonis palsu 0-12%).
+  GAGAL dibalik otomatis oleh tahap terbit (`balik(commit, dari_sesi=True)`). Alarm "KEMUNGKINAN MUNDUR" tidak lagi dari 2-3 kiriman
+  (min 10 + aturan yang sama). Prompt kaizen butir 5: jangan penyetelan kecil yang tak terukur.
+
 ## Log perubahan mesin sejak snapshot 01 (U-AF-249…266)
 
 Ringkasan dari §13 handover terbaru. Kalimat lengkapnya ada di file `.txt` snapshot 04.

@@ -105,7 +105,10 @@ def periksa_ubahan(berkas, lama, baru):
     return tolak
 
 
-UMUR_MIN_JAM, N_BANDING, TURUN = 6, 6, 0.6     # kiriman < 6 jam belum dihitung; "mundur" = median < 60% sebelumnya
+UMUR_MIN_JAM, N_BANDING = 6, 6                 # kiriman < 6 jam belum dihitung
+# Audit 22 Des: "TURUN" dari median 2-3 kiriman adalah derau (lihat alat/masa_uji.py). Alarm mundur dari views hanya bila >= 10 kiriman
+# sesudah DAN peluang menang berpasangan terhadap 20 post / 45 nimbrung sebelumnya <= 0,30.
+N_ALARM, N_SEBELUM = 10, {'post': 20, 'nimbrung': 45}
 
 
 def titik_terakhir():
@@ -142,12 +145,13 @@ def dampak(conn, titik, sekarang=None):
     baris, mundur = ['DAMPAK sejak perubahan mesin terakhir (%s "%s", %s):' % (h, judul[:60], waktu.urai(sejak).strftime('%d/%m %H.%M'))], False
     for nama, jenis in (('post', ('post',)), ('nimbrung', ('nimbrung', 'balasan'))):
         sesudah = _views(conn, jenis, 'p.terbit >= ? AND p.terbit <= ?', (sejak, batas), 50)
-        sebelum = _views(conn, jenis, 'p.terbit < ?', (sejak,), max(N_BANDING, len(sesudah)))
+        sebelum = _views(conn, jenis, 'p.terbit < ?', (sejak,), max(N_BANDING, N_SEBELUM[nama]))
         ms, mb = _median(sesudah), _median(sebelum)
         if ms is None:
             baris.append('- %s: belum ada kiriman berumur >= %d jam (sebelumnya median %s, n %d)' % (nama, UMUR_MIN_JAM, g(mb), len(sebelum)))
             continue
-        turun = mb is not None and len(sesudah) >= 2 and ms < TURUN * mb
+        m = masa_uji.menang(sebelum, sesudah)
+        turun = len(sesudah) >= N_ALARM and len(sebelum) >= N_ALARM and m is not None and m <= masa_uji.MENANG_GAGAL
         mundur = mundur or turun
         baris.append('- %s: median %s views (n %d) vs sebelumnya %s (n %d)%s' % (nama, g(ms), len(sesudah), g(mb), len(sebelum),
                                                                              ' TURUN' if turun else ''))
@@ -202,14 +206,28 @@ def kaizen_terakhir():
     return None
 
 
-def balik():
+def kaizen_tertentu(pendek):
+    """(hash penuh, judul) commit kaizen `pendek` bila ada di origin/main dan belum dibalik, atau None."""
+    r = git('log', '-1', '--format=%H%x09%s', pendek, cwd=REPO, cek=False).strip()
+    h, _, s = r.partition('\t')
+    if not h or not s.startswith('kaizen otomatis:'):
+        return None
+    if subprocess.run(['git', '-C', REPO, 'merge-base', '--is-ancestor', h, 'origin/main']).returncode:
+        return None
+    if git('log', '-1', '--format=%h', '--grep', 'This reverts commit %s' % h, 'origin/main', cwd=REPO).strip():
+        return None
+    return h, s
+
+
+def balik(commit=None, dari_sesi=False):
     """WA pemilik "balik kaizen": kembalikan perubahan kaizen terakhir (git revert), uji, push, pasang. -> teks kabar.
-    Bentrok/tes gagal = tidak ada yang berubah; minta sesi Claude."""
+    Bentrok/tes gagal = tidak ada yang berubah; minta sesi Claude. `commit` + `dari_sesi` (22 Des): masa uji yang divonis GAGAL
+    dibalik otomatis oleh tahap terbit sesi kaizen itu sendiri."""
     r = subprocess.run(['systemctl', 'is-active', '--quiet', 'nicho-kaizen.service'])
-    if r.returncode == 0:
+    if r.returncode == 0 and not dari_sesi:
         return 'BALIK KAIZEN ditunda: sesi kaizen sedang berjalan. Kirim lagi sesudah kabar sesi kaizen masuk.'
     git('fetch', '-q', 'origin', cwd=REPO)
-    t = kaizen_terakhir()
+    t = kaizen_tertentu(commit) if commit else kaizen_terakhir()
     if not t:
         return 'BALIK KAIZEN: tidak ada perubahan kaizen yang bisa dikembalikan (belum ada, atau yang terakhir sudah dibalik).'
     if not os.path.isdir(KERJA):
@@ -394,14 +412,22 @@ def tahap_terbit(conn):
             c, status = terbitkan(berkas, h['ringkasan'], bool(konfigurasi().get('auto_pasang')))
             teks = 'SESI KAIZEN %s · %s\n%s\nberkas: %s' % (c, status, h['ringkasan'][:700], ', '.join(berkas))
             if status.startswith('TERPASANG') and masa_uji.catat(conn, rencana, c):
-                teks += '\nMASA UJI %s dibuka: lolos bila median views 24 jam >= %gx sebelumnya, gagal bila <= %gx, sesudah %d kiriman.' % (
-                    rencana['area'], rencana['lolos_rasio'], rencana['gagal_rasio'], rencana['n'])
+                teks += ('\nMASA UJI %s dibuka: divonis sesudah %d kiriman berumur 24 jam. Terbukti naik = dikunci, terbukti turun = '
+                         'dibalik otomatis, tidak jelas = dibiarkan. Area ini tidak diubah lagi sampai vonis.' % (
+                             rencana['area'], masa_uji.perlu(rencana)))
             if status.startswith('TERPASANG'):
                 teks += '\nBalas "balik kaizen" untuk mengembalikan perubahan ini.'
     except Exception as e:                        # noqa: BLE001
         teks = 'SESI KAIZEN gagal: %s' % str(e)[:300]
     try:
-        v = masa_uji.vonis(conn, akun_db(conn))
+        v = []
+        for x in masa_uji.vonis_rinci(conn, akun_db(conn)):
+            v.append(x['teks'])
+            if x['hasil'] == 'GAGAL':             # 22 Des: yang terbukti menurunkan dibalik sendiri, tidak menunggu pemilik
+                try:
+                    v.append('-> ' + balik(x['commit'], dari_sesi=True))
+                except Exception as e:            # noqa: BLE001
+                    v.append('-> BALIK KAIZEN %s gagal: %s. Minta sesi Claude.' % (x['commit'], str(e)[:160]))
     except Exception as e:                        # noqa: BLE001
         v = ['masa uji tidak terbaca: %s' % str(e)[:120]]
     if v:

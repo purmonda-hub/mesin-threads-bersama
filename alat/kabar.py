@@ -1,5 +1,6 @@
 """Kabar mesin Threads ke WA lewat gerbang Kirana (saluran `threads`, rancangan mesin-nicho-v0 §4; perintah pemilik 8 Nov:
-"sambungkan saja ke kirana, untuk nicho dan sintenasmanee_ sekalian").
+"sambungkan saja ke kirana, untuk nicho dan sintenasmanee_ sekalian"). Sejak 22 Des gerbangnya Melati (`kirana-wa-horor`, VPS ini;
+program yang sama), bukan lagi Kirana yang khusus NOBAR; jalur /api/kirana-wa/* tetap karena itu kontrak programnya.
 
 Gerbang `kirana-wa` hanya membuat koneksi KELUAR ke "dasbor" saluran. Layanan ini menjawab kontrak dasbor yang sama
 (operator-kirana internal/dasbor/dasbor.go), didengar hanya di 127.0.0.1 dan dicapai gerbang lewat terowongan SSH:
@@ -191,8 +192,8 @@ def teks_hasil_hari_ini(conn, sekarang=None):
 BANTUAN = ('perintah: status · tren · laporan · jeda (hentikan post & nimbrung) · lanjut · bantuan\n'
            'usulan: balas 1/2/3, "kirim" (= rekomendasi), atau "tolak". diam sampai batas = rekomendasi dikirim.\n'
            'lab: lab status · lab evaluasi · lab rak · lab jeda · lab lanjut · lab bantuan · lab <kalimat> (ngobrol soal lab)\n'
-           'tulis kalimat bebas untuk ngobrol (otak claude2): Kirana menyelidiki dulu kode, data, dan log, baru menjawab\n'
-           'perbaiki <masalah> (atau betulkan/benerin) = Kirana mencari akar masalah lalu membuat usul perbaikan di '
+           'tulis kalimat bebas untuk ngobrol (otak claude2): Melati menyelidiki dulu kode, data, dan log, baru menjawab\n'
+           'perbaiki <masalah> (atau betulkan/benerin) = Melati mencari akar masalah lalu membuat usul perbaikan di '
            'cabang terpisah (maks 3/hari); balas pasang untuk memasang, buang untuk membatalkan\n'
            'kabar otomatis: usulan, tiap kiriman, arsip, alarm, TREN BARU (tiap radar menemukan tren yang belum pernah '
            'dikabarkan), laporan malam 21.30 (+ evaluasi), evaluasi lab 21.45.')
@@ -350,13 +351,16 @@ def terima(conn, p):
         return {}
     if conn.execute('SELECT 1 FROM kabar_masuk WHERE id = ?', (pid,)).fetchone():
         return {}
+    pemilik = keadaan(conn, KUNCI_NOMOR)
+    if pemilik and nomor != pemilik:                 # 22 Des: Melati juga melayani operator horor; hanya pemilik yang memerintah
+        return {}                                    # mesin nicho dan menerima kabarnya (dulu nomor terakhir yang masuk menang)
     kutip = p.get('kutipan') or ''                   # 28 Nov: pesan yang di-reply pemilik (pemilik: "pake sistem reply aja ga sih?")
     kutip = str((kutip.get('teks') or '') if isinstance(kutip, dict) else kutip).strip()    # gerbang mengirim {'id', 'teks'}
     conn.execute('INSERT INTO kabar_masuk (id, waktu, teks, kutipan) VALUES (?, ?, ?, ?)',
                  (pid, waktu.iso(waktu.sekarang()), (p.get('teks') or '')[:500], kutip[:1500] or None))
     conn.commit()
-    if keadaan(conn, KUNCI_NOMOR) != nomor:
-        keadaan(conn, KUNCI_NOMOR, nomor)                 # nomor pemilik dipelajari dari pesan masuk
+    if not pemilik:
+        keadaan(conn, KUNCI_NOMOR, nomor)                 # nomor pemilik dipelajari dari pesan masuk PERTAMA, lalu terkunci
     teks = (p.get('teks') or '').strip()
     from alat import rasa
     m = re.match(r'(kirim|lewati)\s+lily\s+(\d+)\b', teks.lower())       # 24 Nov: persetujuan jawaban komentar Lily
@@ -460,7 +464,7 @@ def layan(port=PORT, token=None):
 
 
 def main(argv=None):
-    ap = argparse.ArgumentParser(prog='python -m alat.kabar', description='kabar mesin Threads lewat gerbang Kirana')
+    ap = argparse.ArgumentParser(prog='python -m alat.kabar', description='kabar mesin Threads lewat gerbang WA Melati')
     sub = ap.add_subparsers(dest='perintah', required=True)
     s = sub.add_parser('layan')
     s.add_argument('--port', type=int, default=PORT)

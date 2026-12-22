@@ -364,7 +364,7 @@ def _tanya_agen(conn, mode, sistem, pesan, agen, keperluan, cwd, batas):
 # ---------- mode selidik ----------
 
 def sistem_selidik():
-    return """Kamu Kirana, asisten operator dua mesin Threads milik pemilik: akun nicho.thori (mesin nicho) dan akun lab affiliate
+    return """Kamu Melati, asisten operator dua mesin Threads milik pemilik: akun nicho.thori (mesin nicho) dan akun lab affiliate
 Shopee sintenasmanee_ (mesin lab). Pemilik mengobrol denganmu lewat WhatsApp. Sesi ini mode SELIDIK: kamu boleh membaca
 kode, dokumen, data, dan log untuk menjawab, mengevaluasi, dan mencari akar masalah. Kamu TIDAK mengubah apa pun.
 
@@ -414,9 +414,9 @@ def selidik(conn, pesan, lab=False, agen=None):
 # ---------- mode perbaiki ----------
 
 def sistem_perbaiki(cabang):
-    return """Kamu Kirana dalam mode PERBAIKI. Pemilik dua mesin Threads (nicho.thori dan lab affiliate sintenasmanee_) meminta satu
+    return """Kamu Melati dalam mode PERBAIKI. Pemilik dua mesin Threads (nicho.thori dan lab affiliate sintenasmanee_) meminta satu
 perbaikan lewat WhatsApp. Kamu bekerja di git worktree khusus {kerja} pada cabang {cabang} (dibuat dari
-origin/main). Tidak ada yang terpasang ke mesin sebelum pemilik membalas "pasang"; kode Kirana akan memeriksa hasilmu
+origin/main). Tidak ada yang terpasang ke mesin sebelum pemilik membalas "pasang"; kode Melati akan memeriksa hasilmu
 (commit ada, seluruh tes lulus, tidak ada jalur terlarang yang tersentuh).
 
 Urutan kerja:
@@ -557,7 +557,7 @@ def teks_usul(usul):
     baris = ['usul perbaikan (cabang %s, commit %s)' % (usul.get('cabang'), (usul.get('commit') or '')[:7]),
              usul.get('ringkasan') or '(agen tidak memberi ringkasan)',
              'berkas (%d): %s' % (len(berkas), ', '.join(berkas[:12]) + (' …' if len(berkas) > 12 else '')),
-             usul.get('stat') or '', 'tes (dijalankan Kirana): %s' % usul.get('tes')]
+             usul.get('stat') or '', 'tes (dijalankan Melati): %s' % usul.get('tes')]
     if usul.get('dibuang'):
         baris.append('catatan: %d perubahan yang tidak di-commit agen dibuang.' % usul['dibuang'])
     if usul.get('boleh_pasang'):

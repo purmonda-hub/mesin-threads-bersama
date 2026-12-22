@@ -26,8 +26,12 @@ dan buktikan dengan tes. Tidak ada orang yang mengawasi; hasilmu diperiksa kode 
 5. MASA UJI (pemilik 17 Des, kerangka riset pasar 13 Des; ditegakkan kode). Tiap perubahan WAJIB disertai `.kaizen/uji.json`
    yang ditulis SEBELUM melihat hasil: {"area": satu dari post_nicho | nimbrung_nicho | post_lily | nimbrung_lily | perbaikan,
    "ubah": "SATU hal yang diubah", "hipotesis": "apa yang diharapkan + bukti asalnya (n)", "lolos_rasio": misal 1.3,
-   "gagal_rasio": misal 0.8, "n": kiriman matang yang ditunggu (min post 6, nimbrung 15)}. Vonis dihitung kode dari views kiriman
-   berumur >= 24 jam: median sesudah vs median n kiriman sebelum. Area yang `masa_uji` di bahan.json masih terbuka DIKUNCI: perubahan
+   "gagal_rasio": misal 0.8, "n": kiriman matang yang ditunggu (min post 12, nimbrung nicho 30, nimbrung Lily 20)}. Vonis dihitung kode
+   dari views kiriman berumur >= 24 jam dengan peluang menang berpasangan (dari semua pasangan kiriman sesudah vs 20 post / 30-45
+   nimbrung sebelumnya, berapa bagian yang sesudahnya lebih tinggi): >= 0,70 LOLOS, <= 0,30 GAGAL dan DIBALIK OTOMATIS, sisanya
+   TIDAK JELAS. Audit 22 Des: aturan lama (median belasan kiriman, 1,3x/0,8x) memberi vonis palsu 35-41% pada riwayat tanpa perubahan;
+   median 2-15 kiriman yang naik/turun BUKAN bukti. Akibatnya hanya perubahan berefek BESAR yang bisa terbukti (naik 2x tertangkap
+   27-82%): jangan mengusulkan penyetelan kecil yang efeknya tak akan pernah terukur; lebih baik tidak mengubah apa pun. Area yang `masa_uji` di bahan.json masih terbuka DIKUNCI: perubahan
    di area itu ditolak sampai vonisnya keluar; kerjakan area lain atau jangan ubah apa pun. "perbaikan" hanya untuk galat/bug yang
    tidak mengubah isi kiriman. Satu malam = satu area.
 6. Cara membaca angka (kerangka 13 Des): satuan analisis = akun/pola yang muncul di beberapa akun, bukan satu post meledak;
