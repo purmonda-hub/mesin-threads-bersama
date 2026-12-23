@@ -239,7 +239,9 @@ def slot(conn, label=None, sekarang=None):
     info = {'slot': label, 'radar': radar_aman(conn, sekarang)}
     if _tahan_pasar_basi(conn, sekarang, info):
         return _tahan_pasar_basi(conn, sekarang, info)
-    h = tulis.jalankan_slot(conn, label, per_penulis=PER_PENULIS_POST, putaran=3, pemeriksa=tulis.pemeriksa_bawaan(conn), unggul=True)
+    h = tulis.jalankan_slot(conn, label, per_penulis=PER_PENULIS_POST, putaran=PUTARAN_POST,
+                            pemeriksa=tulis.pemeriksa_bawaan(conn), unggul=True)
+    h = lanjut_bila_ragu(conn, label, h, sekarang, info)
     info.update(draf=len(h['semua']), lolos=len(h['lolos']), putaran=h['putaran'], galat=h['galat'][:4])
     if not h['lolos']:
         h = pulihkan_slot(conn, label, h, sekarang, info)
@@ -248,6 +250,42 @@ def slot(conn, label=None, sekarang=None):
     tulis.tandai_politik(conn, h['lolos'], sekarang=sekarang, ikut_tren=False)     # post: hanya teks kita (21 Nov)
     uid = usulan.buat(conn, 'post', h['lolos'], slot=label)        # batas dihitung dari saat kartu dikirim
     return dict(info, status='diusulkan', usulan=uid, opsi=[d['teks'][:80] for d in h['lolos'][:usulan.MAKS_OPSI]])
+
+
+PUTARAN_POST = 3
+
+
+def terkirim_saat_diam(conn, lolos, sekarang=None):
+    """True bila kartu usulan dari draf lolos ini akan mengirim sesuatu saat pemilik diam. Hitungannya sama dengan usulan.buat
+    (tanda politik, rekomendasi, ambang yang berlaku); tidak menyimpan apa pun selain tanda `politik` di draf."""
+    if not lolos:
+        return False
+    tulis.tandai_politik(conn, lolos, sekarang=sekarang, ikut_tren=False)
+    opsi = usulan._opsi_dari_draf(lolos)
+    nomor, _ = usulan.rekomendasi(conn, opsi, None, 'post')
+    return bool(usulan.pilihan_diam(opsi, nomor, 'post', ambang_skor.berlaku(conn)))
+
+
+def lanjut_bila_ragu(conn, label, h, sekarang, info):
+    """Kaizen 23 Des (perbaikan, bukan aturan baru): putaran tulis berhenti begitu ADA draf lolos juri (peluang >= 6), padahal
+    saat pemilik diam post hanya terkirim bila peluang >= ambang kirim (7; pemilik 21 Nov "ragu = stop"). Akibatnya slot
+    berhenti di draf 'ragu' dengan jatah putaran tersisa lalu kosong: 14-23 Des 8 dari 19 slot post kedaluwarsa "ragu tanpa
+    jawaban", 7 dari 8 berhenti di putaran 1-2 dari 3. Sejak penulis tinggal satu (17 Des) satu putaran berisi draf lolos
+    berpeluang >= 7 pada 6 dari 22 putaran. Di sini SISA jatah putaran yang sama dipakai dulu (total tetap <= PUTARAN_POST);
+    draf ragu tetap ikut jadi pilihan di kartu. Ambang kirim, gerbang, jam, dan jumlah post tidak berubah."""
+    try:
+        sisa = PUTARAN_POST - int(h.get('putaran') or PUTARAN_POST)
+        if sisa <= 0 or not h.get('lolos') or terkirim_saat_diam(conn, h['lolos'], sekarang):
+            return h
+        h2 = tulis.jalankan_slot(conn, label, per_penulis=PER_PENULIS_POST, putaran=sisa,
+                                 pemeriksa=tulis.pemeriksa_bawaan(conn), unggul=True)
+    except Exception as e:                        # noqa: BLE001  (galat di sini tidak boleh menjatuhkan slot yang sudah punya draf)
+        info['lanjut_ragu'] = 'gagal: %s' % str(e)[:120]
+        return h
+    info['lanjut_ragu'] = '%d putaran lagi, %d lolos' % (h2.get('putaran') or sisa, len(h2.get('lolos') or []))
+    lolos = sorted(list(h['lolos']) + list(h2.get('lolos') or []), key=lambda d: -((d.get('skor') or {}).get('peluang') or 0))
+    return dict(h, lolos=lolos, semua=list(h['semua']) + list(h2.get('semua') or []),
+                putaran=h['putaran'] + (h2.get('putaran') or sisa), galat=list(h['galat']) + list(h2.get('galat') or []))
 
 
 def pulihkan_slot(conn, label, h, sekarang, info):

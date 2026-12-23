@@ -145,6 +145,15 @@ Setiap snapshot kumulatif: yang terbaru memuat semua isi sebelumnya.
   Lily yang berkata "dapur" bukan soal memasak. Sejak 17 Des tiap putaran hanya 3 draf, jadi salah cap langsung mengosongkan slot.
   Slot 20.00 tgl 21 kosong karena sebab lain (0 dari 6 draf lolos juri). Nicho tidak berubah. Tes `tests/test_lily_harian.py` (UjiTema).
   Patch yang sama 20 Des ditolak pemeriksa hanya karena ambang uji 1,0.
+- 23 Des (sesi kaizen; nicho, perbaikan slot kosong, isi tulisan/gerbang/ambang tidak berubah): slot post yang berhenti di draf
+  "ragu" kini memakai SISA jatah putarannya dulu (`otomat.lanjut_bila_ragu`, total tetap <= 3 putaran). Sebab: putaran tulis berhenti
+  begitu ada draf lolos juri (peluang >= 6), padahal saat pemilik diam yang terkirim hanya peluang >= ambang kirim (7). 14-23 Des 8 dari
+  19 slot post kedaluwarsa "ragu tanpa jawaban"; 7 dari 8 berhenti di putaran 1-2 dari 3 (21 Des 20:30 & 22 Des 13:00: 3 draf, 1 lolos
+  berpeluang 6, putaran 1). Sejak penulis tinggal satu (17 Des) satu putaran memuat draf lolos berpeluang >= 7 pada 6 dari 22 putaran
+  (dua penulis 1-17 Des: 24 dari 62), jadi harapannya 2-3 dari tiap 8 slot ragu terisi (dugaan, n kecil). Draf ragu tetap tampil di
+  kartu. Lily tidak berubah. Catatan: masa uji post_nicho (8863c1b) jadi lebih cepat matang, isinya tidak disentuh. Tes
+  `tests/test_lanjut_ragu.py`. USULAN (belum dikerjakan, area terkunci): gerbang `cocok_konteks` menggugurkan 20 dari 36 draf Loker
+  sejak 18 Des (sebelumnya 64 dari 139) karena draf Loker wajib mengaku menunggangi post pasar yang tidak nyambung.
 - 28 Nov (pemilik "jangan link dong yg dikirim post nya"): kabar TERKIRIM (Lily & nicho) berisi teks kiriman, tanpa tautan; nimbrung: "ke: @akun".
 - 30 Nov (pemilik "waduh tolong cadangkan ya"): **cadangan harian data** ke Drive purmonda `Cadangan Mesin Threads VPS/`, tiap 02.47.
   Isinya nicho.db, lab.db, dan lily.db (salinan online + integrity_check), pelajaran kaizen, kalibrasi, log, arsip kirim, dan media.
