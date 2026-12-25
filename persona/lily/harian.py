@@ -240,12 +240,16 @@ def potret_utas():
     import sqlite3
     sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
     import nimbrung as n
-    from alat import utas
+    from alat import tulis as tulis_nicho, utas
     c = sqlite3.connect(os.environ['NICHO_DB'], timeout=20)
     try:
         f = n.pembaca_utas(n.baca())
         for pid, u, tahap in utas.titik(c):
             try: ts, semua = f(c, u, akun=None)
+            except tulis_nicho.TsDilewati as e:
+                print('potret utas dilewati:', str(e)[:80])
+                if 'verifikasi' in str(e): break
+                continue                                   # satu utas tak terbaca (dihapus/privat) tidak menahan utas lain
             except Exception as e: print('potret utas gagal:', str(e)[:80]); break
             print('potret', pid, tahap, utas.simpan_potret(c, pid, u, tahap, 'goresanlily', ts, semua))
     finally: c.close()

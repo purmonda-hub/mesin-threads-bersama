@@ -21,6 +21,11 @@ Paket yang diusulkan (poin 2 & 4 melonggarkan/fitur baru = butuh "pasang"):
 4. Rasa pemilik masuk mesin: balas kartu WA "cringe"/"aneh"/"oke" -> tersimpan, jadi contoh ditolak penulis, dan juri diuji apakah bisa menebaknya.
 Kalau pemilik maksudnya sesi kaizen malam dimatikan: `sudo systemctl disable --now nicho-kaizen.timer` (perintah pemilik, jangan diputuskan sendiri).
 
+> **25 Des: pelapor bug `alat/bug.py`** (timer `nicho-bug`). Pemilik menulis "cek bug #N" = jalankan `NICHO_DB=~/proyek-affiliasi-kreana/data/nicho.db python3 -m alat.bug lihat N`, betulkan, tes, pasang.
+
+> **25 Des: sesi kaizen 22.20 kini hanya membaca rasa orang di Threads (peta rasa) dan tidak lagi mengubah kode**. Keterangan kaizen di bawah = riwayat;
+> yang berlaku: `CLAUDE.md` dan `docs/progres/nicho-thori.md` bagian 25 Des.
+
 ## 26 Nov sore: pengaman kaizen & Lily (pemilik "setuju pengaman dan gembok", "perbaikan langsung", "penulisnya juga perbaiki")
 - Gembok pemenang (`tests/test_gembok_pemenang.py`, dikunci dari kaizen), laporan DAMPAK tiap sesi kaizen, WA "balik kaizen", laporan awam. Lihat CHANGELOG.
 - Sesi kaizen malam juga menangani Lily (pemilik "pasang" 26 Nov); kunci & berkas yang boleh: `alat/sesi_kaizen.py` (BOLEH, NAMA_TETAP, BAGIAN_TETAP).

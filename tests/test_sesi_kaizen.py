@@ -189,8 +189,12 @@ class UjiKaizenLily(unittest.TestCase):
         b = 'x\n## Batas aman\ntanpa testimoni\n## Format jawaban\ny'
         self.assertTrue(cek('persona/lily/penulis.md', b, b.replace('tanpa testimoni', '')))
 
-    def test_salinan_lily_boleh_dibaca_sesi(self):
-        self.assertIn('Bash(sqlite3 -readonly .kaizen/lily.db:*)', sk.perintah())
+    def test_sesi_hanya_membaca_bahan_dan_menulis_peta(self):
+        """25 Des: sesi tidak lagi mengerjakan kode, jadi tidak punya terminal dan hanya boleh menulis satu berkas."""
+        p = sk.perintah()
+        self.assertFalse(any('Bash' in x for x in p[3:]))
+        self.assertEqual([x for x in p if x.startswith(('Edit', 'Write'))], ['Edit(./.kaizen/peta.json)'])
+        self.assertNotIn('acceptEdits', p)
 
     def test_mesin_lily_ikut_disegarkan(self):
         with mock.patch.object(sk, 'LILY_SIAPKAN', __file__), \

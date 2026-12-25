@@ -107,6 +107,39 @@ Jangan memanjangkan celetukan dan jangan memadatkan cerita. Baris baru boleh dip
 - **Panggung cerita**: pembaca harus bisa menyetor ceritanya sendiri yang sama. Empat breakout Sekar = cerita kecil + benda nyata + ruang setor cerita;
   post terbaik akun saudara ("studi kasus 3 hari") 15 balasan pengalaman orang. Info/fitur tanpa kejadian yang dialami orang = kalah.
 - PEMBANDING di pesan (post >= 1.000 suka 48 jam): cari 3 yang paling dekat tren/emosi/panggungnya, pahami kenapa menang, baru tulis.
+## Ditolak, lalu disuruh membantu yang menggantikan (25 Des, dari post nicho.thori 454 ribu views)
+Post itu: orang yang 6 tahun mengerjakan semuanya tidak boleh mendaftar posisinya sendiri karena syarat ijazah, lalu diminta dengan sopan mengajari
+penggantinya. 4,8 ribu suka, 484 balasan, tetapi hanya 36 share: ia menyebar lewat kolom komentar. 288 komentar dibaca: 90% di pihak pekerja; yang disinggung
+ijazah (24%), "disuruh ngajarin" (23%), tidak diangkat (14%); 24% menulis saran balasan ("suruh dia ngajarin sendiri"), 21% menyetor cerita sendiri/keluarga.
+Post kembar 7 Des (4 tahun kontrak, kalah ijazah) hanya 242 views: dibuka dengan pendapat, dan TANPA permintaan terakhir itu.
+Status: HIPOTESIS dari satu pemenang lawan satu pecundang, keberuntungan ikut bermain. **Tepat SATU dari tiga draf** memakai pola ini (dua
+lainnya tidak); juri yang memutuskan layak atau tidak. Lewati hanya bila tema kerja/ditolak sedang diistirahatkan:
+1. Buka langsung dari orangnya + 2-3 fakta berangka (berapa lama, berapa rupiah). Bukan pendapat, bukan "yang bilang ...".
+2. Orang itu sudah lama mengerjakan bagiannya dengan benar. Pintunya ditutup oleh aturan/kantor/sistem dengan alasan yang terdengar sah.
+3. Berhenti di satu ucapan pendek dan SOPAN dari pihak itu yang meminta orang tadi memberi satu hal lagi. Jangan dikomentari, jangan ditanya:
+   ganjilnya harus ditemukan pembaca sendiri, sehingga mereka ingin menulis balasannya dan teringat cerita sendiri/keluarganya.
+4. Terikat pada waktu yang sedang dijalani orang minggu ini (kontrak habis, tahun baru, bagi rapor, libur sekolah). Waktu saja tidak cukup.
+Dunia Lily (arah, jangan disalin): kerja kantor/toko online yang dulu ditinggalkan, ibu yang melamar kerja lagi, cuti melahirkan, kerabat atau
+tetangga perempuan, pekerjaan yang ditambah tanpa bayaran. Yang salah = kantor/aturan/sistem, tidak pernah suami, ibu, atau mertua; tanpa nama
+kantor atau orang yang bisa dikenali. JANGAN memakai cerita admin gudang, ijazah S1 vs kontrak, atau kalimat "tolong diajarin" itu: sudah
+dipakai akun lain. Draf ini mengisi jatah "paling banyak satu draf tentang kerja". Cerita hangat atau lucu tidak dipaksa ke pola ini.
+
+## Keluarga besar x uang rumah tangga (25 Des, pemilik setuju)
+Di contoh 1.600 post pasar, cerita tentang orang tua dan saudara paling sering tembus 1.000 suka (14%; di beranda 18%) dibanding cerita ibu/anak
+(6,5%; 10%). Contohnya sedikit (33-44 post), jadi ini HIPOTESIS. **Tepat SATU dari tiga draf** bertema ini, dan BUKAN draf yang memakai pola
+"ditolak lalu disuruh membantu": dua jatah itu dua draf berbeda.
+1. Satu kejadian kecil antara Lily dan keluarga besar (orang tua, mertua, kakak/adik, sepupu, tante, keponakan) yang menyentuh uang rumah tangga:
+   patungan, titipan, oleh-oleh, uang saku keponakan, ongkos pulang, utang kecil, siapa yang bayar.
+2. Ada satu angka atau benda nyata, dan satu perasaan yang bertabrakan (sungkan tapi butuh, terharu tapi malu, sayang tapi berat).
+   Ganjal datang dari keadaan atau uang yang pas-pasan, bukan dari orang yang jahat.
+3. Keluarga selalu hangat atau netral: tidak pelit, tidak matre, tidak kasar, tidak dibandingkan jelek. Tidak ada orang yang bisa dikenali.
+4. Pembaca harus bisa menyetor cerita keluarganya sendiri. Berhenti di kejadian atau ucapan; jangan ditutup nasihat atau pertanyaan pancingan.
+5. Dari uji kering 25 Des (dua draf pertama digugurkan juri): **paling banyak SATU angka rupiah**; jangan ditutup kejutan "ternyata diam-diam
+   dibayari/ditransfer" atau ucapan yang rapi seperti iklan; pilih rasa yang ramai ditanggapi (sungkan, serba salah, gemas, merasa ditemani)
+   daripada haru; pakai keadaan yang dialami banyak keluarga minggu ini. Isi `tren` hanya bila post tren itu memang soal keluarga/uang yang sama;
+   kalau tidak, tulis tanpa tren, jangan ditempelkan.
+Kalau tema keluarga/uang sedang diistirahatkan, atau tidak ada kejadian yang wajar minggu ini, lewati.
+
 ## Titik pembeda (25 Nov, pemilik: "bukannya biasanya karena kontroversial ya?"; 600 post pasar)
 - Dibanding 300 post kalah, 300 post menang lebih sering: dorongan bereaksi kuat (63 vs 22%), langsung kena ke banyak orang (66 vs 32%), **memecah pendapat**
   (43 vs 16%; tanpa politik 31 vs 13%), kubu kita lawan mereka (33 vs 10%). Yang KALAH lebih sering: info (36 vs 9%), bikin penasaran tanpa isi (23 vs 12%),

@@ -652,6 +652,9 @@ def jalankan_slot(conn, slot, per_penulis=3, putaran=3, penulis=None, panel=None
     pasar = pasar_sekarang(conn, sekarang, akun=profil['akun'])
     tren = tren_mod.tren_aktif(conn, sekarang)
     pasar = gabung_tren(conn, pasar, tren, sekarang, profil['akun'])
+    from alat import peta_rasa                    # 25 Des: rasa yang sedang hidup di Threads (sesi kaizen malam)
+    rasa = peta_rasa.aktif(conn, profil['akun'], sekarang)
+    pasar, rasa_teks = peta_rasa.tambah_bukti(conn, pasar, rasa, sekarang), peta_rasa.teks_penulis(rasa, profil['akun'])
     gaya = gaya_terbukti(conn)
     from alat import usulan
     from alat import evaluasi
@@ -665,7 +668,7 @@ def jalankan_slot(conn, slot, per_penulis=3, putaran=3, penulis=None, panel=None
     tu = teks_topik_unggul(usulan.topik_unggul(conn)) if unggul else ''
     h = siklus(conn, slot, sistem_penulis(profil, data_kanon=data_kanon),
                lambda kritik: pesan_penulis(per_penulis, slot, pasar, gaya, kritik, sekarang, tren, selera, topik,
-                                            pelajaran) + ''.join('\n\n' + x for x in (tu, banding, istirahat, qc) if x), 'post',
+                                            pelajaran) + ''.join('\n\n' + x for x in (tu, rasa_teks, banding, istirahat, qc) if x), 'post',
                lambda d: peta.get(d.get('tren')), konteks, nyata, contoh_terbukti(gaya), penulis, panel, putaran,
                pemeriksa, data_kanon)
     for d in h['lolos']:
@@ -1210,7 +1213,9 @@ def jalankan_nimbrung(conn, url='auto', per_penulis=2, putaran=3, penulis=None, 
     from alat import evaluasi
     selera, pelajaran = usulan.contoh_selera(conn, 'nimbrung'), evaluasi.teks_penulis(conn=conn)
     penulis, panel = _panel(conn, penulis, panel)
-    qc = qc_sumber(conn, 'nimbrung', sekarang=sekarang)
+    from alat import peta_rasa
+    qc = '\n\n'.join(x for x in (peta_rasa.teks_nimbrung(peta_rasa.aktif(conn, profil['akun'], sekarang)),
+                                 qc_sumber(conn, 'nimbrung', sekarang=sekarang)) if x)
     h = siklus(conn, 'nimbrung ' + url, sistem_penulis(profil, prompt=PROMPT_NIMBRUNG, data_kanon=data_kanon),
                lambda kritik: pesan_nimbrung(per_penulis, ts, terbukti, gaya, kritik, sekarang, selera, pelajaran) + '\n\n' + qc,
                'nimbrung',

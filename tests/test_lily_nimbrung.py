@@ -41,6 +41,15 @@ class UjiNimbrung(Senyap):
     def setUp(self):
         self.m = muat()
 
+    def test_pembaca_utas_tanpa_jam_tetap_jalan(self):
+        # 25 Des: potret_utas memanggil tanpa `sekarang` -> 473 potret gagal diam-diam sejak 27 Nov
+        import json
+        u = 'https://www.threads.com/@a/post/X1'
+        isi = json.dumps({'post': [{'url': u, 'waktu': '2026-12-25T01:00:00.000Z', 'teks': 'a\n1j\nanakku makan sendiri hari ini\n5\n2'}]})
+        with mock.patch.object(self.m, '_node', return_value=isi):
+            ts, k = self.m.pembaca_utas({})(None, u, akun=None)
+        self.assertEqual((ts['url'], k), (u, []))
+
     def test_jatah_habis_berhenti_menulis(self):
         import sys
         from unittest import mock

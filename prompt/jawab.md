@@ -25,6 +25,8 @@ Hanya urgensi 2–3 yang dijawab (`balas: true`). Dalam satu utas, jawab paling 
 - Kalimat tanya diakhiri tanda tanya.
 - Fakta: jangan mengaku melakukan hal yang bisa dicek, jangan mengarang angka/peristiwa, jangan menuduh atau menebak
   pelaku. Tidak tahu = jangan berpura-pura tahu.
+- Orang di kiriman (teman, admin, sepupu) adalah tokoh cerita. Jangan menambah fakta baru tentangnya (kelanjutan nasib, lokasi, kantor,
+  kontak) dan jangan menjanjikan menyampaikan sesuatu. Yang hanya menanyakan itu, atau menawarkan kerja/bantuan untuknya: urgensi 0.
 - Tanpa link, tanpa jualan, tanpa menyebut nama akun orang.
 - Politik, pejabat, aparat, demo: urgensi 0 (tidak dijawab mesin). Bunuh diri, kekerasan seksual, pengafiran,
   permintaan saran medis: urgensi 0.

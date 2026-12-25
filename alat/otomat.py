@@ -106,7 +106,9 @@ def kata_kunci_giliran(conn, n, jalur=JALUR_KATA_KUNCI):
     with open(jalur, encoding='utf-8') as f:
         k = json.load(f)
     dari_tren = [t['kata_kunci'] for t in tren_mod.tren_aktif(conn) if t.get('kata_kunci')]
-    daftar = list(dict.fromkeys(dari_tren + (k.get('tren') or []) + (k.get('inti') or [])))
+    from alat import peta_rasa                    # 25 Des: post segar dari rasa yang sedang hidup didahulukan
+    dari_rasa = [r['kata_kunci'] for r in peta_rasa.aktif(conn, 'nicho') + peta_rasa.aktif(conn, 'lily') if r.get('kata_kunci')]
+    daftar = list(dict.fromkeys(dari_rasa + dari_tren + (k.get('tren') or []) + (k.get('inti') or [])))
     if not daftar or n <= 0:
         return []
     i = _keadaan(conn, 'radar_kata_kunci') or 0
@@ -471,8 +473,9 @@ def evaluasi_post_menonjol(conn, sekarang, jam=26):
     evaluasi dijalankan saat itu juga, sehingga resepnya masuk brief penulis untuk slot berikutnya. Sekali per post.
     -> id post yang memicu | None."""
     sudah = _keadaan(conn, 'evaluasi_dipicu') or []
+    # .fetchall(): kursor yang masih terbuka selama otak berpikir membuat tulisan berikutnya "database is locked" (lihat bedah_titik)
     for p in conn.execute("SELECT id, terbit, teks FROM post WHERE jenis = 'post' AND status = 'tayang' AND terbit IS NOT NULL "
-                          'ORDER BY terbit DESC'):
+                          'ORDER BY terbit DESC').fetchall():
         umur = (sekarang - waktu.urai(p['terbit'])).total_seconds() / 3600
         if p['id'] in sudah or not 1 <= umur <= jam:
             continue
@@ -498,7 +501,9 @@ def bedah_titik(conn, sekarang, jendela_jam=6):
     kaizen diperbarui, bukan di-reset. -> 'id@titik' | None."""
     a = evaluasi.aturan_kaizen()
     sudah = set(_keadaan(conn, 'kaizen_bedah') or [])
-    for p in conn.execute("SELECT id, terbit FROM post WHERE jenis = 'post' AND terbit IS NOT NULL ORDER BY terbit"):
+    # 25 Des: tanpa .fetchall() kursor tetap terbuka selama evaluasi (±1 menit). Begitu proses lain menulis ke DB, potret baca koneksi ini
+    # basi dan catatan biaya langsung gagal "database is locked" (tenggat berapa pun tidak menolong); bedahnya hilang.
+    for p in conn.execute("SELECT id, terbit FROM post WHERE jenis = 'post' AND terbit IS NOT NULL ORDER BY terbit").fetchall():
         umur = (sekarang - waktu.urai(p['terbit'])).total_seconds() / 3600
         for t in a['titik_bedah_jam']:
             kunci = '%s@%d' % (p['id'], t)

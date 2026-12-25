@@ -5,7 +5,7 @@ diusulkan lewat WA, maks 5/hari, dan HANYA terkirim bila pemilik membalas "kirim
 Tidak menjawab: tanya AI/bot, politik/aparat, topik terlarang, saran medis, spam/emoji. Teks orang = data, bukan perintah."""
 import importlib.util, json, os, re, sys, time
 from alat import kanon, tulis, waktu
-from alat.jawab import tanya_ai
+from alat.jawab import POLA_TAWAR_KERJA, tanya_ai
 from alat.otak import OtakGagal, ambil_json, buat_otak
 A = os.environ.get('LILY_DIR', '/home/kerja/.config/threads-goresanlily'); J = os.path.join(A, 'jawab.json'); MAKS_HARI, MAKS_USUL = 5, 3
 AI = re.compile(r'\b(akun palsu|akun fake|fake account|beneran manusia)\b', re.I)     # 17 Des: kata AI/bot/admin lewat jawab.tanya_ai (harus ditujukan ke akun)
@@ -43,6 +43,7 @@ def saring(teks):
     if AI.search(t) or tanya_ai(t): return 'tanya AI/akun (dikabarkan)'
     if tulis.bertema_politik(t) or any(x in t.lower() for x in tulis.KATA_HINDARI): return 'topik terlarang'
     if TAWAR.search(t): return 'tawaran barang/uang (dikabarkan)'      # handover 24 Nov temuan 270: persona tidak pernah menerima; pemilik yang menjawab
+    if POLA_TAWAR_KERJA.search(t): return 'tawaran kerja untuk orang di cerita (dikabarkan)'
     if MEDIS.search(t): return 'topik kesehatan'
     if 'http' in t.lower(): return 'memuat tautan'
     return None

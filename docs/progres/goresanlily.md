@@ -21,6 +21,8 @@ Pengikut **0**. Post: 12, 10, 12, 11, 5 views. Balasan tempel pemilik: semen 25 
 Artinya akun baru hidup dari nimbrung, dan views belum berubah jadi pengikut.
 
 ## Kaizen (26 Nov, pemilik "pasang")
+- **25 Des: sesi kaizen 22.20 kini hanya membaca rasa orang di Threads (peta rasa) dan tidak lagi mengubah kode**; Lily menerima pintu
+  masuk miliknya sendiri lewat `peta_rasa.salin`. Dua baris di bawah = riwayat.
 - Sesi kaizen malam (22.20) membaca salinan lily.db, melaporkan DAMPAK LILY di WA, dan boleh memperbaiki `penulis.md` & `jalan_post.py`
   (bagian berkunci ditolak kode). Balas "balik kaizen" untuk mengembalikan perubahannya.
 
@@ -56,6 +58,20 @@ Artinya akun baru hidup dari nimbrung, dan views belum berubah jadi pengikut.
 - **26 Nov malam:** v1 dinilai pemilik "boring". **v2** (naskah v4, 66 dtk): gaya chibi pemilik, tokoh berlapis bergerak, musik Lyria + bunyi,
   sobekan kertas, kotak kuning per kata. Ukuran: bingkai nyaris diam 0 % (v1 49 %), hening 0 (v1 20), ganti visual tiap 1,8 dtk. Menunggu
   penilaian pemilik.
+
+## 25 Des — apakah Lily salah ceruk? (pertanyaan pemilik)
+Data: 1.600 post contoh dari 16.782 post radar non-politik sejak 25 Nov, dilabeli Argon, dihitung skrip. "Viral" = >= 1.000 suka.
+- **Pasarnya besar.** Di beranda (n 588): anak/ibu 11,6% + suami-istri 9,7% = **21% post viral**, kerja (ceruk nicho) 13,7%. Di semua sumber 16% vs 19%
+  (sumber ini condong ke kata kunci kerja milik nicho). 84-93% akun viralnya tidak centang.
+- **Ceruk tetangga: keluarga asal** (ortu, kakak-adik, saudara): peluang tembus 14% (semua) / 18% (beranda) vs anak/ibu 6,5% / 10% dan suami-istri 10% / 10%.
+  n kecil (44 / 33 post contoh), jadi petunjuk, bukan bukti. Uang rumah tangga 5% / 14%.
+- **Lily sendiri** (82 post, median 29,5 views): tema hampir tidak membedakan. Keluarga besar median 51,5 (n 10) vs 28 lainnya; uang 27,5 (n 22); suami 29 (n 29).
+- Komentar: 48 dari 4.039 views (1,2/100) vs nicho 0,37/100, tapi hanya 18 dari 84 post berkomentar dan angka itu bisa memuat balasan Lily sendiri.
+- Nimbrung Lily rata-rata 515 views vs post 47; pengikut 3. **Kesimpulan: hambatannya jangkauan akun, bukan ceruk.** Persona tetap.
+- **Dipasang 25 Des (pemilik: "ya sesuikan dengan rekomendasi"):** 1 dari 3 draf bertema keluarga besar x uang rumah tangga (`penulis.md`); brief slot yang memuat
+  angka lama "Keluarga 17,5" dibetulkan. Gerbang juri tidak diubah. Uji kering 2x (tanpa kirim): penulis patuh, tetapi 3 dari 3 draf keluarga gugur
+  (cocok_konteks 4-5, tebak_ai 4-7, haru/terlalu rapi). Bila sesudah ±1 minggu tak satu pun lolos, tema ini belum teruji di Threads: betulkan cara tulisnya.
+  Masa uji `post_lily` 12 post menilai PAKET 25 Des (pola ditolak + peta rasa + keluarga besar), bukan tema ini sendiri.
 
 ## Menunggu pemilik
 1. App Review `threads_keyword_search` (baca/balas post publik lewat API): izin & token ADA, panggilan uji sudah; "Minta akses lanjutan" sedang diajukan, lalu verifikasi

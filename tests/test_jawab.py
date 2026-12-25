@@ -27,6 +27,22 @@ class OtakTiruan:
         return {'teks': json.dumps(self.jawaban.pop(0))}
 
 
+class UjiTawaranKerja(unittest.TestCase):
+    """25 Des: tawaran kerja nyata untuk tokoh cerita dikabarkan ke pemilik, tidak dijawab mesin."""
+    def test_tawaran_ke_pemilik(self):
+        for t in ('Kak temen kamu orang manaa? Di kantor aku ada loker nii dengan posisi sama, siapa tau temen kamu butuh',
+                  'Kak lokasi mana? Kalau cowo oper aja adminnya kita lagi butuh admin gudang wkwk',
+                  'Kak, dia sudah bekerja atau blm? Saya ada loker Admin Logistik'):
+            k = jawab.saring({'teks': t}, 'kontraknya disambung tiap tahun')
+            self.assertEqual(k[0], 'tanya_ai', t)
+            self.assertTrue(k[1].startswith('tawaran kerja'))
+
+    def test_cerita_loker_bukan_tawaran(self):
+        for t in ('setiap ada loker spv mtc suamiku daftar gak pernah tembus', 'temenku malah dikuliahin sampe s1, kuliahnya sore',
+                  'emang susah ya nyari lowongan buat lulusan sma sekarang?'):
+            self.assertIsNone(jawab.saring({'teks': t}, 'kontraknya disambung tiap tahun'), t)
+
+
 class UjiJawab(unittest.TestCase):
     def setUp(self):
         self.conn = db.buka(':memory:')

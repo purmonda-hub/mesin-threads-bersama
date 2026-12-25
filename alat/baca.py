@@ -71,7 +71,12 @@ def jalankan_node(mode, *arg, batas=300):
     r = subprocess.run(['node', SKRIP, mode, *arg], capture_output=True, text=True, encoding='utf-8',
                        errors='replace', timeout=batas)
     baris = (r.stdout or '').strip().splitlines()
-    return json.loads(baris[-1]) if baris else {'galat': (r.stderr or 'tanpa keluaran').strip()[:300]}
+    if not baris:
+        return {'galat': (r.stderr or 'tanpa keluaran').strip()[:300]}
+    try:
+        return json.loads(baris[-1])
+    except ValueError:                                 # 25 Des: node mati di tengah menulis -> seluruh jalan radar/nimbrung ikut mati
+        return {'galat': 'keluaran pembaca rusak: %s' % (r.stderr or baris[-1]).strip()[:200]}
 
 
 def ada_konten(hasil):

@@ -93,6 +93,12 @@ def calon_kiriman(conn, sekarang, a):
 
 
 POLA_TAWAR = re.compile(r'\b(alamat(?:mu|nya)?|no ?rek|rekening|kirim(?:in)? (?:hadiah|paket|uang)|mau (?:ngasih|kasih) (?:hadiah|uang|barang)|endorse)\b', re.I)
+# 25 Des: post cerita admin gudang (454 rb views) memancing orang yang sungguh menawarkan kerja untuk tokoh ceritanya, dan mesin menjawab
+# seolah orangnya bisa dihubungi. Tawaran kerja/bantuan nyata -> pemilik, bukan mesin.
+POLA_TAWAR_KERJA = re.compile(
+    r'\b(?:saya|sy|aku|gw|gue|kami|kita|kantorku) (?:lagi )?ada (?:loker|lowongan)\b|\bada (?:loker|lowongan)(?: (?:nih|nii+|ni|kak|ka|buat|untuk|dengan|posisi|di)\b)|\b(?:kita|kami|kantor\w*|tempat\w*)(?: \w+)? (?:lagi|sedang) (?:butuh|nyari|cari|buka)\b'
+    r'|\bsiapa ?(?:tau|tahu) (?:temen|teman|dia|orangnya|masnya|mbaknya|adek|adik)\w*(?: \w+){0,2} (?:butuh|mau|minat|berminat|cocok)\b'
+    r'|\b(?:suruh|minta|boleh)(?: \w+){0,3} (?:kirim|krim) (?:cv|lamaran)\b|\b(?:temen|teman|dia|orang)(?:nya|mu| kamu| km)? (?:mau|minat) (?:kerja|gabung|join) (?:di|sama)\b', re.I)
 
 
 def _kata(teks):
@@ -112,6 +118,8 @@ def saring(b, teks_kiriman):
         return 'lewat', 'topik yang tidak dijawab mesin (bunuh diri / kekerasan seksual / pengafiran)'
     if POLA_TAWAR.search(t):
         return 'tanya_ai', 'tawaran barang/uang/alamat: tidak dijawab mesin, pemilik yang memutuskan (handover 24 Nov temuan 270)'
+    if POLA_TAWAR_KERJA.search(t):
+        return 'tanya_ai', 'tawaran kerja/bantuan untuk orang di cerita: tidak dijawab mesin, pemilik yang memutuskan'
     if tulis.bertema_politik(t):
         return 'lewat', 'politik/aksi/pejabat: tidak dijawab mesin'
     return None
@@ -220,6 +228,7 @@ def jalan(conn, sekarang=None, jadwal=None, otak=None, pemeriksa=None, baca_fn=b
                 lap['tanya_ai' if s[0] == 'tanya_ai' else 'lewat'] += 1
                 if s[0] == 'tanya_ai':
                     kabar_fn('nicho.thori: %s di balasan (tidak dijawab mesin, keputusan di kamu)\n"%s"\n%s\nbalasan untuk post kita: "%s"' % (
+                        'ada yang menawarkan kerja/bantuan untuk orang di cerita' if s[1].startswith('tawaran kerja') else
                         'ada yang menawarkan barang/uang atau minta alamat' if s[1].startswith('tawaran') else 'ada yang menanyakan AI/bot',
                         (b.get('teks') or '')[:200], b['url'], (p['teks'] or '')[:80].replace('\n', ' / ')), kunci='jawab-ai:' + b['url'])
                 continue

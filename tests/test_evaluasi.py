@@ -2,6 +2,7 @@ import json
 import os
 import tempfile
 import unittest
+from datetime import timedelta
 from unittest import mock
 
 from alat import db, evaluasi, kirim, otomat, usulan, waktu
@@ -248,6 +249,31 @@ class UjiKaizen(unittest.TestCase):
             hasil = [otomat.bedah_titik(self.conn, self.KINI) for _ in range(3)]
         self.assertEqual(hasil, ['P0@24', 'P1@2', None])
         self.assertEqual([(k['fokus'], k['alasan']) for k in dipanggil], [('P0', 'bedah post +24 jam'), ('P1', 'bedah post +2 jam')])
+
+    def test_tulisan_sesudah_evaluasi_tidak_terkunci_oleh_kursor_terbuka(self):
+        # 25 Des: "database is locked" di catatan biaya. Proses lain menulis selagi otak berpikir; kursor daftar post tidak boleh masih terbuka.
+        import os
+        import sqlite3
+        import tempfile
+        with tempfile.TemporaryDirectory() as d:
+            j = os.path.join(d, 'x.db')
+            c = db.buka(j)
+            for i, jam in (('A', 2.5), ('B', 1.5), ('C', 0.5)):
+                c.execute("INSERT INTO post (id, jenis, status, teks, terbit) VALUES (?, 'post', 'tayang', 'x', ?)",
+                          (i, waktu.iso(self.KINI - timedelta(hours=jam))))
+            c.commit()
+
+            def berpikir(conn, **k):
+                lain = sqlite3.connect(j)
+                lain.execute("INSERT INTO keadaan (kunci, nilai) VALUES ('lain', '1')")
+                lain.commit()
+                lain.close()
+                conn.execute("INSERT INTO keadaan (kunci, nilai) VALUES ('biaya', '1')")
+                conn.commit()
+                return {}
+            with mock.patch.object(otomat.evaluasi, 'jalankan', side_effect=berpikir), mock.patch.object(otomat.kabar, 'kabarkan'):
+                self.assertEqual(otomat.bedah_titik(c, self.KINI), 'A@2')
+            c.close()
 
 
 if __name__ == '__main__':

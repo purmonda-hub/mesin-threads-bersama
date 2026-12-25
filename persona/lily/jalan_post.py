@@ -2,7 +2,7 @@
 Dijalankan di ~/mesin-lily (lihat siapkan.sh), DB sendiri. Argumen: berkas hasil riset tanpa login."""
 import json, os, re, sqlite3, sys
 from datetime import timedelta
-from alat import db, evaluasi, tulis, usulan, waktu
+from alat import db, evaluasi, peta_rasa, tulis, usulan, waktu
 NICHO = os.environ.get('LILY_NICHO_DB', '/home/kerja/proyek-affiliasi-kreana/data/nicho.db')
 RUMAH = re.compile(r'\b(suami|istri|ibu|mertua|menantu|anak|masak|dapur|belanja|rumah|nikah|pacar|selingkuh|cemburu|insecure|resign|gambar|ilustra)', re.I)
 # Pelajaran nicho yang mengandung pola ini tidak disalin ke buku Lily. Kaizen 15 Des: + dunia kerja nicho (evaluasi.DUNIA_KERJA);
@@ -52,7 +52,7 @@ def siapkan(conn, berkas, kini):
     batas = waktu.iso(kini - timedelta(hours=72)); pasar_n = 0
     for r in n.execute('SELECT url, akun, teks, terbit, diambil, kata_kunci, suka, balasan, repost, share, sumber, centang, tag FROM radar WHERE diambil >= ?', (batas,)):
         conn.execute('INSERT OR IGNORE INTO radar (url, akun, teks, terbit, diambil, kata_kunci, suka, balasan, repost, share, sumber, centang, tag) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?)', tuple(r)); pasar_n += 1
-    salin_tren(n, conn)
+    salin_tren(n, conn); peta_rasa.salin(n, conn, 'lily')          # 25 Des: peta rasa, hanya pintu masuk milik Lily
     evaluasi.siapkan_kaizen(conn); masuk = 0
     for r in n.execute("SELECT jenis, induk, teks FROM kaizen WHERE kunci = 0 AND status IN ('syarat','uji')"):
         if BUANG.search(r['teks']) or re.search(r'nicho|slot|20[.:]30|13[.:]20', r['teks'], re.I): continue
@@ -102,7 +102,8 @@ def tema(teks):
 # 10 Des (pemilik "lihat ... temanya apa"): topik terkuat dari 55 post Lily >= 20 jam.
 TEMA_TERKUAT = ('\nTEMA TERKUAT LILY (data 55 post): Parenting (anak, hamil, lahiran, sekolah anak) median 47 views (n14), '
                 'lalu Ibu Rumah Tangga (dapur, belanja, suami) median 33 (n16); Keluarga 17,5 (n6), Pernikahan 16,5 (n2). '
-                'Utamakan %s.\n')
+                'Data 25 Des (82 post): cerita keluarga besar kini median 51,5 (n10) lawan 28 lainnya, jadi angka Keluarga di atas sudah lama. '
+                'Utamakan %s, tetapi SATU dari tiga draf tetap untuk "Keluarga besar x uang rumah tangga".\n')
 def tema_slot(jam):
     return TEMA_TERKUAT % ('cerita Parenting' if jam < 21 else 'cerita Ibu Rumah Tangga atau Parenting')
 def suasana(jam):

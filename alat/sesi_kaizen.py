@@ -1,13 +1,13 @@
-"""SESI KAIZEN: Claude terjadwal yang memperbaiki mesin sendiri (pemilik 24 Nov: "sebisa mungkin kekuatannya sama dengan
-sesi ini ga usah di batasi jadi bikin aja sesi kaizen").
+"""SESI KAIZEN: tiap malam Claude membaca APA YANG SEDANG DIRASAKAN ORANG di Threads, supaya post besok masuk ke rasa itu.
+(pemilik 25 Des: "jangan kerjain hal teknis, dia tu harus menganalisa apa yg sedang dirasakn orang di threads"; sebelumnya, sejak 24 Nov,
+sesi ini mengubah kode mesin: 18 perubahan, 0 yang terbukti menaikkan views.)
 
-Alur: (1) `siapkan` folder kerja terpisah di origin/main + salinan DB baca-saja + bahan; (2) `kerja`: Claude mengubah alat/,
-prompt/, tests/, docs/ di folder itu; (3) `periksa`: kode (bukan model) menolak perubahan terlarang lalu menjalankan seluruh
-tes; (4) `terbitkan`: commit + push, dan PASANG ke mesin hanya bila konfig/sesi_kaizen.json `auto_pasang` = true.
+Alur: (1) `siapkan` folder kerja terpisah + bahan bacaan; (2) `kerja`: Claude membaca bahan dan hanya menulis `.kaizen/peta.json`;
+(3) `terbit`: kode (alat/peta_rasa.py) menolak rasa tanpa bukti >= 3 akun, politik, atau titipan, lalu menyimpan peta untuk penulis nicho
+& Lily dan mengabari pemilik. Perubahan berkas repo apa pun dari sesi DIBUANG (disimpan sebagai patch), tidak pernah di-commit.
 
-Yang tetap tertutup (batas keras CLAUDE.md): kredensial, pengiriman & browser Threads, kanon, gerbang fakta/politik, jadwal
-pilihan pemilik, berkas ini sendiri. Alasannya: sesi tanpa pengawas membaca tulisan orang asing dari Threads, dan tulisan itu
-bisa berisi perintah titipan. Tidak memakai mode lewati izin.
+Masa uji perubahan lama tetap divonis di sini, dan WA "balik kaizen" tetap bisa mengembalikan perubahan otomatis yang lama.
+Daftar tertutup & pemeriksanya dipertahankan. Tidak memakai mode lewati izin.
 """
 import argparse
 import ast
@@ -18,7 +18,7 @@ import re
 import sqlite3
 import subprocess
 
-from alat import AKAR, kabar, masa_uji, pulih, waktu
+from alat import AKAR, kabar, masa_uji, peta_rasa, waktu
 
 REPO = os.environ.get('KAIZEN_REPO', '/home/kerja/proyek-affiliasi-kreana')
 KERJA = os.environ.get('KAIZEN_KERJA', '/home/kerja/kaizen-kerja')
@@ -263,22 +263,20 @@ def siapkan():
     git('checkout', '-q', '--detach', 'origin/main')
     bahan = os.path.join(KERJA, '.kaizen')
     os.makedirs(bahan, exist_ok=True)
-    if os.path.exists(os.path.join(bahan, 'hasil.json')):
-        os.remove(os.path.join(bahan, 'hasil.json'))          # hasil malam sebelumnya tidak boleh terpakai lagi
-    s, t = sqlite3.connect('file:%s?mode=ro' % DB, uri=True), sqlite3.connect(os.path.join(bahan, 'salinan.db'))
-    s.backup(t)
-    t.close()
-    if os.path.exists(LILY_DB):                  # Lily (26 Nov): salinan baca-saja juga, sesi tidak pernah menyentuh DB asli
-        a, b = sqlite3.connect('file:%s?mode=ro' % LILY_DB, uri=True), sqlite3.connect(os.path.join(bahan, 'lily.db'))
-        a.backup(b)
-        a.close()
-        b.close()
+    for x in ('hasil.json', 'peta.json'):                     # hasil malam sebelumnya tidak boleh terpakai lagi
+        if os.path.exists(os.path.join(bahan, x)):
+            os.remove(os.path.join(bahan, x))
+    s = sqlite3.connect('file:%s?mode=ro' % DB, uri=True)
     s.row_factory = sqlite3.Row
-    with open(os.path.join(bahan, 'bahan.json'), 'w', encoding='utf-8') as f:
-        json.dump({'dibuat': waktu.iso(waktu.sekarang()), 'slot_gagal': pulih.ringkas(s),
-                   'dampak': dampak_aman(s), 'dampak_lily': dampak_lily(),
-                   'masa_uji': masa_uji.ringkas_terbuka(s, akun_db(s))}, f, ensure_ascii=False, indent=1)
-    s.close()
+    a = akun_db(s)
+    b = peta_rasa.susun_bahan(s, a.get('lily'))
+    with open(os.path.join(bahan, 'rasa_bahan.json'), 'w', encoding='utf-8') as f:
+        json.dump(b, f, ensure_ascii=False, indent=1)
+    with open(os.path.join(bahan, 'radar.jsonl'), 'w', encoding='utf-8') as f:
+        for p in peta_rasa.baris_radar(s):
+            f.write(json.dumps(p, ensure_ascii=False) + '\n')
+    for c in a.values():
+        c.close()
 
 
 def akun_db(n):
@@ -289,23 +287,13 @@ def akun_db(n):
     return h
 
 
-def rencana_uji():
-    """`.kaizen/uji.json` tulisan sesi -> (rencana, alasan tolak)."""
-    try:
-        with open(os.path.join(KERJA, '.kaizen', 'uji.json'), encoding='utf-8') as f:
-            teks = f.read()
-    except OSError:
-        teks = ''
-    return masa_uji.baca_rencana(teks)
-
-
 def perintah():
     with open(os.path.join(AKAR, 'prompt', 'sesi_kaizen.md'), encoding='utf-8') as f:
         tugas = f.read()
-    return ['claude2', '-p', tugas, '--output-format', 'text', '--permission-mode', 'acceptEdits', '--strict-mcp-config',
-            '--no-session-persistence', '--setting-sources', 'project', '--tools', 'Read,Edit,Write,Grep,Glob,Bash',
-            '--allowedTools', 'Read(./**)', 'Edit(./**)', 'Grep', 'Glob', 'Bash(sqlite3 -readonly .kaizen/salinan.db:*)',
-            'Bash(sqlite3 -readonly .kaizen/lily.db:*)', 'Bash(python3 -m unittest:*)', 'Bash(git diff:*)', 'Bash(git log:*)']
+    # tanpa Bash dan tanpa hak menulis selain satu berkas: sesi membaca tulisan orang asing dan tidak punya urusan dengan kode
+    return ['claude2', '-p', tugas, '--output-format', 'text', '--permission-mode', 'default', '--strict-mcp-config',
+            '--no-session-persistence', '--setting-sources', 'project', '--tools', 'Read,Write,Grep,Glob',
+            '--allowedTools', 'Read(./.kaizen/**)', 'Grep', 'Glob', 'Edit(./.kaizen/peta.json)']
 
 
 def lingkungan():
@@ -335,22 +323,6 @@ def periksa():
     return berkas, tolak
 
 
-def terbitkan(berkas, ringkasan, auto):
-    git('add', '--', *berkas)
-    git('commit', '-q', '-m', 'kaizen otomatis: %s' % (ringkasan.split('\n')[0][:90] or 'perbaikan'))
-    git('push', '-q', 'origin', 'HEAD:main')
-    c = git('rev-parse', '--short', 'HEAD').strip()
-    if auto:
-        r = subprocess.run(['sh', os.path.join(REPO, 'pasang', 'vps', 'perbarui-mesin.sh')], capture_output=True, text=True, timeout=1200)
-        if r.returncode or not r.stdout.strip().endswith('OK'):
-            git('revert', '--no-edit', 'HEAD')
-            git('push', '-q', 'origin', 'HEAD:main')
-            subprocess.run(['sh', os.path.join(REPO, 'pasang', 'vps', 'perbarui-mesin.sh')], capture_output=True, timeout=1200)
-            return c, 'dipasang lalu DIKEMBALIKAN (tes di mesin gagal)' + segarkan_lily()
-        return c, 'TERPASANG' + segarkan_lily()
-    return c, 'belum dipasang: balas "pasang" ke sesi Claude'
-
-
 def simpan_ditolak():
     """Simpan sebagai patch lalu bersihkan folder kerja kaizen (bukan git stash: stash dipakai bersama sesi lain)."""
     nama = 'ditolak-%s.patch' % re.sub(r'\D', '', waktu.iso(waktu.sekarang()))[:12]
@@ -367,56 +339,49 @@ def konfigurasi():
 
 
 def tahap_kerja():
-    """Bagian terkurung (systemd: tanpa sudo, tanpa ~/.ssh & kunci, hanya menulis di KERJA): Claude bekerja lalu tes dijalankan."""
-    h = {'ringkasan': '', 'galat': None, 'tes': None}
+    """Bagian terkurung (systemd: tanpa sudo, tanpa ~/.ssh & kunci, hanya menulis di KERJA): Claude membaca bahan dan menulis peta."""
+    h = {'ringkasan': '', 'galat': None}
     try:
         h['ringkasan'] = kerja()
-        r = subprocess.run(['python3', '-m', 'unittest', 'discover', '-s', 'tests', '-t', '.', '-q'], cwd=KERJA, env=lingkungan(),
-                           capture_output=True, text=True, timeout=1200)
-        h['tes'] = 'OK' if r.returncode == 0 else ' '.join(r.stderr.strip().split('\n')[-3:])[:200]
     except Exception as e:                        # noqa: BLE001
         h['galat'] = str(e)[:300]
     with open(os.path.join(KERJA, '.kaizen', 'hasil.json'), 'w', encoding='utf-8') as f:
         json.dump(h, f, ensure_ascii=False)
 
 
+def baca_peta(conn):
+    """`.kaizen/peta.json` tulisan sesi -> (rasa yang lolos periksa, alasan yang dibuang)."""
+    try:
+        with open(os.path.join(KERJA, '.kaizen', 'peta.json'), encoding='utf-8') as f:
+            return peta_rasa.periksa(conn, json.load(f))
+    except (OSError, ValueError) as e:
+        raise RuntimeError('sesi tidak menulis peta yang bisa dibaca (%s)' % type(e).__name__)
+
+
 def tahap_terbit(conn):
-    """Di luar kurungan, tanpa menjalankan kode hasil sesi: periksa diff, commit, push, pasang, kabari."""
-    laporan_dampak = '\n\n'.join(x for x in (dampak_aman(conn, 'NICHO'), dampak_lily()) if x)   # diukur SEBELUM commit malam ini
+    """Di luar kurungan, tanpa menjalankan kode hasil sesi: periksa peta, simpan untuk penulis, kabari pemilik."""
+    dampak_teks = [x for x in (dampak_aman(conn, 'NICHO'), dampak_lily()) if 'KEMUNGKINAN MUNDUR' in x]       # hanya alarm, bukan angka harian
     try:
         with open(os.path.join(KERJA, '.git'), encoding='utf-8') as f:
             if not f.read().startswith('gitdir: %s/.git/worktrees/' % REPO):
                 raise RuntimeError('berkas .git folder kerja berubah; tidak diteruskan')
+        berkas = periksa()[0]
+        if berkas:                                  # sesi ini tidak lagi mengubah mesin: apa pun yang tersentuh dibuang
+            simpan_ditolak()
         with open(os.path.join(KERJA, '.kaizen', 'hasil.json'), encoding='utf-8') as f:
             h = json.load(f)
         if h['galat']:
             raise RuntimeError(h['galat'])
-        berkas, tolak = periksa()
-        if berkas and h['tes'] != 'OK':
-            tolak.append('tes gagal: %s' % h['tes'])
-        rencana = None
-        if berkas:                                  # masa uji (pemilik 17 Des, kerangka riset pasar): ambang dulu, satu hal per area
-            rencana, alasan = rencana_uji()
-            if alasan:
-                tolak.append(alasan)
-            elif rencana['area'] != masa_uji.BEBAS:
-                sibuk = masa_uji.area_sibuk(conn, akun_db(conn), rencana['area'])
-                if sibuk:
-                    tolak.append(sibuk)
-        if not berkas:
-            teks = 'SESI KAIZEN: tidak ada perubahan.\n%s' % h['ringkasan'][:600]
-        elif tolak:
-            simpan_ditolak()
-            teks = 'SESI KAIZEN DITOLAK pemeriksa (disimpan sebagai patch, mesin tidak berubah):\n- ' + '\n- '.join(tolak[:6])
-        else:
-            c, status = terbitkan(berkas, h['ringkasan'], bool(konfigurasi().get('auto_pasang')))
-            teks = 'SESI KAIZEN %s · %s\n%s\nberkas: %s' % (c, status, h['ringkasan'][:700], ', '.join(berkas))
-            if status.startswith('TERPASANG') and masa_uji.catat(conn, rencana, c):
-                teks += ('\nMASA UJI %s dibuka: divonis sesudah %d kiriman berumur 24 jam. Terbukti naik = dikunci, terbukti turun = '
-                         'dibalik otomatis, tidak jelas = dibiarkan. Area ini tidak diubah lagi sampai vonis.' % (
-                             rencana['area'], masa_uji.perlu(rencana)))
-            if status.startswith('TERPASANG'):
-                teks += '\nBalas "balik kaizen" untuk mengembalikan perubahan ini.'
+        rasa, buang = baca_peta(conn)
+        if not rasa:
+            raise RuntimeError('tidak ada rasa yang lolos periksa: %s' % '; '.join(buang[:4]))
+        peta_rasa.simpan(conn, rasa)
+        teks = 'SESI KAIZEN: yang sedang dirasakan orang di Threads\n\n%s\n\n%s' % (peta_rasa.teks_wa(rasa), h['ringkasan'][:700])
+        if buang:
+            teks += '\n\n(%d rasa lain dibuang karena buktinya kurang atau topiknya tertutup)' % len(buang)
+        ukur = [x for x in (peta_rasa.teks_hasil(c, k) for k, c in akun_db(conn).items()) if x]
+        if ukur:
+            teks += '\n\nHasil sejauh ini:\n' + '\n'.join(ukur)
     except Exception as e:                        # noqa: BLE001
         teks = 'SESI KAIZEN gagal: %s' % str(e)[:300]
     try:
@@ -432,8 +397,8 @@ def tahap_terbit(conn):
         v = ['masa uji tidak terbaca: %s' % str(e)[:120]]
     if v:
         teks += '\n\n' + '\n'.join(v)
-    if laporan_dampak:
-        teks += '\n\n' + laporan_dampak
+    if dampak_teks:
+        teks += '\n\n' + '\n\n'.join(dampak_teks)
     kabar.kabarkan(conn, teks)
     return teks
 

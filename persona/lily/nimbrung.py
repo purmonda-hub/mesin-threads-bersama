@@ -184,8 +184,9 @@ def calon(daftar, sudah, sekar_boleh=True, a=AWAL):
     return sorted(unik.values(), key=lambda p: -urutan(p))
 def pembaca_utas(d):
     """Pengganti tulis.baca_ts: baca utas tanpa login (tidak menyentuh Chrome nicho)."""
-    from alat import tulis
+    from alat import tulis, waktu
     def f(conn, url, jalankan=None, sekarang=None, akun=None):
+        sekarang = sekarang or waktu.sekarang()            # 25 Des: potret_utas tidak mengirim jam -> tiap potret gagal sejak 27 Nov
         g = os.path.join(A, 'nimbrung-foto'); subprocess.run(['rm', '-rf', g]); os.makedirs(g, 0o700)
         h = json.loads(_node('utas.js', url, g, batas=120) or '{}')
         if h.get('verifikasi'): d['rem'] = hari(); simpan(d); raise tulis.TsDilewati(url, 'verifikasi muncul')

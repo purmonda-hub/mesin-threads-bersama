@@ -1,6 +1,8 @@
 # STATUS TERKINI — Proyek Affiliasi KREANA
 
 > **Sesi Claude baru: mulai dari [`docs/progres/serah-terima-2026-11-26.md`](docs/progres/serah-terima-2026-11-26.md)** (keadaan nicho, Lily, kaizen, wewenang, gantungan).
+> **25 Des: sesi kaizen 22.20 kini hanya membaca rasa orang di Threads (peta rasa) dan tidak lagi mengubah kode**;
+> lihat [`docs/progres/nicho-thori.md`](docs/progres/nicho-thori.md) bagian 25 Des.
 
 > **Dua hal berbeda:** file ini merangkum **mesin Sekar milik Wane** (sumber riset). Progres akun
 > **pemilik repo (`nicho.thori`)** ada di [`docs/progres/nicho-thori.md`](docs/progres/nicho-thori.md).

@@ -6,6 +6,27 @@
 > **Posisi per:** Minggu 8 Nov 2026 05.xx WIB. Sejak 7 Nov sore, angka dibaca **mesin** dari Chrome berlogin di VPS
 > (`python3 -m alat.baca semua`, data di `nicho.db` VPS). Bagian di bawah "Ringkas" = keadaan s/d 00.48 dari chat Gemini.
 
+## 25 Des — sesi kaizen diganti jadi pembaca rasa
+
+- Perintah pemilik: "jangan kerjain hal teknis, dia tu harus menganalisa apa yg sedang dirasakn orang di threads agar kita bisa masuk".
+- Sesi 22.20 kini tidak mengubah kode. Ia membaca post radar, komentar, tren, dan nasib post kita, lalu menulis 3-5 rasa ("peta rasa",
+  `prompt/sesi_kaizen.md`). Kode (`alat/peta_rasa.py`) memeriksanya: min 3 akun berbeda yang benar ada di radar & <= 48 jam, tanpa
+  politik/tautan/perintah titipan, duka tidak untuk Lily. Berlaku 30 jam.
+- Dipakai penulis post nicho dan Lily (min 2 draf masuk lewat rasa itu), nimbrung, dan giliran kata kunci radar. Semua gerbang & jumlah post tetap.
+- Uji kering 25 Des: 5 rasa lolos; 2 di antaranya buktinya tipis (peran ibu/istri, karyawan lama tak dihargai). 1 putaran draf nicho di salinan DB:
+  2 dari 3 draf lewat peta, dua-duanya lolos juri. Pengaruh ke views BELUM terbukti; diukur sebagai post dari peta vs post lain (`peta_rasa.hasil`).
+- Masa uji nomor 2 (topik unggul nicho) dan 3 (pola Lily) ditutup "tidak jelas" karena tercampur peta rasa. Isi keduanya tetap terpasang.
+
+## 25 Des — breakout pertama: post admin gudang 24 Des 21.01
+
+- 454.885 views / 285.761 pemirsa, 4,8 rb suka, 484 balasan, 62 repost, 36 share, 186 kunjungan profil, 11 pengikut baru (Insights 25 Des ±14.40).
+  Terbaik sebelumnya 14.400. Laju: 2.400 views di 19 menit, 18.500 di 70 menit, 51.800 di 129 menit. Pengikut 14 -> 21.
+- 288 komentar dilabeli (Argon, dihitung skrip): 90% di pihak pekerja; menyinggung ijazah 24%, disuruh mengajari pengganti 23%, tidak diangkat 14%;
+  24% saran balasan/resign, 21% cerita sendiri atau keluarga. Menyebar lewat komentar dan suka, bukan share.
+- Pembanding: post 7 Des bertema hampir sama = 242 views (dibuka pendapat, tanpa "tolong diajarin"). Satu pasang = hipotesis, bukan bukti.
+- Diterapkan ke Lily (`persona/lily/penulis.md`), tepat 1 dari 3 draf; uji kering: draf berpola ini lolos juri, peluang 8, arousal 9. Masa uji post_lily 12 kiriman. Penulis nicho tidak diubah: masa uji post_nicho (8863c1b) masih berjalan.
+- Tawaran kerja nyata untuk tokoh cerita sempat dijawab mesin ("detail orangnya gak bisa aku sebar"). Kini dikabarkan ke pemilik (`alat/jawab.py`).
+
 ## 24–26 Nov — regresi nimbrung, post berpendirian, kaizen
 
 - Post: 24 Nov 13.31 "Claude & loker" 115 views, 20.55 "telat 7 menit" 40; 25 Nov 13.00 kosong (ragu); 20.57 "Nabung buat nikah" 65 (awal).
@@ -397,3 +418,15 @@ nicho" (bocoran hasil) dilakukan; yang bertahan ditandai **kuat**.
   AUC 0,58, peluang 0,49). Definisi cocok_konteks nimbrung diganti ke sisi manusia (maksud & kutipan, suasana ruangan, kalimat kerumunan).
   Uji ulang 140 kasus, input sama, juri Vertex: sepakat dengan label "nyambung" 0,77 -> 0,85; tebak tembus 200 0,66 -> 0,68 (belum
   terbukti, 90% CI beda -0,03..0,07); pemenang >= 1.000 yang lolos ambang 7 tetap 16/19.
+
+## 25 Des — pelapor bug + 3 bug dibetulkan (pemilik "kalau ada bug laporin ga sih ... atau bikin auto pemanggil", "selama di sesi ini pasang auto aja")
+- **Sebelumnya bug tidak dilaporkan.** Journal 10 hari: 473 potret utas Lily gagal, 15x "database is locked", 2x pembaca Chrome rusak; tak satu pun masuk WA.
+- **`alat/bug.py`** (timer `nicho-bug`, menit 07 & 37): galat yang mematikan jalan = lapor saat pertama; galat ringan/jaringan = lapor bila >= 3x/24 jam;
+  bug sama diam 72 jam. WA berisi nomor, pemilik cukup menulis **"cek bug #N"** ke Claude -> `PYTHONPATH=. NICHO_DB=.../nicho.db python3 -m alat.bug lihat N`.
+  Lalu claude2 dipanggil otomatis HANYA MEMBACA kode untuk mencari sebab (maks 3/hari); ia tidak mengubah kode (izin itu dicabut 25 Des).
+  Putar ulang 10 hari: 6 bug berbeda, 14 kabar termasuk pengulangan. Batas: kalau pengirim WA-nya sendiri mati, laporan tidak sampai.
+  Matikan: `sudo systemctl disable --now nicho-bug.timer`.
+- **"database is locked"** (`otomat.bedah_titik`, `evaluasi_post_menonjol`): kursor daftar post terbuka selama otak berpikir; begitu proses lain menulis,
+  tulisan berikutnya ditolak seketika. Akibatnya bedah post itu hilang (sudah ditandai selesai sebelum jalan). Dibetulkan `.fetchall()`; tes gagal di kode lama.
+- **Potret utas Lily**: jam tidak dikirim, gagal sejak 27 Nov; satu utas tak terbaca juga tidak lagi menahan utas lain.
+- **Pembaca Chrome**: keluaran rusak kini jadi galat rapi, bukan mematikan radar/nimbrung.
