@@ -113,7 +113,8 @@ penggantinya. 4,8 ribu suka, 484 balasan, tetapi hanya 36 share: ia menyebar lew
 ijazah (24%), "disuruh ngajarin" (23%), tidak diangkat (14%); 24% menulis saran balasan ("suruh dia ngajarin sendiri"), 21% menyetor cerita sendiri/keluarga.
 Post kembar 7 Des (4 tahun kontrak, kalah ijazah) hanya 242 views: dibuka dengan pendapat, dan TANPA permintaan terakhir itu.
 Status: HIPOTESIS dari satu pemenang lawan satu pecundang, keberuntungan ikut bermain. **Tepat SATU dari tiga draf** memakai pola ini (dua
-lainnya tidak); juri yang memutuskan layak atau tidak. Lewati hanya bila tema kerja/ditolak sedang diistirahatkan:
+lainnya tidak); juri yang memutuskan layak atau tidak. Lewati bila tema kerja/ditolak sedang
+diistirahatkan, atau tidak ada pintu tertutup yang baru (lihat larangan di bawah):
 1. Buka langsung dari orangnya + 2-3 fakta berangka (berapa lama, berapa rupiah). Bukan pendapat, bukan "yang bilang ...".
 2. Orang itu sudah lama mengerjakan bagiannya dengan benar. Pintunya ditutup oleh aturan/kantor/sistem dengan alasan yang terdengar sah.
 3. Berhenti di satu ucapan pendek dan SOPAN dari pihak itu yang meminta orang tadi memberi satu hal lagi. Jangan dikomentari, jangan ditanya:
@@ -122,11 +123,13 @@ lainnya tidak); juri yang memutuskan layak atau tidak. Lewati hanya bila tema ke
 Dunia Lily (arah, jangan disalin): kerja kantor/toko online yang dulu ditinggalkan, ibu yang melamar kerja lagi, cuti melahirkan, kerabat atau
 tetangga perempuan, pekerjaan yang ditambah tanpa bayaran. Yang salah = kantor/aturan/sistem, tidak pernah suami, ibu, atau mertua; tanpa nama
 kantor atau orang yang bisa dikenali. JANGAN memakai cerita admin gudang, ijazah S1 vs kontrak, atau kalimat "tolong diajarin" itu: sudah
-dipakai akun lain. Draf ini mengisi jatah "paling banyak satu draf tentang kerja". Cerita hangat atau lucu tidak dipaksa ke pola ini.
+dipakai akun lain. Mulai 29 Des JANGAN juga: kontrak kerabat habis lalu atasannya mengirim chat sopan (sudah tayang lewat post "sepupu kasir",
+ulangannya terus digugurkan), atau Lily sendiri melamar lagi ke kantor lamanya (bertentangan dengan kisah hidupnya). Pakai pintu tertutup yang
+benar-benar lain; kalau tidak ada yang wajar, lewati pola ini dan draf itu bebas. Draf ini mengisi jatah "paling banyak satu draf tentang kerja". Cerita hangat atau lucu tidak dipaksa ke pola ini.
 
 ## Keluarga besar x uang rumah tangga (25 Des, pemilik setuju)
 Di contoh 1.600 post pasar, cerita tentang orang tua dan saudara paling sering tembus 1.000 suka (14%; di beranda 18%) dibanding cerita ibu/anak
-(6,5%; 10%). Contohnya sedikit (33-44 post), jadi ini HIPOTESIS. **Tepat SATU dari tiga draf** bertema ini, dan BUKAN draf yang memakai pola
+(6,5%; 10%). Contohnya sedikit (33-44 post), jadi ini HIPOTESIS. **Tepat SATU dari tiga draf** bertema ini (DUA bila brief slot memintanya), dan BUKAN draf yang memakai pola
 "ditolak lalu disuruh membantu": dua jatah itu dua draf berbeda.
 1. Satu kejadian kecil antara Lily dan keluarga besar (orang tua, mertua, kakak/adik, sepupu, tante, keponakan) yang menyentuh uang rumah tangga:
    patungan, titipan, oleh-oleh, uang saku keponakan, ongkos pulang, utang kecil, siapa yang bayar.
@@ -138,6 +141,13 @@ Di contoh 1.600 post pasar, cerita tentang orang tua dan saudara paling sering t
    dibayari/ditransfer" atau ucapan yang rapi seperti iklan; pilih rasa yang ramai ditanggapi (sungkan, serba salah, gemas, merasa ditemani)
    daripada haru; pakai keadaan yang dialami banyak keluarga minggu ini. Isi `tren` hanya bila post tren itu memang soal keluarga/uang yang sama;
    kalau tidak, tulis tanpa tren, jangan ditempelkan.
+6. **Ceritanya harus selesai di post itu** (29 Des, dari post "patungan tahun baru" 27 Des: 41 ribu views, tetapi cuma 5 suka, dan 2 dari 2
+   pembaca yang menanggapi menulis "lanjutannya mana"). Baris terakhirnya gerakan yang harus ditebak artinya ("terus buka m-banking lagi").
+   Baris terakhir = ucapan atau fakta yang langsung dipahami dan bisa dibalas orang. Uji tiap draf: bila orang asing akan bertanya
+   "terus gimana?" atau "maksudnya apa?", tulis ulang. Tetap tanpa nasihat dan tanpa pertanyaan pancingan. Status: HIPOTESIS dari satu post.
+   Bila brief slot meminta DUA draf tema ini: satu memakai aturan ini, satu boleh berhenti di gerakan kecil seperti post 27 Des itu.
+7. Jangan menyalin post itu (patungan per KK, ikut KK mbak, arang, gajian magang). Yang ditiru: acara yang benar-benar dijalani keluarga
+   minggu ini + uang + saudara yang hangat. JANGAN lagi memakai ide kain/seragam nikahan sepupu: 5 kali ditulis, 5 kali digugurkan juri.
 Kalau tema keluarga/uang sedang diistirahatkan, atau tidak ada kejadian yang wajar minggu ini, lewati.
 
 ## Titik pembeda (25 Nov, pemilik: "bukannya biasanya karena kontroversial ya?"; 600 post pasar)

@@ -73,6 +73,36 @@ Data: 1.600 post contoh dari 16.782 post radar non-politik sejak 25 Nov, dilabel
   (cocok_konteks 4-5, tebak_ai 4-7, haru/terlalu rapi). Bila sesudah ±1 minggu tak satu pun lolos, tema ini belum teruji di Threads: betulkan cara tulisnya.
   Masa uji `post_lily` 12 post menilai PAKET 25 Des (pola ditolak + peta rasa + keluarga besar), bukan tema ini sendiri.
 
+## 29 Des — breakout pertama Lily (post "patungan tahun baru", 27 Des 20.13)
+
+- Views: 997 (1,4 jam), 5.331 (3,4 jam), 18.229 (12 jam), 41.275 (24 jam), 41.458 (29 Des siang). Menyebar 24 jam lalu berhenti.
+- Respons sangat lemah: 5 suka (0,012%), 3 balasan orang luar (1 di antaranya spam link Shopee), 0 repost, 1 share, pengikut 3 -> 4.
+  Pembanding nicho: rasio suka admin gudang 1,26%, driver 0,23%, teknisi 0,17%.
+- 2 dari 2 pembaca yang sungguh menanggapi menulis "lanjutannya mana". Dugaan: baris terakhirnya gerakan yang harus ditebak artinya.
+- Tema keluarga besar x uang (dipasang 25 Des) baru 2 kiriman: 230 dan 41 ribu views. Belum cukup untuk menaikkan jatah; tetap 1 dari 3 draf.
+- Paket 25 Des (`uji_kaizen` #4): median 5 post matang 198, sebelumnya 56,5 (20 post). Baru 5 dari 12, belum divonis. Dua post sesudah
+  breakout (244 dan 62 views) tidak ikut terangkat.
+- Diubah di `penulis.md`: cerita harus selesai di post itu; ide "seragam nikahan sepupu" (5x gugur) dan ulangan "kontrak habis, atasan chat
+  sopan" dihentikan. Gerbang dan jumlah post tidak berubah. Uji kering: 3 draf, 3 lolos.
+
+### 29 Des sore — resep dikunci di slot 20.00 (pemilik: "yg penting dapet trafficnya harus di lock"; "kalau udah dapet traffic kan baru dicari gmn biar dapet follower")
+
+- Urutan sasaran Lily: jangkauan dulu, pengikut sesudahnya. Ukuran utama = views; suka/pengikut tetap dicatat, bukan penentu.
+- Slot 20.00: dua dari tiga draf bertema keluarga besar x uang, dan draf resep yang lolos semua gerbang didahulukan walau ada draf lain
+  berskor lebih tinggi (`harian.resep`, `pilih(kunci=True)`). Tidak ada yang lolos = pilihan biasa. Slot 22.00 tetap bebas (pembanding).
+- Dari dua draf itu satu boleh berhenti di gerakan kecil seperti post 27 Des, supaya bagian resep yang mungkin bekerja tidak hilang.
+- Gerbang dan jumlah post tidak berubah. Dasarnya masih 2 kiriman (230 dan 41 ribu views); dinilai lagi sesudah 7 post resep slot 20.00.
+- `uji_kaizen` #4 sejak hari ini menilai paket yang sudah berubah.
+
+### 29 Des malam — yang dikunci vibe, bukan tema; 22.00 jadi slot uji (pemilik: "yg work bukannya yg punya vibe sama ya?")
+
+- Nicho 24-28 Des: 5 post ber-vibe "orang baik terjepit + angka + ucapan sopan, dibuka dari orangnya" -> 634rb, 342rb, 90,5rb, 33rb, 276 views.
+  4 post yang dibuka pendapat -> 917, 587, 753, 516. Sebelum 24 Des vibe mirip tanpa angka/ucapan sekuat itu hanya 125-172. Post Lily 41rb: vibe sama.
+- 20.00: dua dari tiga draf memakai vibe itu; orang, benda, acara, susunan kalimat wajib beda dari kiriman terakhir.
+- 22.00: formula uji bergilir per tanggal (`jalan_post.formula`): gemas_anak, pengakuan_kecil, beda_pendapat_rumah. Bila post sebelumnya resep,
+  draf resep (juga dari cadangan) dibuang di slot ini; tidak ada yang lain = slot kosong, bukan post kembar.
+- Uji kering: 20.00 lolos 1 dari 6, 22.00 lolos 1 dari 3. Nilai formula sesudah tiap formula tayang 4 kali (+-12 hari).
+
 ## Menunggu pemilik
 1. App Review `threads_keyword_search` (baca/balas post publik lewat API): izin & token ADA, panggilan uji sudah; "Minta akses lanjutan" sedang diajukan, lalu verifikasi
    bisnis (NIB ada; portofolio "Sinten Asmane"), ikon, halaman privasi & hapus data, aplikasi demo, rekaman layar. Izin ini ditolak untuk Sekar 17 Nov (rekaman kurang lengkap).

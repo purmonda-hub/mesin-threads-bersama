@@ -102,10 +102,24 @@ def tema(teks):
 # 10 Des (pemilik "lihat ... temanya apa"): topik terkuat dari 55 post Lily >= 20 jam.
 TEMA_TERKUAT = ('\nTEMA TERKUAT LILY (data 55 post): Parenting (anak, hamil, lahiran, sekolah anak) median 47 views (n14), '
                 'lalu Ibu Rumah Tangga (dapur, belanja, suami) median 33 (n16); Keluarga 17,5 (n6), Pernikahan 16,5 (n2). '
-                'Data 25 Des (82 post): cerita keluarga besar kini median 51,5 (n10) lawan 28 lainnya, jadi angka Keluarga di atas sudah lama. '
-                'Utamakan %s, tetapi SATU dari tiga draf tetap untuk "Keluarga besar x uang rumah tangga".\n')
+                'Data 25 Des (82 post): cerita keluarga besar kini median 51,5 (n10) lawan 28 lainnya, jadi angka Keluarga di atas sudah lama.\n')
+# 29 Des (pemilik: "yg work bukannya yg punya vibe sama ya? ... jangan mirip semua ... bisa gunakan untuk cari formula winning lainnya").
+# Nicho 24-28 Des: 5 post berpola VIBE -> 634rb, 342rb, 90rb, 33rb, 276; 4 post dibuka pendapat -> 516-917 views. Lily 27 Des 41rb: vibe sama.
+VIBE = ('SLOT INI = VIBE PEMENANG (mengalahkan jatah satu draf di panduan). DUA dari tiga draf: satu orang dekat yang baik (keluarga besar, tetangga, teman) '
+        'sedang terjepit uang atau keadaan minggu ini; dibuka langsung dari orang/kejadiannya, bukan pendapat; ada satu angka nyata; ada ucapan pendeknya '
+        'yang SOPAN sehingga ganjilnya terasa sendiri; tidak ada orang jahat. Yang sama hanya vibe-nya: orang, benda, acara, dan susunan kalimat '
+        'harus beda dari kiriman terakhir dan beda antar-draf. Draf ketiga bebas, utamakan cerita Parenting.\n')
+FORMULA = (('gemas_anak', 'ucapan atau tingkah anak yang polos dan tepat sasaran, membuat orang tua gemas lalu ingin menyetor ucapan anaknya sendiri'),
+           ('pengakuan_kecil', 'pengakuan kecil seorang istri/ibu tentang hal yang diam-diam banyak orang lakukan atau rasakan, tanpa penyesalan dramatis'),
+           ('beda_pendapat_rumah', 'kebiasaan rumah tangga sepele yang membuat orang terbelah dua kubu; pendirian Lily jelas dan hangat, tanpa menyerang siapa pun'))
+def formula(tanggal=None):
+    """Formula uji slot 22.00, bergilir per tanggal (bisa dihitung ulang dari tanggal post saat menilai)."""
+    import datetime
+    return FORMULA[(tanggal or datetime.date.today()).toordinal() % len(FORMULA)]
 def tema_slot(jam):
-    return TEMA_TERKUAT % ('cerita Parenting' if jam < 21 else 'cerita Ibu Rumah Tangga atau Parenting')
+    if jam < 21: return TEMA_TERKUAT + VIBE
+    f = formula(); return TEMA_TERKUAT + ('SLOT INI = UJI FORMULA LAIN: "%s" = %s. DUA dari tiga draf memakai formula ini, satu bebas. JANGAN memakai vibe slot 20.00 '
+        '(orang terjepit uang + ucapan sopan) dan jangan membuat draf "Keluarga besar x uang rumah tangga" atau "Ditolak, lalu disuruh membantu" di slot ini.\n') % f
 def suasana(jam):
     for a, b, s in [(4, 10, 'PAGI: rumah baru mulai, tangan sibuk, pikiran ke bekal, pasar, dan jadwal hari ini'), (10, 15, 'SIANG: rumah sepi, kerjaan rumah separuh jalan, waktu buka hp sebentar'),
                     (15, 18, 'SORE: capek, masak, menunggu orang rumah pulang')]:

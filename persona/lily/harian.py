@@ -40,9 +40,19 @@ def teks_terakhir():
     try: b = [json.loads(l) for l in open(os.path.join(A, 'kiriman.jsonl'), encoding='utf-8')]
     except (OSError, ValueError): return ''
     return b[-1].get('teks', '') if b else ''
-def pilih(usulan, batas, terakhir=''):
+# 29 Des (pemilik "yg penting dapet trafficnya harus di lock"): resep breakout 27 Des (41 rb views) = keluarga besar x uang, slot 20.00.
+SAUDARA = r'\b(ibuku|ibuk|bapak|bapakku|mertua|adik|adikku|adek|adekku|kakak|kakakku|mbakku|masku|ipar|iparku|sepupu|sepupuku|tante|tanteku|om|omku|bude|bulik|paklik|pakde|ponakan|ponakanku|keponakan|keponakanku|keluarga|ortu|orang tua|tetangga|tetanggaku|temen|temenku|teman|temanku)\b'
+UANG = r'\b(\d+(?:[.,]\d+)?\s*(?:rb|ribu|jt|juta|k)|uang|duit|patungan|transfer|gajian|gaji|m-?banking|utang|ngutang|pinjam|pinjem|thr|angpao|ongkos|iuran)\b'
+JAM_RESEP = 20
+def resep(teks):
+    t = (teks or '').lower(); return bool(re.search(SAUDARA, t) and re.search(UANG, t))
+# 29 Des malam (pemilik "yg work bukannya yg punya vibe sama ya? ... 2 post jangan mirip semua nanti kaya spam"): 20.00 = vibe pemenang,
+# 22.00 = uji formula lain dan tidak boleh resep yang sama bila kiriman sebelumnya resep (termasuk draf cadangan).
+def tanpa_kembar(usulan, terakhir): return [x for x in usulan if not (resep(terakhir) and resep(x['teks']))]
+def pilih(usulan, batas, terakhir='', kunci=False):
     """Draf terbaik dengan peluang >= ambang dan janji bukan tawa; peluang sama -> yang panjangnya beda dari kiriman terakhir. None bila tidak ada yang cukup yakin."""
     u = [x for x in usulan if (x['skor'].get('peluang') or 0) >= batas and (x['skor'].get('janji') or '').lower() != 'tawa']
+    if kunci: u = [x for x in u if resep(x['teks'])] or u      # yang sudah lolos ambang saja; tidak ada -> pilihan biasa
     return max(u, key=lambda x: (x['skor'].get('peluang') or 0, bool(terakhir) and kelas(x['teks']) != kelas(terakhir), x['skor'].get('arousal') or 0)) if u else None
 C = os.path.join(A, 'cadangan.json'); CADANGAN_JAM = 12
 def terkirim_teks():
@@ -117,7 +127,8 @@ def siang():
     sys.argv = ['jalan_post.py', n]; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
     runpy.run_path(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'jalan_post.py'), run_name='__main__')
     u = gabung_cadangan(baca(os.path.join(os.path.dirname(os.environ['NICHO_DB']), 'usulan.json'), []), baca(C, []), terkirim=terkirim_teks())
-    x = pilih(u, ambang(), teks_terakhir()); simpan_cadangan(u, x, ambang())
+    u = u if jam == JAM_RESEP else tanpa_kembar(u, teks_terakhir())
+    x = pilih(u, ambang(), teks_terakhir(), kunci=jam == JAM_RESEP); simpan_cadangan(u, x, ambang())
     if not x:
         tulis(R, {'tanggal': hari(), 'slot': label, 'dikirim': True}); return kabari('POST LILY jam ' + label + ': tidak ada draf yang cukup yakin (skor minimal %g dari %d calon). Tidak ada yang dikirim.' % (ambang(), len(u)))
     tulis(R, {'tanggal': hari(), 'slot': label, 'teks': x['teks'], 'skor': x['skor'], 'dikirim': False})

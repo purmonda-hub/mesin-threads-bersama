@@ -52,6 +52,25 @@ class UjiHarian(Senyap):
         u[0]['skor']['peluang'] = 8.0
         self.assertEqual(self.m.pilih(u, 7.0, 'z' * 310)['teks'][0], 'a')
 
+    def test_resep_breakout_dikunci_di_slot_20(self):
+        """29 Des, pemilik: "yg penting dapet trafficnya harus di lock". Hanya memilih di antara draf yang sudah lolos ambang."""
+        m = self.m
+        r = {'teks': 'grup keluarga: patungan 150rb per KK', 'skor': {'peluang': 7.0, 'janji': 'haru'}}
+        lain = {'teks': 'anakku ketiduran di bahuku pas antre', 'skor': {'peluang': 8.0, 'janji': 'haru'}}
+        self.assertTrue(m.resep(r['teks'])); self.assertTrue(m.resep('kakakku chat: dek, ada 300rb gak?'))
+        self.assertTrue(m.resep('temen deketku: di rumahku aja ya, lagi gak bisa bayar parkir 5rb'))
+        self.assertFalse(m.resep(lain['teks'])); self.assertFalse(m.resep('ibuku nanya kabar')); self.assertFalse(m.resep('galon naik 2rb'))
+        self.assertIs(m.pilih([lain, r], 6.0), lain)
+        self.assertIs(m.pilih([lain, r], 6.0, kunci=True), r)
+        self.assertIs(m.pilih([lain], 6.0, kunci=True), lain)                      # tidak ada resep -> pilihan biasa
+        r['skor']['peluang'] = 5.0
+        self.assertIs(m.pilih([lain, r], 6.0, kunci=True), lain)                   # di bawah ambang tidak dipaksa
+
+    def test_slot_22_tidak_kembar(self):
+        m = self.m; r = {'teks': 'adikku pinjem 200rb'}; b = {'teks': 'anakku nanya kenapa bulan ikut pulang'}
+        self.assertEqual(m.tanpa_kembar([r, b], 'grup keluarga: patungan 150rb'), [b])
+        self.assertEqual(m.tanpa_kembar([r, b], 'hujan terus'), [r, b])
+
     def test_cadangan_ikut_bersaing_12_jam(self):
         m, kini = self.m, 1_800_000_000
         baru = [{'teks': 'garem', 'skor': {'peluang': 7.0, 'arousal': 6, 'janji': 'validasi'}}]
