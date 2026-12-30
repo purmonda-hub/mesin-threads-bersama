@@ -110,6 +110,20 @@ class UjiJanji(unittest.TestCase):
         self.assertEqual(h['draf'][0]['skor']['janji'], 'tawa')
 
 
+class UjiBatasPanjang(unittest.TestCase):
+    """30 Des: draf 531-532 karakter lolos juri lalu ditolak saat dikirim; slot 28 Des 20.30 & 29 Des 13.00 hangus."""
+    def test_post_lewat_batas_threads_ditolak_sebelum_juri(self):
+        c = db.buka(':memory:')
+        def draf(*a, **k): return [{'teks': 'a' * 501, 'mode': 'post', 'penulis': 'x'}, {'teks': 'b' * 500, 'mode': 'post', 'penulis': 'x'}], []
+        dinilai = []
+        def nilai(panel, d, *a, **k):
+            dinilai.extend(x['teks'][0] for x in d); return {'draf': [dict(x, lolos=True, skor={}, gagal=[]) for x in d], 'juri': 'x', 'galat': [], 'curiga': [], 'otak': 'x'}
+        with mock.patch.object(tulis, 'tulis_banyak', draf), mock.patch.object(tulis.juri, 'nilai_panel', nilai):
+            h = tulis.siklus(c, 'uji', 's', lambda k: 'p', 'post', lambda d: None, [], [], [], [1], [1], 1)
+        self.assertEqual(dinilai, ['b'])
+        self.assertTrue(any('batas Threads' in g for d in h['semua'] for g in d.get('gagal') or []))
+
+
 class UjiMengulang(unittest.TestCase):
     """Pemilik 12 Nov: "bukannya teks ini pernah dikirim?" (tips angka pencapaian CV terkirim 10 Nov dan 12 Nov)."""
     LAMA = ['tiap hari kerja pake ai, satu catatan: dia suka nambahin angka pencapaian yang gak pernah ada, cek lagi soalnya '

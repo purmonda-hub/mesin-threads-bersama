@@ -103,6 +103,14 @@ Data: 1.600 post contoh dari 16.782 post radar non-politik sejak 25 Nov, dilabel
   draf resep (juga dari cadangan) dibuang di slot ini; tidak ada yang lain = slot kosong, bukan post kembar.
 - Uji kering: 20.00 lolos 1 dari 6, 22.00 lolos 1 dari 3. Nilai formula sesudah tiap formula tayang 4 kali (+-12 hari).
 
+### 30 Des malam — cek hari pertama vibe
+
+- **Koreksi 29 Des:** suka breakout kini 86 (0,21%), bukan 5; views nyaris tetap (41.604). Penyebab lonjakan suka tidak diketahui (dugaan: hitungan
+  API terlambat). Jadi "respons sangat lemah" salah; setara driver nicho (0,23-0,28%). Pengikut tetap 4.
+- 29 Des 20.01 (vibe, motor 13 tahun): 61 views (24 jam). 22.06 (hafal letak tisu): 14 views, dan itu draf bebas sisa slot 20.00, bukan formula uji.
+- 30 Des: kedua slot kosong, 0 dari 12 draf lolos. Penolak terbanyak: tebak_ai (10 dari 12, sampai 9/10), cocok_konteks, lingkup sempit.
+  Gerbang tidak dilonggarkan. Vibe di nicho pun meleset 30 Des (mbak pantry 184 views, 9 jam).
+
 ## Menunggu pemilik
 1. App Review `threads_keyword_search` (baca/balas post publik lewat API): izin & token ADA, panggilan uji sudah; "Minta akses lanjutan" sedang diajukan, lalu verifikasi
    bisnis (NIB ada; portofolio "Sinten Asmane"), ikon, halaman privasi & hapus data, aplikasi demo, rekaman layar. Izin ini ditolak untuk Sekar 17 Nov (rekaman kurang lengkap).

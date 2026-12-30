@@ -26,6 +26,7 @@ import statistics
 
 from alat import AKAR, catat, db, juri, kanon, waktu
 from alat import tren as tren_mod
+from alat.kirim import MAKS_KARAKTER
 from alat.rapi import beri_tanda_tanya          # noqa: F401  (dipakai di sini dan lewat tulis.beri_tanda_tanya)
 from alat.otak import JALUR, JALUR_MATI, Otak, OtakGagal, ambil_json, pencatat_biaya
 
@@ -536,6 +537,11 @@ def siklus(conn, label, sistem, buat_pesan, mode, peta_konteks, konteks, nyata, 
             if ulang:
                 ditolak.append(dict(d, lolos=False, skor={}, gagal=[
                     'mengulang kiriman lama ("%s"): tulis info/sudut BARU, contoh gaya hanya untuk cara menulis' % ulang]))
+                continue
+            if mode == 'post' and len(d['teks']) > MAKS_KARAKTER:
+                # 30 Des: draf 531-532 karakter lolos juri lalu ditolak saat dikirim (kirim.teks_sah); dua slot hangus (28 & 29 Des)
+                ditolak.append(dict(d, lolos=False, skor={}, gagal=[
+                    'teks %d karakter, batas Threads %d: ringkas, buang rincian yang tidak dipakai penutup' % (len(d['teks']), MAKS_KARAKTER)]))
                 continue
             if cetakan and _PEMBUKA.match(d['teks'].strip()):
                 ditolak.append(dict(d, lolos=False, skor={}, gagal=[
